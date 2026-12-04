@@ -5,7 +5,13 @@ The name is Iksandi
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)** 
 
 ### 📮 Message of the Day
-`NaN != NaN` wasn't an oversight. Kahan put it in IEEE 754 deliberately: before `isnan()` existed, comparing a value against itself was the cheapest NaN check available. One instruction, no library.
+Nobody reaches for the debugger first. The ladder is always the same:
+
+```js
+log("here")
+log("here2")
+log("WHY")
+```
 
 
 ---
@@ -21,4 +27,4 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 ---
 
 ### 🗓️ Last Update
-- 2026-12-02T20:34:44+00:00  
+- 2026-12-04T00:10:34+00:00  
