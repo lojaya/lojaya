@@ -5,13 +5,7 @@ The name is Iksandi
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)** 
 
 ### 📮 Message of the Day
-Nobody reaches for the debugger first. The ladder is always the same:
-
-```js
-log("here")
-log("here2")
-log("WHY")
-```
+`// do not remove` translates to: I don't know why this is here either, but the last person who deleted it had a bad week.
 
 
 ---
@@ -27,4 +21,4 @@ log("WHY")
 ---
 
 ### 🗓️ Last Update
-- 2026-12-05T06:33:18+00:00  
+- 2026-12-06T06:19:56+00:00  
