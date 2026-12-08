@@ -5,7 +5,7 @@ The name is Iksandi
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)** 
 
 ### 📮 Message of the Day
-When a developer says two days, they mean two days of writing the code. The review, the migration, the staging deploy and the thing nobody put in the ticket are all apparently free.
+`0.1 + 0.2` gives you `0.30000000000000004`, and that number is famous enough to own a domain: 0.30000000000000004.com
 
 
 ---
@@ -21,4 +21,4 @@ When a developer says two days, they mean two days of writing the code. The revi
 ---
 
 ### 🗓️ Last Update
-- 2026-12-07T06:48:35+00:00  
+- 2026-12-08T10:09:57+00:00  
