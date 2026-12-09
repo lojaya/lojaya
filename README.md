@@ -5,7 +5,7 @@ The name is Iksandi
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)** 
 
 ### 📮 Message of the Day
-`0.1 + 0.2` gives you `0.30000000000000004`, and that number is famous enough to own a domain: 0.30000000000000004.com
+`--force` is how people lose a week of someone else's work. `--force-with-lease` checks that the remote hasn't moved since you last looked, and costs eighteen extra characters to type. Guess which one is in everybody's shell history.
 
 
 ---
@@ -21,4 +21,4 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 ---
 
 ### 🗓️ Last Update
-- 2026-12-08T10:09:57+00:00  
+- 2026-12-09T10:10:13+00:00  
