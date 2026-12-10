@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "grass": "node grass.mjs"
+  },
+  "dependencies": {
+    "cc-grass": "0.4.0"
+  }
+}
