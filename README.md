@@ -10,6 +10,11 @@ Dijkstra's original term for deadlock was "deadly embrace". It's a better name a
 
 ---
 
+### 🤖 Claude Code Usage
+![Claude Code token usage](./grass.svg)
+
+---
+
 ### 🌏 Connect
 - `👨‍💼LinkedIn` ([linkedin.com/in/iksandi/](https://www.linkedin.com/in/iksandi/))
 - `🆇 X` ([twitter.com/iksndi](https://twitter.com/iksndi))

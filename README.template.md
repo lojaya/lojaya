@@ -9,6 +9,11 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 
 ---
 
+### 🤖 Claude Code Usage
+![Claude Code token usage](./grass.svg)
+
+---
+
 ### 🌏 Connect
 - `👨‍💼LinkedIn` ([linkedin.com/in/iksandi/](https://www.linkedin.com/in/iksandi/))
 - `🆇 X` ([twitter.com/iksndi](https://twitter.com/iksndi))
