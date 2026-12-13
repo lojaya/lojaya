@@ -5,7 +5,7 @@ The name is Iksandi
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)** 
 
 ### 📮 Message of the Day
-`0.1 + 0.2` gives you `0.30000000000000004`, and that number is famous enough to own a domain: 0.30000000000000004.com
+`mkdir` used to be a setuid-root binary. Creating a directory meant a `mknod` plus two `link` calls, none of it atomic and all of it root-only, so an entire separate program existed to fake a syscall that didn't exist yet.
 
 
 ---
@@ -26,4 +26,4 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 ---
 
 ### 🗓️ Last Update
-- 2026-12-12T13:58:43+00:00  
+- 2026-12-13T12:08:07+00:00  
