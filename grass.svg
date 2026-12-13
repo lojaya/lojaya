@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="762" height="220" viewBox="0 0 762 220" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
 <rect width="762" height="220" fill="#0d1117"/>
 <rect x="8" y="40" width="746" height="172" rx="6" ry="6" fill="#0d1117" stroke="#30363d"/>
-<text x="8" y="26" fill="#c9d1d9" font-size="14" font-weight="400">42b tokens in the last year</text>
+<text x="8" y="26" fill="#c9d1d9" font-size="14" font-weight="400">43.4b tokens in the last year</text>
 <text x="52" y="70" fill="#7d8590" font-size="12">Dec</text><text x="91" y="70" fill="#7d8590" font-size="12">Jan</text><text x="143" y="70" fill="#7d8590" font-size="12">Feb</text><text x="195" y="70" fill="#7d8590" font-size="12">Mar</text><text x="260" y="70" fill="#7d8590" font-size="12">Apr</text><text x="312" y="70" fill="#7d8590" font-size="12">May</text><text x="377" y="70" fill="#7d8590" font-size="12">Jun</text><text x="429" y="70" fill="#7d8590" font-size="12">Jul</text><text x="481" y="70" fill="#7d8590" font-size="12">Aug</text><text x="546" y="70" fill="#7d8590" font-size="12">Sep</text><text x="598" y="70" fill="#7d8590" font-size="12">Oct</text><text x="650" y="70" fill="#7d8590" font-size="12">Nov</text><text x="715" y="70" fill="#7d8590" font-size="12">Dec</text>
 <text x="46" y="100" fill="#7d8590" font-size="12" text-anchor="end">Mon</text><text x="46" y="126" fill="#7d8590" font-size="12" text-anchor="end">Wed</text><text x="46" y="152" fill="#7d8590" font-size="12" text-anchor="end">Fri</text>
 <rect x="52" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-14" data-value="0" data-level="0"><title>No tokens on December 14th.</title></rect>
@@ -279,7 +279,7 @@
 <rect x="546" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-12" data-value="0" data-level="0"><title>No tokens on September 12th.</title></rect>
 <rect x="559" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-13" data-value="0" data-level="0"><title>No tokens on September 13th.</title></rect>
 <rect x="559" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-14" data-value="375904999" data-level="3"><title>375.9m tokens on September 14th.</title></rect>
-<rect x="559" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-15" data-value="381874687" data-level="4"><title>381.9m tokens on September 15th.</title></rect>
+<rect x="559" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-15" data-value="381874687" data-level="3"><title>381.9m tokens on September 15th.</title></rect>
 <rect x="559" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-16" data-value="456061525" data-level="4"><title>456.1m tokens on September 16th.</title></rect>
 <rect x="559" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-17" data-value="570823300" data-level="4"><title>570.8m tokens on September 17th.</title></rect>
 <rect x="559" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-18" data-value="445770911" data-level="4"><title>445.8m tokens on September 18th.</title></rect>
@@ -368,7 +368,7 @@
 <rect x="715" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-10" data-value="1521537809" data-level="4"><title>1.5b tokens on December 10th.</title></rect>
 <rect x="715" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-11" data-value="1117288607" data-level="4"><title>1.1b tokens on December 11th.</title></rect>
 <rect x="715" y="156" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-12" data-value="674210823" data-level="4"><title>674.2m tokens on December 12th.</title></rect>
-<rect x="728" y="78" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-12-13" data-value="269031972" data-level="3"><title>269m tokens on December 13th.</title></rect>
+<rect x="728" y="78" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-13" data-value="1659412000" data-level="4"><title>1.7b tokens on December 13th.</title></rect>
 
     <text x="638" y="182" fill="#7d8590" font-size="12" text-anchor="end">Less</text>
     <rect x="644" y="173" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)"/><rect x="657" y="173" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)"/><rect x="670" y="173" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)"/><rect x="683" y="173" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)"/><rect x="696" y="173" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)"/>
