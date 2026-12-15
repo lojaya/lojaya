@@ -5,7 +5,7 @@ The name is Iksandi
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)** 
 
 ### 📮 Message of the Day
-Dijkstra's original term for deadlock was "deadly embrace". It's a better name and we lost it.
+The first Unix epoch started on 1 January 1971 and ticked sixty times a second, which gave it roughly two and a half years before it overflowed. They moved it back to 1970 and slowed it to one tick per second. The next wall is 03:14:07 UTC on 19 January 2038.
 
 
 ---
@@ -26,4 +26,4 @@ Dijkstra's original term for deadlock was "deadly embrace". It's a better name a
 ---
 
 ### 🗓️ Last Update
-- 2026-12-14T12:57:24+00:00  
+- 2026-12-15T18:47:03+00:00  
