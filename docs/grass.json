@@ -1,6 +1,6 @@
 {
- "header": "48.9b tokens in the last year · ≈$21.9k+ at API prices · 134 active days · 🔥 24-day streak, best yet",
- "tokens": 48947010838,
+ "header": "49.2b tokens in the last year · ≈$21.9k+ at API prices · 134 active days · 🔥 24-day streak, best yet",
+ "tokens": 49158516446,
  "usd": "$21.9k+",
  "active": 134,
  "current": 24,
@@ -17,11 +17,11 @@
   },
   {
    "name": "Opus 5",
-   "share": 24.3
+   "share": 24.2
   },
   {
    "name": "Fable 5.2",
-   "share": 6.2
+   "share": 6.4
   },
   {
    "name": "gpt-5.6-sol",

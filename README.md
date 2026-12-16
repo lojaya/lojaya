@@ -2,8 +2,6 @@
 
 <p>
 <a href="https://www.linkedin.com/in/iksandi/"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linkedin&theme=light"><img alt="LinkedIn" src="https://skillicons.dev/icons?i=linkedin&theme=dark" height="24"></picture></a>
-<a href="https://twitter.com/iksndi"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=twitter&theme=light"><img alt="X" src="https://skillicons.dev/icons?i=twitter&theme=dark" height="24"></picture></a>
-<a href="https://instagram.com/iksndi"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=instagram&theme=light"><img alt="Instagram" src="https://skillicons.dev/icons?i=instagram&theme=dark" height="24"></picture></a>
 <a href="https://iksandi.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/icon-blog-light.svg"><img alt="Blog" src="./assets/icon-blog.svg" height="24"></picture></a>
 <a href="mailto:iksandi@lojaya.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=gmail&theme=light"><img alt="Email" src="https://skillicons.dev/icons?i=gmail&theme=dark" height="24"></picture></a>
 &nbsp;&nbsp;
@@ -11,7 +9,7 @@
 </p>
 
 ### ✍🏻 Personal Blog
-I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [Blogging Again #5: The Ninth Theme](https://iksandi.com/posts/ac6a379) · [Blogging Again #4: Spring Cleaning](https://iksandi.com/posts/500a700) · [Blogging Again #3: The Manga Shelf](https://iksandi.com/posts/234d19e)
+I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [How I Code with Claude Now](https://iksandi.com/posts/fdf1f2c) · [Hitting a Google Drive Limit with My Own Script](https://iksandi.com/posts/9a661fa) · [Vikunja, a Jira-Style Board on a Free Server](https://iksandi.com/posts/c4f2ac4)
 
 ### 📮 Message of the Day
 <picture>
@@ -47,4 +45,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 13:10 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 17:44 SGT · refreshed every morning at 08:00 SGT</sub>
