@@ -20,9 +20,6 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
   </picture>
 </a>
 
-### 🎯 Call the Market
-{game}
-
 ### 📮 Message of the Day
 {message}
 

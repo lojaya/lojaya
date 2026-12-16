@@ -7,8 +7,6 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
-import game
-
 MESSAGES_FILE = 'messages.json'
 FEED_URL = 'https://iksandi.com/rss.xml'
 CHART_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range={}&interval=1d'
@@ -152,7 +150,7 @@ def banner_svg(change):
 
 
 def market():
-    """Redraw assets/market*.svg and the banner mood, and score finished game rounds; returns the last IHSG close for the log."""
+    """Redraw assets/market*.svg and the banner mood; returns the last IHSG close for the log."""
     points = daily_closes('%5EJKSE', '3mo')
     fx = fx_rates()
     for theme, name in (('dark', 'market'), ('light', 'market-light')):
@@ -160,9 +158,6 @@ def market():
             f.write(market_svg(points, fx, theme))
     with open('assets/banner.svg', 'w', encoding='utf-8') as f:
         f.write(banner_svg((points[-1][1] / points[-2][1] - 1) * 100))
-    state = game.load()
-    game.score(state, points, datetime.now(game.WIB).date())
-    game.save(state)
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
 
 
@@ -272,7 +267,6 @@ if __name__ == '__main__':
         out = (f.read()
                .replace('{message}', message_card(message_of_the_day(now.date())))
                .replace('{posts}', safely(latest_posts))
-               .replace('{game}', game.render(game.load()))
                .replace('{updated}', f'{now:%A, %d %B %Y · %H:%M} SGT'))
     with open('README.md', 'w', encoding='utf-8') as f:
         f.write(out)
