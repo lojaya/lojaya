@@ -1,31 +1,40 @@
-### Hi there 👋
-The name is Iksandi
+<img alt="Iksandi Lojaya: building software, writing about investment and coding" src="./assets/banner.svg" width="100%">
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-iksandi-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/iksandi/) [![X](https://img.shields.io/badge/X-iksndi-000000?logo=x&logoColor=white)](https://twitter.com/iksndi) [![Instagram](https://img.shields.io/badge/Instagram-iksndi-E4405F?logo=instagram&logoColor=white)](https://instagram.com/iksndi) [![Blog](https://img.shields.io/badge/Blog-iksandi.com-ff9c47?logo=rss&logoColor=white)](https://iksandi.com) [![Email](https://img.shields.io/badge/Email-iksandi%40lojaya.com-d96a14?logo=minutemailer&logoColor=white)](mailto:iksandi@lojaya.com)
 
 ### ✍🏻 Personal Blog
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)**. Latest:
 
-- [Blogging Again #5: The Ninth Theme](https://iksandi.com/posts/ac6a379) · Dec 13, 2026
-- [Blogging Again #4: Spring Cleaning](https://iksandi.com/posts/500a700) · Dec 13, 2026
-- [Blogging Again #3: The Manga Shelf](https://iksandi.com/posts/234d19e) · Dec 13, 2026
+<table>
+<tr><td width="33%" valign="top"><a href="https://iksandi.com/posts/ac6a379"><img src="https://iksandi.com/api/files/pbc_1125843985/dlapcwuejy9byh9/p5_cover_g0mpmevcjp.jpg" alt="" width="260"></a></td><td width="33%" valign="top"><a href="https://iksandi.com/posts/500a700"><img src="https://iksandi.com/api/files/pbc_1125843985/6bowm9b5if5y6dn/p4_cover_jslg9mx1hx.jpg" alt="" width="260"></a></td><td width="33%" valign="top"><a href="https://iksandi.com/posts/234d19e"><img src="https://iksandi.com/api/files/pbc_1125843985/6dc6gl7fz6atwbq/p3_cover_8t9mzhmdqc.jpg" alt="" width="260"></a></td></tr>
+<tr><td valign="top"><a href="https://iksandi.com/posts/ac6a379"><b>Blogging Again #5: The Ninth Theme</b></a><br><sub>Dec 13, 2026</sub></td><td valign="top"><a href="https://iksandi.com/posts/500a700"><b>Blogging Again #4: Spring Cleaning</b></a><br><sub>Dec 13, 2026</sub></td><td valign="top"><a href="https://iksandi.com/posts/234d19e"><b>Blogging Again #3: The Manga Shelf</b></a><br><sub>Dec 13, 2026</sub></td></tr>
+</table>
 
 ### 📈 Market
-**IHSG** `5,120.50` 🔴 ▼ 0.97% · 1M `▅▅▄▂▂▃▃▃▃▅▆█▇▇▇▆▆▄▅▂▂▁` · close of Dec 15
+<a href="https://finance.yahoo.com/quote/%5EJKSE/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ihsg-light.svg">
+    <img alt="IHSG over the last three months" src="./assets/ihsg.svg">
+  </picture>
+</a>
 
 ### 📮 Message of the Day
-Grace Hopper's moth didn't give us the word. Edison was already calling faults "bugs" in his letters in the 1870s. The joke is right there in the logbook: "First actual case of bug being found." Actual. They'd been saying it for decades.
-
+Ask for a review of ten lines and you get ten comments. Ask for five hundred and you get "looks good to me".
 
 ---
 
 ### 🤖 Claude Code Usage
 <a href="https://lojaya.github.io/lojaya/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./grass-light.svg">
-    <img alt="Claude Code token usage" src="./grass.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/grass-light.svg">
+    <img alt="Claude Code token usage" src="./assets/grass.svg">
   </picture>
 </a>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/models-light.svg">
+  <img alt="Share of tokens per Claude model" src="./assets/models.svg">
+</picture>
 
 <sub>Hover the days and see per-model usage on the <a href="https://lojaya.github.io/lojaya/">interactive version</a>.</sub>
 
@@ -37,5 +46,4 @@ Grace Hopper's moth didn't give us the word. Edison was already calling faults "
 
 ---
 
-### 🗓️ Last Update
-- 2026-12-16T01:45:26+00:00  
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 11:48 SGT · refreshed every morning at 08:00 SGT</sub>
