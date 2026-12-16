@@ -110,17 +110,72 @@ function modelName(id) {
   return m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}${m[3] ? `.${m[3]}` : ""}` : id;
 }
 
+/** Tokens per model name over the window, largest first, plus their sum. */
+function modelTotals(buckets) {
+  const byName = new Map();
+  for (const bucket of buckets.values()) {
+    for (const [id, tokens] of bucket.modelTokens) byName.set(modelName(id), (byName.get(modelName(id)) ?? 0) + tokens);
+  }
+  return { sum: [...byName.values()].reduce((a, b) => a + b, 0), sorted: [...byName].sort((a, b) => b[1] - a[1]) };
+}
+
+/** Isometric city of the year: one tower per day, height by tokens, rising on load. */
+function skylineSvg(buckets, theme) {
+  const c = theme === "dark"
+    ? { bg: "#0d1117", border: "#30363d", text: "#c9d1d9", muted: "#8b949e", empty: "#161b22", levels: ["#4a1d05", "#913a05", "#d96a14", "#ff9c47"] }
+    : { bg: "#ffffff", border: "#d0d7de", text: "#1f2328", muted: "#57606a", empty: "#ebedf0", levels: ["#ffd9b3", "#ffb066", "#ff8c2a", "#d96a14"] };
+  const shade = (hex, k) => `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("")}`;
+  const [ux, uy, vx, vy, tall] = [12.4, -2.5, 6, 5, 90];
+  const first = Date.parse(`${sinceDay}T00:00:00Z`);
+  const offset = new Date(first).getUTCDay();
+  const days = Math.round((Date.parse(`${untilDay}T00:00:00Z`) - first) / 86_400_000) + 1;
+  const weeks = Math.ceil((days + offset) / 7);
+  const [ox, oy] = [24, 60 + tall + weeks * -uy];
+  const at = (col, row, lift = 0) => [ox + col * ux + row * vx, oy + col * uy + row * vy - lift];
+  const poly = (points, fill, extra = "") => `<polygon points="${points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")}" fill="${fill}"${extra}/>`;
+  const max = Math.max(...[...buckets.values()].map((bucket) => bucket.tokens), 1);
+  const cells = [];
+  for (let i = 0; i < days; i++) {
+    const date = new Date(first + i * 86_400_000).toISOString().slice(0, 10);
+    cells.push({ date, col: Math.floor((i + offset) / 7), row: (i + offset) % 7, tokens: buckets.get(date)?.tokens ?? 0 });
+  }
+  cells.sort((a, b) => a.row - b.row || b.col - a.col);
+  let towers = "";
+  let peak = null;
+  for (const { date, col, row, tokens } of cells) {
+    const h = tokens ? Math.max(2, Math.sqrt(tokens / max) * tall) : 0;
+    const base = [at(col, row), at(col + 1, row), at(col + 1, row + 1), at(col, row + 1)];
+    if (!h) {
+      towers += poly(base, c.empty);
+      continue;
+    }
+    const color = c.levels[Math.min(3, Math.floor((h / tall) * 4))];
+    const top = [at(col, row, h), at(col + 1, row, h), at(col + 1, row + 1, h), at(col, row + 1, h)];
+    const left = [at(col, row), at(col, row + 1), at(col, row + 1, h), at(col, row, h)];
+    const front = [at(col, row + 1), at(col + 1, row + 1), at(col + 1, row + 1, h), at(col, row + 1, h)];
+    towers += `<g class="t" style="animation-delay:${(col * 0.02).toFixed(2)}s"><title>${date}: ${formatMetricValue(tokens, "tokens")} tokens</title>`
+      + poly(left, shade(color, 0.72)) + poly(front, shade(color, 0.55)) + poly(top, color) + "</g>";
+    if (tokens === max) peak = { date, tokens, x: top[0][0] + 9, y: top[0][1] - 8 };
+  }
+  const height = Math.ceil(at(0, 7)[1] + 16);
+  const label = peak ? `<text x="${peak.x.toFixed(1)}" y="${peak.y.toFixed(1)}" fill="${c.text}" font-size="11" text-anchor="middle">peak ${formatMetricValue(peak.tokens, "tokens")} · ${peak.date.slice(5)}</text>` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="762" height="${height}" viewBox="0 0 762 ${height}" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
+<title>Claude Code skyline: one tower per day over the last year, height by tokens</title>
+<style>.t{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:50% 100%}@keyframes rise{from{transform:scaleY(0)}}</style>
+<rect width="762" height="${height}" fill="${c.bg}"/>
+<text x="8" y="26" fill="${c.text}" font-size="14">Claude Code skyline · one tower per day, height by tokens</text>
+${towers}
+${label}
+</svg>
+`;
+}
+
 /** Tall segmented bar of each model's share of tokens, models under 2% folded into Other. */
 function modelMixSvg(buckets, theme) {
   const c = theme === "dark"
     ? { bg: "#0d1117", border: "#30363d", text: "#c9d1d9", muted: "#8b949e", slots: ["#338ced", "#e76624", "#00a888", "#d28e05"], other: "#6e7681" }
     : { bg: "#ffffff", border: "#d0d7de", text: "#1f2328", muted: "#57606a", slots: ["#257de0", "#f47230", "#00b894", "#f2a600"], other: "#8c959f" };
-  const byName = new Map();
-  for (const bucket of buckets.values()) {
-    for (const [id, tokens] of bucket.modelTokens) byName.set(modelName(id), (byName.get(modelName(id)) ?? 0) + tokens);
-  }
-  const sum = [...byName.values()].reduce((a, b) => a + b, 0);
-  const sorted = [...byName].sort((a, b) => b[1] - a[1]);
+  const { sum, sorted } = modelTotals(buckets);
   const named = sorted.filter(([, tokens], i) => i < c.slots.length && tokens / sum >= 0.02);
   const rest = sum - named.reduce((a, [, tokens]) => a + tokens, 0);
   const parts = [...named.map(([name, tokens], i) => ({ name, tokens, fill: c.slots[i] })), ...(rest > 0 ? [{ name: "Other", tokens: rest, fill: c.other }] : [])];
@@ -174,9 +229,26 @@ writeFileSync(new URL("./assets/grass.svg", import.meta.url), svg("dark"));
 writeFileSync(new URL("./assets/grass-light.svg", import.meta.url), svg("light"));
 writeFileSync(new URL("./assets/models.svg", import.meta.url), modelMixSvg(buckets, "dark"));
 writeFileSync(new URL("./assets/models-light.svg", import.meta.url), modelMixSvg(buckets, "light"));
-mkdirSync(new URL("./docs/", import.meta.url), { recursive: true });
+writeFileSync(new URL("./assets/skyline.svg", import.meta.url), skylineSvg(buckets, "dark"));
+writeFileSync(new URL("./assets/skyline-light.svg", import.meta.url), skylineSvg(buckets, "light"));
+mkdirSync(new URL("./docs/grass/", import.meta.url), { recursive: true });
+const models = modelTotals(buckets);
 writeFileSync(
-  new URL("./docs/index.html", import.meta.url),
+  new URL("./docs/grass.json", import.meta.url),
+  JSON.stringify({
+    header,
+    tokens: s.tokens,
+    usd,
+    active: s.active,
+    current: s.current,
+    longest: s.longest,
+    peak: s.peak && { date: s.peak.date, tokens: s.peak.tokens },
+    machines: ledgerFiles(dir).length,
+    models: models.sorted.slice(0, 5).map(([name, tokens]) => ({ name, share: Math.round((tokens / models.sum) * 1000) / 10 })),
+  }, null, 1) + "\n",
+);
+writeFileSync(
+  new URL("./docs/grass/index.html", import.meta.url),
   renderHtml(svg("dark"), {
     theme: "dark",
     title: "Iksandi's Claude Code grass",

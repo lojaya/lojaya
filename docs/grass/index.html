@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iksandi&#39;s Claude Code grass</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .cc-section { max-width: 100%; }
+  .cc-section-title { font-size: 14px; color: #c9d1d9; margin-bottom: 8px; }
+  .cc-frame {
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    background: #0d1117;
+  }
+  @media (max-width: 800px) {
+    .cc-frame { overflow: hidden; }
+    .cc-scroll {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cc-scroll::-webkit-scrollbar { display: none; }
+  }
+  .cc-scroll svg rect[data-date]:hover {
+    stroke: #ffffff;
+    stroke-width: 1;
+    cursor: default;
+  }
+  #cc-grass-scroll > svg > text:first-of-type { display: none; }
+  #cc-grass-scroll > svg > rect:first-child,
+  #cc-grass-scroll > svg > rect:nth-child(2) { display: none; }
+  #cc-grass-scroll > svg { margin-top: -40px; }
+  .cc-scroll svg rect[data-week] { cursor: default; }
+  .cc-scroll svg rect[data-week]:hover { opacity: 0.85; }
+  .cc-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 16px;
+    border-top: 1px solid #21262d;
+    font-size: 11px;
+    color: #7d8590;
+  }
+  .cc-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+  }
+  .cc-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cc-legend i {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: inline-block;
+    font-style: normal;
+  }
+</style>
+</head>
+<body>
+<div class="cc-section" id="cc-grass-section">
+  <div class="cc-section-title" id="cc-grass-title"></div>
+  <div class="cc-frame">
+    <div class="cc-scroll" id="cc-grass-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="220" viewBox="0 0 762 220" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
+<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>
+<rect width="762" height="220" fill="#0d1117"/>
+<rect x="8" y="40" width="746" height="172" rx="6" ry="6" fill="#0d1117" stroke="#30363d"/>
+<text x="8" y="26" fill="#c9d1d9" font-size="14" font-weight="400">48.9b tokens in the last year · ≈$21.9k+ at API prices · 134 active days · 🔥 24-day streak, best yet</text>
+<text x="52" y="70" fill="#7d8590" font-size="12">Dec</text><text x="91" y="70" fill="#7d8590" font-size="12">Jan</text><text x="143" y="70" fill="#7d8590" font-size="12">Feb</text><text x="195" y="70" fill="#7d8590" font-size="12">Mar</text><text x="260" y="70" fill="#7d8590" font-size="12">Apr</text><text x="312" y="70" fill="#7d8590" font-size="12">May</text><text x="377" y="70" fill="#7d8590" font-size="12">Jun</text><text x="429" y="70" fill="#7d8590" font-size="12">Jul</text><text x="481" y="70" fill="#7d8590" font-size="12">Aug</text><text x="546" y="70" fill="#7d8590" font-size="12">Sep</text><text x="598" y="70" fill="#7d8590" font-size="12">Oct</text><text x="650" y="70" fill="#7d8590" font-size="12">Nov</text><text x="715" y="70" fill="#7d8590" font-size="12">Dec</text>
+<text x="46" y="100" fill="#7d8590" font-size="12" text-anchor="end">Mon</text><text x="46" y="126" fill="#7d8590" font-size="12" text-anchor="end">Wed</text><text x="46" y="152" fill="#7d8590" font-size="12" text-anchor="end">Fri</text>
+<rect x="52" style="animation-delay:0.000s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-14" data-value="0" data-level="0"><title>No tokens on December 14th.</title></rect>
+<rect x="52" style="animation-delay:0.000s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-15" data-value="0" data-level="0"><title>No tokens on December 15th.</title></rect>
+<rect x="52" style="animation-delay:0.000s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-16" data-value="0" data-level="0"><title>No tokens on December 16th.</title></rect>
+<rect x="52" style="animation-delay:0.000s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-17" data-value="0" data-level="0"><title>No tokens on December 17th.</title></rect>
+<rect x="52" style="animation-delay:0.000s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-18" data-value="0" data-level="0"><title>No tokens on December 18th.</title></rect>
+<rect x="52" style="animation-delay:0.000s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-19" data-value="0" data-level="0"><title>No tokens on December 19th.</title></rect>
+<rect x="52" style="animation-delay:0.000s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-20" data-value="0" data-level="0"><title>No tokens on December 20th.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-21" data-value="0" data-level="0"><title>No tokens on December 21st.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-22" data-value="0" data-level="0"><title>No tokens on December 22nd.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-23" data-value="0" data-level="0"><title>No tokens on December 23rd.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-24" data-value="0" data-level="0"><title>No tokens on December 24th.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-25" data-value="0" data-level="0"><title>No tokens on December 25th.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-26" data-value="0" data-level="0"><title>No tokens on December 26th.</title></rect>
+<rect x="65" style="animation-delay:0.016s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-27" data-value="0" data-level="0"><title>No tokens on December 27th.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-28" data-value="0" data-level="0"><title>No tokens on December 28th.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-29" data-value="0" data-level="0"><title>No tokens on December 29th.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-30" data-value="0" data-level="0"><title>No tokens on December 30th.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2025-12-31" data-value="0" data-level="0"><title>No tokens on December 31st.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-01" data-value="0" data-level="0"><title>No tokens on January 1st.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-02" data-value="0" data-level="0"><title>No tokens on January 2nd.</title></rect>
+<rect x="78" style="animation-delay:0.031s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-03" data-value="0" data-level="0"><title>No tokens on January 3rd.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-04" data-value="0" data-level="0"><title>No tokens on January 4th.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-05" data-value="0" data-level="0"><title>No tokens on January 5th.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-06" data-value="0" data-level="0"><title>No tokens on January 6th.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-07" data-value="0" data-level="0"><title>No tokens on January 7th.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-08" data-value="0" data-level="0"><title>No tokens on January 8th.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-09" data-value="0" data-level="0"><title>No tokens on January 9th.</title></rect>
+<rect x="91" style="animation-delay:0.047s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-10" data-value="0" data-level="0"><title>No tokens on January 10th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-11" data-value="0" data-level="0"><title>No tokens on January 11th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-12" data-value="0" data-level="0"><title>No tokens on January 12th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-13" data-value="0" data-level="0"><title>No tokens on January 13th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-14" data-value="0" data-level="0"><title>No tokens on January 14th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-15" data-value="0" data-level="0"><title>No tokens on January 15th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-16" data-value="0" data-level="0"><title>No tokens on January 16th.</title></rect>
+<rect x="104" style="animation-delay:0.062s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-17" data-value="0" data-level="0"><title>No tokens on January 17th.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-18" data-value="0" data-level="0"><title>No tokens on January 18th.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-19" data-value="0" data-level="0"><title>No tokens on January 19th.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-20" data-value="0" data-level="0"><title>No tokens on January 20th.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-21" data-value="0" data-level="0"><title>No tokens on January 21st.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-22" data-value="0" data-level="0"><title>No tokens on January 22nd.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-23" data-value="0" data-level="0"><title>No tokens on January 23rd.</title></rect>
+<rect x="117" style="animation-delay:0.078s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-24" data-value="0" data-level="0"><title>No tokens on January 24th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-25" data-value="0" data-level="0"><title>No tokens on January 25th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-26" data-value="0" data-level="0"><title>No tokens on January 26th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-27" data-value="0" data-level="0"><title>No tokens on January 27th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-28" data-value="0" data-level="0"><title>No tokens on January 28th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-29" data-value="0" data-level="0"><title>No tokens on January 29th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-30" data-value="0" data-level="0"><title>No tokens on January 30th.</title></rect>
+<rect x="130" style="animation-delay:0.094s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-01-31" data-value="0" data-level="0"><title>No tokens on January 31st.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-01" data-value="0" data-level="0"><title>No tokens on February 1st.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-02" data-value="0" data-level="0"><title>No tokens on February 2nd.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-03" data-value="0" data-level="0"><title>No tokens on February 3rd.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-04" data-value="0" data-level="0"><title>No tokens on February 4th.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-05" data-value="0" data-level="0"><title>No tokens on February 5th.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-06" data-value="0" data-level="0"><title>No tokens on February 6th.</title></rect>
+<rect x="143" style="animation-delay:0.109s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-07" data-value="0" data-level="0"><title>No tokens on February 7th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-08" data-value="0" data-level="0"><title>No tokens on February 8th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-09" data-value="0" data-level="0"><title>No tokens on February 9th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-10" data-value="0" data-level="0"><title>No tokens on February 10th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="117" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-02-11" data-value="3069138" data-level="1"><title>3.1m tokens on February 11th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-12" data-value="0" data-level="0"><title>No tokens on February 12th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-13" data-value="0" data-level="0"><title>No tokens on February 13th.</title></rect>
+<rect x="156" style="animation-delay:0.125s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-14" data-value="0" data-level="0"><title>No tokens on February 14th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-15" data-value="0" data-level="0"><title>No tokens on February 15th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-16" data-value="0" data-level="0"><title>No tokens on February 16th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-17" data-value="0" data-level="0"><title>No tokens on February 17th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-18" data-value="0" data-level="0"><title>No tokens on February 18th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-19" data-value="0" data-level="0"><title>No tokens on February 19th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-20" data-value="0" data-level="0"><title>No tokens on February 20th.</title></rect>
+<rect x="169" style="animation-delay:0.140s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-21" data-value="0" data-level="0"><title>No tokens on February 21st.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-22" data-value="0" data-level="0"><title>No tokens on February 22nd.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-23" data-value="0" data-level="0"><title>No tokens on February 23rd.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-24" data-value="0" data-level="0"><title>No tokens on February 24th.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="117" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-02-25" data-value="2277854" data-level="1"><title>2.3m tokens on February 25th.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-26" data-value="0" data-level="0"><title>No tokens on February 26th.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-27" data-value="0" data-level="0"><title>No tokens on February 27th.</title></rect>
+<rect x="182" style="animation-delay:0.156s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-02-28" data-value="0" data-level="0"><title>No tokens on February 28th.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-01" data-value="0" data-level="0"><title>No tokens on March 1st.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-02" data-value="0" data-level="0"><title>No tokens on March 2nd.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-03" data-value="0" data-level="0"><title>No tokens on March 3rd.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-04" data-value="0" data-level="0"><title>No tokens on March 4th.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-05" data-value="0" data-level="0"><title>No tokens on March 5th.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-06" data-value="0" data-level="0"><title>No tokens on March 6th.</title></rect>
+<rect x="195" style="animation-delay:0.172s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-07" data-value="0" data-level="0"><title>No tokens on March 7th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-08" data-value="0" data-level="0"><title>No tokens on March 8th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-09" data-value="0" data-level="0"><title>No tokens on March 9th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-10" data-value="0" data-level="0"><title>No tokens on March 10th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-11" data-value="0" data-level="0"><title>No tokens on March 11th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-12" data-value="0" data-level="0"><title>No tokens on March 12th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-13" data-value="0" data-level="0"><title>No tokens on March 13th.</title></rect>
+<rect x="208" style="animation-delay:0.187s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-14" data-value="0" data-level="0"><title>No tokens on March 14th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-15" data-value="0" data-level="0"><title>No tokens on March 15th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-16" data-value="0" data-level="0"><title>No tokens on March 16th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-17" data-value="0" data-level="0"><title>No tokens on March 17th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-18" data-value="0" data-level="0"><title>No tokens on March 18th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-19" data-value="0" data-level="0"><title>No tokens on March 19th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-20" data-value="0" data-level="0"><title>No tokens on March 20th.</title></rect>
+<rect x="221" style="animation-delay:0.203s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-21" data-value="0" data-level="0"><title>No tokens on March 21st.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-22" data-value="0" data-level="0"><title>No tokens on March 22nd.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-23" data-value="0" data-level="0"><title>No tokens on March 23rd.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-24" data-value="0" data-level="0"><title>No tokens on March 24th.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-25" data-value="0" data-level="0"><title>No tokens on March 25th.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-26" data-value="0" data-level="0"><title>No tokens on March 26th.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-27" data-value="0" data-level="0"><title>No tokens on March 27th.</title></rect>
+<rect x="234" style="animation-delay:0.218s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-28" data-value="0" data-level="0"><title>No tokens on March 28th.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-29" data-value="0" data-level="0"><title>No tokens on March 29th.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-30" data-value="0" data-level="0"><title>No tokens on March 30th.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-03-31" data-value="0" data-level="0"><title>No tokens on March 31st.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-01" data-value="0" data-level="0"><title>No tokens on April 1st.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-02" data-value="0" data-level="0"><title>No tokens on April 2nd.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-03" data-value="0" data-level="0"><title>No tokens on April 3rd.</title></rect>
+<rect x="247" style="animation-delay:0.234s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-04" data-value="0" data-level="0"><title>No tokens on April 4th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-05" data-value="0" data-level="0"><title>No tokens on April 5th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-06" data-value="0" data-level="0"><title>No tokens on April 6th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-07" data-value="0" data-level="0"><title>No tokens on April 7th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-08" data-value="0" data-level="0"><title>No tokens on April 8th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-09" data-value="0" data-level="0"><title>No tokens on April 9th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-10" data-value="0" data-level="0"><title>No tokens on April 10th.</title></rect>
+<rect x="260" style="animation-delay:0.250s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-11" data-value="0" data-level="0"><title>No tokens on April 11th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-12" data-value="0" data-level="0"><title>No tokens on April 12th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-13" data-value="0" data-level="0"><title>No tokens on April 13th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-14" data-value="0" data-level="0"><title>No tokens on April 14th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-15" data-value="0" data-level="0"><title>No tokens on April 15th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-16" data-value="0" data-level="0"><title>No tokens on April 16th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-17" data-value="0" data-level="0"><title>No tokens on April 17th.</title></rect>
+<rect x="273" style="animation-delay:0.265s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-18" data-value="0" data-level="0"><title>No tokens on April 18th.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-19" data-value="0" data-level="0"><title>No tokens on April 19th.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-20" data-value="0" data-level="0"><title>No tokens on April 20th.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-21" data-value="0" data-level="0"><title>No tokens on April 21st.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-22" data-value="0" data-level="0"><title>No tokens on April 22nd.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-23" data-value="0" data-level="0"><title>No tokens on April 23rd.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-24" data-value="0" data-level="0"><title>No tokens on April 24th.</title></rect>
+<rect x="286" style="animation-delay:0.281s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-25" data-value="0" data-level="0"><title>No tokens on April 25th.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-26" data-value="0" data-level="0"><title>No tokens on April 26th.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-27" data-value="0" data-level="0"><title>No tokens on April 27th.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-28" data-value="0" data-level="0"><title>No tokens on April 28th.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-29" data-value="0" data-level="0"><title>No tokens on April 29th.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-04-30" data-value="0" data-level="0"><title>No tokens on April 30th.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-01" data-value="0" data-level="0"><title>No tokens on May 1st.</title></rect>
+<rect x="299" style="animation-delay:0.296s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-02" data-value="0" data-level="0"><title>No tokens on May 2nd.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-03" data-value="0" data-level="0"><title>No tokens on May 3rd.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-04" data-value="0" data-level="0"><title>No tokens on May 4th.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-05" data-value="0" data-level="0"><title>No tokens on May 5th.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-06" data-value="0" data-level="0"><title>No tokens on May 6th.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-07" data-value="0" data-level="0"><title>No tokens on May 7th.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-08" data-value="0" data-level="0"><title>No tokens on May 8th.</title></rect>
+<rect x="312" style="animation-delay:0.312s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-09" data-value="0" data-level="0"><title>No tokens on May 9th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-10" data-value="0" data-level="0"><title>No tokens on May 10th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-11" data-value="0" data-level="0"><title>No tokens on May 11th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-12" data-value="0" data-level="0"><title>No tokens on May 12th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-13" data-value="0" data-level="0"><title>No tokens on May 13th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-14" data-value="0" data-level="0"><title>No tokens on May 14th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-15" data-value="0" data-level="0"><title>No tokens on May 15th.</title></rect>
+<rect x="325" style="animation-delay:0.328s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-16" data-value="0" data-level="0"><title>No tokens on May 16th.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-17" data-value="0" data-level="0"><title>No tokens on May 17th.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-18" data-value="0" data-level="0"><title>No tokens on May 18th.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-19" data-value="0" data-level="0"><title>No tokens on May 19th.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-20" data-value="0" data-level="0"><title>No tokens on May 20th.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-21" data-value="0" data-level="0"><title>No tokens on May 21st.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-22" data-value="0" data-level="0"><title>No tokens on May 22nd.</title></rect>
+<rect x="338" style="animation-delay:0.343s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-23" data-value="0" data-level="0"><title>No tokens on May 23rd.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-24" data-value="0" data-level="0"><title>No tokens on May 24th.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-25" data-value="0" data-level="0"><title>No tokens on May 25th.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-26" data-value="0" data-level="0"><title>No tokens on May 26th.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-27" data-value="0" data-level="0"><title>No tokens on May 27th.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-28" data-value="0" data-level="0"><title>No tokens on May 28th.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-29" data-value="0" data-level="0"><title>No tokens on May 29th.</title></rect>
+<rect x="351" style="animation-delay:0.359s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-30" data-value="0" data-level="0"><title>No tokens on May 30th.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-05-31" data-value="0" data-level="0"><title>No tokens on May 31st.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-01" data-value="0" data-level="0"><title>No tokens on June 1st.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="104" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-02" data-value="712585" data-level="1"><title>712.6k tokens on June 2nd.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="117" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-03" data-value="805057" data-level="1"><title>805.1k tokens on June 3rd.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-04" data-value="1415720" data-level="1"><title>1.4m tokens on June 4th.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="143" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-05" data-value="278006" data-level="1"><title>278k tokens on June 5th.</title></rect>
+<rect x="364" style="animation-delay:0.374s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-06" data-value="0" data-level="0"><title>No tokens on June 6th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-07" data-value="0" data-level="0"><title>No tokens on June 7th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-08" data-value="0" data-level="0"><title>No tokens on June 8th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-09" data-value="0" data-level="0"><title>No tokens on June 9th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-10" data-value="0" data-level="0"><title>No tokens on June 10th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-11" data-value="0" data-level="0"><title>No tokens on June 11th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-12" data-value="0" data-level="0"><title>No tokens on June 12th.</title></rect>
+<rect x="377" style="animation-delay:0.390s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-13" data-value="0" data-level="0"><title>No tokens on June 13th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-14" data-value="0" data-level="0"><title>No tokens on June 14th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-15" data-value="0" data-level="0"><title>No tokens on June 15th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-16" data-value="0" data-level="0"><title>No tokens on June 16th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-17" data-value="0" data-level="0"><title>No tokens on June 17th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-18" data-value="28710231" data-level="1"><title>28.7m tokens on June 18th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="143" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-19" data-value="16182505" data-level="1"><title>16.2m tokens on June 19th.</title></rect>
+<rect x="390" style="animation-delay:0.406s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-20" data-value="0" data-level="0"><title>No tokens on June 20th.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-21" data-value="0" data-level="0"><title>No tokens on June 21st.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-22" data-value="0" data-level="0"><title>No tokens on June 22nd.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-23" data-value="0" data-level="0"><title>No tokens on June 23rd.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-24" data-value="0" data-level="0"><title>No tokens on June 24th.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-25" data-value="37124421" data-level="1"><title>37.1m tokens on June 25th.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-26" data-value="0" data-level="0"><title>No tokens on June 26th.</title></rect>
+<rect x="403" style="animation-delay:0.421s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-27" data-value="0" data-level="0"><title>No tokens on June 27th.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-06-28" data-value="0" data-level="0"><title>No tokens on June 28th.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="91" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-29" data-value="41311580" data-level="1"><title>41.3m tokens on June 29th.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="104" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-06-30" data-value="1185514" data-level="1"><title>1.2m tokens on June 30th.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="117" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-01" data-value="734082" data-level="1"><title>734.1k tokens on July 1st.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-02" data-value="21798149" data-level="1"><title>21.8m tokens on July 2nd.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-03" data-value="0" data-level="0"><title>No tokens on July 3rd.</title></rect>
+<rect x="416" style="animation-delay:0.437s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-04" data-value="0" data-level="0"><title>No tokens on July 4th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-05" data-value="0" data-level="0"><title>No tokens on July 5th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-06" data-value="0" data-level="0"><title>No tokens on July 6th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="104" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-07" data-value="85905021" data-level="2"><title>85.9m tokens on July 7th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="117" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-08" data-value="57355619" data-level="2"><title>57.4m tokens on July 8th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-09" data-value="0" data-level="0"><title>No tokens on July 9th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="143" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-10" data-value="7166831" data-level="1"><title>7.2m tokens on July 10th.</title></rect>
+<rect x="429" style="animation-delay:0.452s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-11" data-value="0" data-level="0"><title>No tokens on July 11th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-12" data-value="0" data-level="0"><title>No tokens on July 12th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="91" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-13" data-value="828873" data-level="1"><title>828.9k tokens on July 13th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-14" data-value="0" data-level="0"><title>No tokens on July 14th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="117" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-15" data-value="1538104" data-level="1"><title>1.5m tokens on July 15th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-16" data-value="17022930" data-level="1"><title>17m tokens on July 16th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-07-17" data-value="586371828" data-level="4"><title>586.4m tokens on July 17th.</title></rect>
+<rect x="442" style="animation-delay:0.468s" y="156" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-07-18" data-value="238358983" data-level="3"><title>238.4m tokens on July 18th.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="78" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-19" data-value="276934" data-level="1"><title>276.9k tokens on July 19th.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="91" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-20" data-value="15637854" data-level="1"><title>15.6m tokens on July 20th.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-21" data-value="0" data-level="0"><title>No tokens on July 21st.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-22" data-value="0" data-level="0"><title>No tokens on July 22nd.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="130" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-23" data-value="0" data-level="0"><title>No tokens on July 23rd.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="143" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-24" data-value="0" data-level="0"><title>No tokens on July 24th.</title></rect>
+<rect x="455" style="animation-delay:0.484s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-25" data-value="0" data-level="0"><title>No tokens on July 25th.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-07-26" data-value="0" data-level="0"><title>No tokens on July 26th.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-27" data-value="129751777" data-level="2"><title>129.8m tokens on July 27th.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-07-28" data-value="774393145" data-level="4"><title>774.4m tokens on July 28th.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-07-29" data-value="702407181" data-level="4"><title>702.4m tokens on July 29th.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-07-30" data-value="460184432" data-level="4"><title>460.2m tokens on July 30th.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="143" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-07-31" data-value="91355989" data-level="2"><title>91.4m tokens on July 31st.</title></rect>
+<rect x="468" style="animation-delay:0.499s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-01" data-value="0" data-level="0"><title>No tokens on August 1st.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-02" data-value="0" data-level="0"><title>No tokens on August 2nd.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-03" data-value="0" data-level="0"><title>No tokens on August 3rd.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-04" data-value="245523258" data-level="3"><title>245.5m tokens on August 4th.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-05" data-value="0" data-level="0"><title>No tokens on August 5th.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="130" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-06" data-value="344629136" data-level="3"><title>344.6m tokens on August 6th.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="143" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-07" data-value="210797939" data-level="3"><title>210.8m tokens on August 7th.</title></rect>
+<rect x="481" style="animation-delay:0.515s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-08" data-value="0" data-level="0"><title>No tokens on August 8th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-09" data-value="0" data-level="0"><title>No tokens on August 9th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="91" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-10" data-value="0" data-level="0"><title>No tokens on August 10th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="104" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-11" data-value="0" data-level="0"><title>No tokens on August 11th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-12" data-value="432819978" data-level="3"><title>432.8m tokens on August 12th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-08-13" data-value="883657275" data-level="4"><title>883.7m tokens on August 13th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="143" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-14" data-value="205486374" data-level="3"><title>205.5m tokens on August 14th.</title></rect>
+<rect x="494" style="animation-delay:0.530s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-15" data-value="0" data-level="0"><title>No tokens on August 15th.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-16" data-value="0" data-level="0"><title>No tokens on August 16th.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-17" data-value="346657029" data-level="3"><title>346.7m tokens on August 17th.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-18" data-value="251124698" data-level="3"><title>251.1m tokens on August 18th.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-19" data-value="160088780" data-level="3"><title>160.1m tokens on August 19th.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="130" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-20" data-value="177998458" data-level="3"><title>178m tokens on August 20th.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-08-21" data-value="498137319" data-level="4"><title>498.1m tokens on August 21st.</title></rect>
+<rect x="507" style="animation-delay:0.546s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-22" data-value="0" data-level="0"><title>No tokens on August 22nd.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-23" data-value="0" data-level="0"><title>No tokens on August 23rd.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-24" data-value="274091089" data-level="3"><title>274.1m tokens on August 24th.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-25" data-value="141069066" data-level="3"><title>141.1m tokens on August 25th.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-26" data-value="164722968" data-level="3"><title>164.7m tokens on August 26th.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-08-27" data-value="84469829" data-level="2"><title>84.5m tokens on August 27th.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="143" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-08-28" data-value="211386164" data-level="3"><title>211.4m tokens on August 28th.</title></rect>
+<rect x="520" style="animation-delay:0.562s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-29" data-value="0" data-level="0"><title>No tokens on August 29th.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-08-30" data-value="0" data-level="0"><title>No tokens on August 30th.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-08-31" data-value="117765275" data-level="2"><title>117.8m tokens on August 31st.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="104" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-01" data-value="1336823" data-level="1"><title>1.3m tokens on September 1st.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="117" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-02" data-value="47526962" data-level="2"><title>47.5m tokens on September 2nd.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="130" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-03" data-value="194774620" data-level="3"><title>194.8m tokens on September 3rd.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="143" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-04" data-value="118389609" data-level="2"><title>118.4m tokens on September 4th.</title></rect>
+<rect x="533" style="animation-delay:0.577s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-05" data-value="0" data-level="0"><title>No tokens on September 5th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-06" data-value="0" data-level="0"><title>No tokens on September 6th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-07" data-value="289304513" data-level="3"><title>289.3m tokens on September 7th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-08" data-value="980579554" data-level="4"><title>980.6m tokens on September 8th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-09" data-value="699853526" data-level="4"><title>699.9m tokens on September 9th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="130" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-10" data-value="138666715" data-level="3"><title>138.7m tokens on September 10th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-11" data-value="453920075" data-level="4"><title>453.9m tokens on September 11th.</title></rect>
+<rect x="546" style="animation-delay:0.593s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-12" data-value="0" data-level="0"><title>No tokens on September 12th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-13" data-value="0" data-level="0"><title>No tokens on September 13th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-14" data-value="375904999" data-level="3"><title>375.9m tokens on September 14th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-15" data-value="381874687" data-level="3"><title>381.9m tokens on September 15th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-16" data-value="456061525" data-level="4"><title>456.1m tokens on September 16th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-17" data-value="570823300" data-level="4"><title>570.8m tokens on September 17th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-18" data-value="445770911" data-level="4"><title>445.8m tokens on September 18th.</title></rect>
+<rect x="559" style="animation-delay:0.608s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-19" data-value="0" data-level="0"><title>No tokens on September 19th.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-20" data-value="0" data-level="0"><title>No tokens on September 20th.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="91" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-09-21" data-value="472651898" data-level="4"><title>472.7m tokens on September 21st.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-22" data-value="211411100" data-level="3"><title>211.4m tokens on September 22nd.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-09-23" data-value="425320445" data-level="3"><title>425.3m tokens on September 23rd.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-24" data-value="87965932" data-level="2"><title>88m tokens on September 24th.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="143" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-25" data-value="115658658" data-level="2"><title>115.7m tokens on September 25th.</title></rect>
+<rect x="572" style="animation-delay:0.624s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-26" data-value="0" data-level="0"><title>No tokens on September 26th.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-09-27" data-value="0" data-level="0"><title>No tokens on September 27th.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-28" data-value="66634153" data-level="2"><title>66.6m tokens on September 28th.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="104" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-29" data-value="120926032" data-level="2"><title>120.9m tokens on September 29th.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="117" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-09-30" data-value="1181769" data-level="1"><title>1.2m tokens on September 30th.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-01" data-value="38112002" data-level="1"><title>38.1m tokens on October 1st.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="143" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-10-02" data-value="183099419" data-level="3"><title>183.1m tokens on October 2nd.</title></rect>
+<rect x="585" style="animation-delay:0.640s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-03" data-value="0" data-level="0"><title>No tokens on October 3rd.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-04" data-value="0" data-level="0"><title>No tokens on October 4th.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-05" data-value="65862734" data-level="2"><title>65.9m tokens on October 5th.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="104" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-06" data-value="42612084" data-level="1"><title>42.6m tokens on October 6th.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-10-07" data-value="169128549" data-level="3"><title>169.1m tokens on October 7th.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="130" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-08" data-value="9597571" data-level="1"><title>9.6m tokens on October 8th.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="143" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-09" data-value="46906565" data-level="2"><title>46.9m tokens on October 9th.</title></rect>
+<rect x="598" style="animation-delay:0.655s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-10" data-value="0" data-level="0"><title>No tokens on October 10th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-11" data-value="0" data-level="0"><title>No tokens on October 11th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-12" data-value="98263136" data-level="2"><title>98.3m tokens on October 12th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="104" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-10-13" data-value="144120786" data-level="3"><title>144.1m tokens on October 13th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="117" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-14" data-value="0" data-level="0"><title>No tokens on October 14th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-15" data-value="57163574" data-level="2"><title>57.2m tokens on October 15th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="143" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-16" data-value="114542533" data-level="2"><title>114.5m tokens on October 16th.</title></rect>
+<rect x="611" style="animation-delay:0.671s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-17" data-value="0" data-level="0"><title>No tokens on October 17th.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="78" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-18" data-value="15065898" data-level="1"><title>15.1m tokens on October 18th.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="91" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-10-19" data-value="547677952" data-level="4"><title>547.7m tokens on October 19th.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-10-20" data-value="944881358" data-level="4"><title>944.9m tokens on October 20th.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-10-21" data-value="1508782522" data-level="4"><title>1.5b tokens on October 21st.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-22" data-value="51542120" data-level="2"><title>51.5m tokens on October 22nd.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="143" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-23" data-value="68163464" data-level="2"><title>68.2m tokens on October 23rd.</title></rect>
+<rect x="624" style="animation-delay:0.686s" y="156" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-10-24" data-value="152931597" data-level="3"><title>152.9m tokens on October 24th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-10-25" data-value="0" data-level="0"><title>No tokens on October 25th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-26" data-value="89723852" data-level="2"><title>89.7m tokens on October 26th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="104" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-27" data-value="60605703" data-level="2"><title>60.6m tokens on October 27th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="117" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-28" data-value="83111500" data-level="2"><title>83.1m tokens on October 28th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="130" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-10-29" data-value="207693843" data-level="3"><title>207.7m tokens on October 29th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="143" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-30" data-value="26840546" data-level="1"><title>26.8m tokens on October 30th.</title></rect>
+<rect x="637" style="animation-delay:0.702s" y="156" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-10-31" data-value="821269" data-level="1"><title>821.3k tokens on October 31st.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="78" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-01" data-value="13544377" data-level="1"><title>13.5m tokens on November 1st.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="91" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-02" data-value="64549717" data-level="2"><title>64.5m tokens on November 2nd.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="104" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-03" data-value="76368309" data-level="2"><title>76.4m tokens on November 3rd.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-04" data-value="200551595" data-level="3"><title>200.6m tokens on November 4th.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-11-05" data-value="851099035" data-level="4"><title>851.1m tokens on November 5th.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="143" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-06" data-value="131096420" data-level="3"><title>131.1m tokens on November 6th.</title></rect>
+<rect x="650" style="animation-delay:0.718s" y="156" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-07" data-value="47844008" data-level="2"><title>47.8m tokens on November 7th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="78" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-08" data-value="60263310" data-level="2"><title>60.3m tokens on November 8th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="91" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-09" data-value="32795380" data-level="1"><title>32.8m tokens on November 9th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="104" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-10" data-value="44659823" data-level="2"><title>44.7m tokens on November 10th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-11" data-value="157860151" data-level="3"><title>157.9m tokens on November 11th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-12" data-value="55504312" data-level="2"><title>55.5m tokens on November 12th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="143" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-13" data-value="7328393" data-level="1"><title>7.3m tokens on November 13th.</title></rect>
+<rect x="663" style="animation-delay:0.733s" y="156" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-11-14" data-value="0" data-level="0"><title>No tokens on November 14th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-11-15" data-value="0" data-level="0"><title>No tokens on November 15th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="91" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-16" data-value="19551867" data-level="1"><title>19.6m tokens on November 16th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="104" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-17" data-value="9232715" data-level="1"><title>9.2m tokens on November 17th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="117" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-18" data-value="44083142" data-level="2"><title>44.1m tokens on November 18th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-19" data-value="120600799" data-level="2"><title>120.6m tokens on November 19th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-11-20" data-value="683753192" data-level="4"><title>683.8m tokens on November 20th.</title></rect>
+<rect x="676" style="animation-delay:0.749s" y="156" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-21" data-value="9905264" data-level="1"><title>9.9m tokens on November 21st.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="78" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)" data-date="2026-11-22" data-value="0" data-level="0"><title>No tokens on November 22nd.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-23" data-value="361048794" data-level="3"><title>361m tokens on November 23rd.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="104" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-24" data-value="124200508" data-level="2"><title>124.2m tokens on November 24th.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="117" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-25" data-value="177566896" data-level="3"><title>177.6m tokens on November 25th.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="130" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-26" data-value="96133278" data-level="2"><title>96.1m tokens on November 26th.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="143" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-27" data-value="344751676" data-level="3"><title>344.8m tokens on November 27th.</title></rect>
+<rect x="689" style="animation-delay:0.764s" y="156" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-28" data-value="78235589" data-level="2"><title>78.2m tokens on November 28th.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="78" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)" data-date="2026-11-29" data-value="11069982" data-level="1"><title>11.1m tokens on November 29th.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="91" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)" data-date="2026-11-30" data-value="319774015" data-level="3"><title>319.8m tokens on November 30th.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-01" data-value="870238201" data-level="4"><title>870.2m tokens on December 1st.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-02" data-value="1791153103" data-level="4"><title>1.8b tokens on December 2nd.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-03" data-value="1530718667" data-level="4"><title>1.5b tokens on December 3rd.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-04" data-value="1662208861" data-level="4"><title>1.7b tokens on December 4th.</title></rect>
+<rect x="702" style="animation-delay:0.780s" y="156" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-05" data-value="666639897" data-level="4"><title>666.6m tokens on December 5th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="78" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-06" data-value="2686305717" data-level="4"><title>2.7b tokens on December 6th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="91" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-07" data-value="3149113095" data-level="4"><title>3.1b tokens on December 7th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-08" data-value="1281595138" data-level="4"><title>1.3b tokens on December 8th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-09" data-value="1197443288" data-level="4"><title>1.2b tokens on December 9th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="130" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-10" data-value="1549376241" data-level="4"><title>1.5b tokens on December 10th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="143" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-11" data-value="1481923341" data-level="4"><title>1.5b tokens on December 11th.</title></rect>
+<rect x="715" style="animation-delay:0.796s" y="156" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-12" data-value="683851944" data-level="4"><title>683.9m tokens on December 12th.</title></rect>
+<rect x="728" style="animation-delay:0.811s" y="78" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-13" data-value="2423707997" data-level="4"><title>2.4b tokens on December 13th.</title></rect>
+<rect x="728" style="animation-delay:0.811s" y="91" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-14" data-value="1529208639" data-level="4"><title>1.5b tokens on December 14th.</title></rect>
+<rect x="728" style="animation-delay:0.811s" y="104" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-15" data-value="1966528245" data-level="4"><title>2b tokens on December 15th.</title></rect>
+<rect x="728" style="animation-delay:0.811s" y="117" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)" data-date="2026-12-16" data-value="846504133" data-level="4"><title>846.5m tokens on December 16th.</title></rect>
+
+    <text x="638" y="182" fill="#7d8590" font-size="12" text-anchor="end">Less</text>
+    <rect x="644" y="173" width="10" height="10" rx="2" ry="2" fill="#161b22" stroke="rgba(255,255,255,0.05)"/><rect x="657" y="173" width="10" height="10" rx="2" ry="2" fill="#4a1d05" stroke="rgba(255,255,255,0.05)"/><rect x="670" y="173" width="10" height="10" rx="2" ry="2" fill="#913a05" stroke="rgba(255,255,255,0.05)"/><rect x="683" y="173" width="10" height="10" rx="2" ry="2" fill="#d96a14" stroke="rgba(255,255,255,0.05)"/><rect x="696" y="173" width="10" height="10" rx="2" ry="2" fill="#ff9c47" stroke="rgba(255,255,255,0.05)"/>
+    <text x="738" y="182" fill="#7d8590" font-size="12" text-anchor="end">More</text>
+  
+<text x="24" y="182" fill="#7d8590" font-size="12">Generated by cc-grass</text>
+</svg>
+    </div>
+  </div>
+</div>
+<div id="cc-chart" style="max-width:100%;margin-top:32px"></div>
+<script>
+window.__CC_CHART=[{"date":"2026-02-11","models":{"gpt-5.3-codex":3069138},"costs":{"gpt-5.3-codex":1.51}},{"date":"2026-02-25","models":{"gpt-5.3-codex":2277854},"costs":{"gpt-5.3-codex":0.92}},{"date":"2026-06-02","models":{"gpt-5.5":712585},"costs":{"gpt-5.5":0.96}},{"date":"2026-06-03","models":{"gpt-5.5":805057},"costs":{"gpt-5.5":1.41}},{"date":"2026-06-04","models":{"gpt-5.5":1415720},"costs":{"gpt-5.5":2.18}},{"date":"2026-06-05","models":{"gpt-5.4":278006},"costs":{"gpt-5.4":0.22}},{"date":"2026-06-18","models":{"claude-opus-4-8":28710231},"costs":{"claude-opus-4-8":23.73}},{"date":"2026-06-19","models":{"claude-opus-4-8":16182505},"costs":{"claude-opus-4-8":16.39}},{"date":"2026-06-25","models":{"claude-opus-4-8":34254855,"claude-haiku-4-5-20251001":2869566},"costs":{"claude-opus-4-8":36.16,"claude-haiku-4-5-20251001":0.66}},{"date":"2026-06-29","models":{"claude-opus-4-8":41311580},"costs":{"claude-opus-4-8":47.37}},{"date":"2026-06-30","models":{"claude-haiku-4-5-20251001":720246,"claude-opus-4-8":465268},"costs":{"claude-haiku-4-5-20251001":0.16,"claude-opus-4-8":0.91}},{"date":"2026-07-01","models":{"claude-opus-4-8":734082},"costs":{"claude-opus-4-8":0.98}},{"date":"2026-07-02","models":{"claude-haiku-4-5-20251001":16357231,"claude-fable-5":5440918},"costs":{"claude-haiku-4-5-20251001":3.27,"claude-fable-5":24.8}},{"date":"2026-07-07","models":{"claude-fable-5":85905021},"costs":{"claude-fable-5":221.48}},{"date":"2026-07-08","models":{"claude-fable-5":57355619},"costs":{"claude-fable-5":140.36}},{"date":"2026-07-10","models":{"claude-haiku-4-5-20251001":6680645,"claude-fable-5":486186},"costs":{"claude-haiku-4-5-20251001":1.02,"claude-fable-5":3.28}},{"date":"2026-07-19","models":{"gpt-5.5":276934},"costs":{"gpt-5.5":0.56}},{"date":"2026-07-20","models":{"gpt-5.6-sol":15637854},"costs":{"gpt-5.6-sol":16.32}},{"date":"2026-07-28","models":{"claude-opus-5":276475226},"costs":{"claude-opus-5":234.99}},{"date":"2026-07-29","models":{"claude-opus-5":277460065},"costs":{"claude-opus-5":234.18}},{"date":"2026-07-30","models":{"claude-opus-5":111979468},"costs":{"claude-opus-5":95.78}},{"date":"2026-07-31","models":{"claude-opus-5":79276908},"costs":{"claude-opus-5":72.77}},{"date":"2026-08-04","models":{"claude-opus-5":245523258},"costs":{"claude-opus-5":186.23}},{"date":"2026-08-06","models":{"claude-opus-5":332831365,"claude-opus-4-8":11797771},"costs":{"claude-opus-5":203.56,"claude-opus-4-8":17.51}},{"date":"2026-08-07","models":{"claude-opus-5":210797939},"costs":{"claude-opus-5":178.39}},{"date":"2026-08-12","models":{"claude-opus-5":432819978},"costs":{"claude-opus-5":275.37}},{"date":"2026-08-13","models":{"claude-opus-5":830716105},"costs":{"claude-opus-5":606.09}},{"date":"2026-08-14","models":{"claude-opus-5":205486374},"costs":{"claude-opus-5":154.3}},{"date":"2026-08-17","models":{"claude-opus-5":285113011},"costs":{"claude-opus-5":207.93}},{"date":"2026-08-18","models":{"claude-opus-5":251124698},"costs":{"claude-opus-5":188.96}},{"date":"2026-08-19","models":{"claude-opus-5":151831452},"costs":{"claude-opus-5":109.31}},{"date":"2026-08-20","models":{"claude-opus-5":176392866},"costs":{"claude-opus-5":125.24}},{"date":"2026-08-21","models":{"claude-opus-5":498137319},"costs":{"claude-opus-5":339.69}},{"date":"2026-08-24","models":{"claude-opus-5":274091089},"costs":{"claude-opus-5":242.58}},{"date":"2026-08-25","models":{"claude-opus-5":141069066},"costs":{"claude-opus-5":107.27}},{"date":"2026-08-26","models":{"claude-opus-5":164722968},"costs":{"claude-opus-5":126.88}},{"date":"2026-08-27","models":{"claude-opus-5":84469829},"costs":{"claude-opus-5":64.09}},{"date":"2026-08-28","models":{"claude-opus-5":211386164},"costs":{"claude-opus-5":167.56}},{"date":"2026-08-31","models":{"claude-opus-5":117765275},"costs":{"claude-opus-5":98.13}},{"date":"2026-09-01","models":{"claude-opus-5":1336823},"costs":{"claude-opus-5":2.46}},{"date":"2026-09-02","models":{"claude-opus-5":47526962},"costs":{"claude-opus-5":44.79}},{"date":"2026-09-03","models":{"claude-opus-5":194774620},"costs":{"claude-opus-5":207.07}},{"date":"2026-09-04","models":{"claude-opus-5":118389609},"costs":{"claude-opus-5":116.5}},{"date":"2026-09-07","models":{"claude-opus-5":289304513},"costs":{"claude-opus-5":282.4}},{"date":"2026-09-08","models":{"claude-opus-5":980579554},"costs":{"claude-opus-5":767.92}},{"date":"2026-09-09","models":{"claude-opus-5":699853526},"costs":{"claude-opus-5":479.71}},{"date":"2026-09-10","models":{"claude-opus-5":138666715},"costs":{"claude-opus-5":107.94}},{"date":"2026-09-11","models":{"claude-opus-5":453920075},"costs":{"claude-opus-5":285.14}},{"date":"2026-09-14","models":{"claude-opus-5":375904999},"costs":{"claude-opus-5":237.8}},{"date":"2026-09-15","models":{"claude-opus-5":381874687},"costs":{"claude-opus-5":247.58}},{"date":"2026-09-16","models":{"claude-opus-5":456061525},"costs":{"claude-opus-5":290.81}},{"date":"2026-09-17","models":{"claude-opus-5":570823300},"costs":{"claude-opus-5":428.98}},{"date":"2026-09-18","models":{"claude-opus-5":445770911},"costs":{"claude-opus-5":298.61}},{"date":"2026-09-21","models":{"claude-opus-5":472651898},"costs":{"claude-opus-5":304.11}},{"date":"2026-09-22","models":{"claude-opus-5":211411100},"costs":{"claude-opus-5":131.47}},{"date":"2026-09-23","models":{"claude-opus-5-5":318193091,"claude-opus-4-8":5967407,"claude-opus-5":101159947},"costs":{"claude-opus-5-5":121.17,"claude-opus-4-8":17.27,"claude-opus-5":88.57}},{"date":"2026-09-24","models":{"claude-opus-5-5":87965932},"costs":{"claude-opus-5-5":42.42}},{"date":"2026-09-25","models":{"claude-opus-5-5":102704784,"claude-opus-5":12953874},"costs":{"claude-opus-5-5":44.74,"claude-opus-5":12.93}},{"date":"2026-09-28","models":{"claude-opus-5-5":66634153},"costs":{"claude-opus-5-5":33.71}},{"date":"2026-09-29","models":{"claude-opus-5-5":117883142,"claude-haiku-4-5-20251001":3042890},"costs":{"claude-opus-5-5":47.1,"claude-haiku-4-5-20251001":0.48}},{"date":"2026-09-30","models":{"claude-opus-5-5":1181769},"costs":{"claude-opus-5-5":0.31}},{"date":"2026-10-01","models":{"claude-opus-5-5":38112002},"costs":{"claude-opus-5-5":20.25}},{"date":"2026-10-02","models":{"claude-opus-5-5":183099419},"costs":{"claude-opus-5-5":74.76}},{"date":"2026-10-05","models":{"claude-opus-5-5":65862734},"costs":{"claude-opus-5-5":28.99}},{"date":"2026-10-06","models":{"claude-opus-5-5":42612084},"costs":{"claude-opus-5-5":29.51}},{"date":"2026-10-07","models":{"claude-opus-5-5":169128549},"costs":{"claude-opus-5-5":80.34}},{"date":"2026-10-08","models":{"claude-opus-5-5":9597571},"costs":{"claude-opus-5-5":4.41}},{"date":"2026-10-09","models":{"claude-opus-5-5":46906565},"costs":{"claude-opus-5-5":22.03}},{"date":"2026-10-12","models":{"claude-opus-5-5":98263136},"costs":{"claude-opus-5-5":42.49}},{"date":"2026-10-13","models":{"claude-opus-5-5":144120786},"costs":{"claude-opus-5-5":61.58}},{"date":"2026-10-15","models":{"claude-opus-5-5":57163574},"costs":{"claude-opus-5-5":27.17}},{"date":"2026-10-16","models":{"claude-opus-5-5":114542533},"costs":{"claude-opus-5-5":50.25}},{"date":"2026-10-18","models":{"claude-opus-5-5":15065898},"costs":{"claude-opus-5-5":7.64}},{"date":"2026-10-19","models":{"gpt-5.6-sol":81752592,"claude-opus-5-5":465925360},"costs":{"gpt-5.6-sol":46.21,"claude-opus-5-5":186.09}},{"date":"2026-10-20","models":{"claude-opus-5-5":872849237,"gpt-5.6-sol":72032121},"costs":{"claude-opus-5-5":372.36,"gpt-5.6-sol":39.19}},{"date":"2026-10-21","models":{"claude-opus-5-5":1508574941,"gpt-5.6-sol":207581},"costs":{"claude-opus-5-5":618.76,"gpt-5.6-sol":0.26}},{"date":"2026-10-22","models":{"claude-opus-5-5":47028788,"claude-haiku-5-5":4513332},"costs":{"claude-opus-5-5":26.73,"claude-haiku-5-5":null}},{"date":"2026-10-23","models":{"claude-opus-5-5":68163464},"costs":{"claude-opus-5-5":52.75}},{"date":"2026-10-24","models":{"claude-opus-5-5":152931597},"costs":{"claude-opus-5-5":51.83}},{"date":"2026-10-26","models":{"claude-opus-5-5":89723852},"costs":{"claude-opus-5-5":40.68}},{"date":"2026-10-27","models":{"claude-opus-5-5":10954411,"gpt-5.6-sol":49651292},"costs":{"claude-opus-5-5":9.7,"gpt-5.6-sol":25.02}},{"date":"2026-10-28","models":{"gpt-5.6-sol":83111500},"costs":{"gpt-5.6-sol":37.24}},{"date":"2026-10-29","models":{"gpt-5.6-sol":167962886,"claude-opus-5-5":39730957},"costs":{"gpt-5.6-sol":81.03,"claude-opus-5-5":17.04}},{"date":"2026-10-30","models":{"gpt-5.6-sol":12990077,"gpt-6.1-sol":494978,"claude-opus-5-5":13355491},"costs":{"gpt-5.6-sol":6.45,"gpt-6.1-sol":0.19,"claude-opus-5-5":6.72}},{"date":"2026-10-31","models":{"gpt-6.1-sol":821269},"costs":{"gpt-6.1-sol":0.17}},{"date":"2026-11-01","models":{"claude-opus-5-5":13544377},"costs":{"claude-opus-5-5":8.02}},{"date":"2026-11-02","models":{"claude-opus-5-5":64549717},"costs":{"claude-opus-5-5":29.09}},{"date":"2026-11-03","models":{"claude-opus-5-5":76368309},"costs":{"claude-opus-5-5":33.86}},{"date":"2026-11-04","models":{"claude-opus-5-5":200551595},"costs":{"claude-opus-5-5":116.82}},{"date":"2026-11-05","models":{"claude-opus-5-5":851099035},"costs":{"claude-opus-5-5":321.67}},{"date":"2026-11-06","models":{"claude-opus-5-5":131096420},"costs":{"claude-opus-5-5":95.28}},{"date":"2026-11-07","models":{"claude-opus-5-5":47844008},"costs":{"claude-opus-5-5":21.04}},{"date":"2026-11-08","models":{"claude-opus-5-5":60263310},"costs":{"claude-opus-5-5":31.15}},{"date":"2026-11-09","models":{"claude-opus-5-5":32795380},"costs":{"claude-opus-5-5":22.91}},{"date":"2026-11-10","models":{"claude-opus-5-5":44659823},"costs":{"claude-opus-5-5":22.15}},{"date":"2026-11-11","models":{"claude-opus-5-5":157860151},"costs":{"claude-opus-5-5":79.29}},{"date":"2026-11-12","models":{"claude-opus-5-5":55504312},"costs":{"claude-opus-5-5":28.46}},{"date":"2026-11-13","models":{"claude-opus-5-5":7328393},"costs":{"claude-opus-5-5":6.52}},{"date":"2026-11-16","models":{"claude-opus-5-5":19551867},"costs":{"claude-opus-5-5":15.5}},{"date":"2026-11-17","models":{"claude-opus-5-5":9232715},"costs":{"claude-opus-5-5":5.89}},{"date":"2026-11-18","models":{"claude-haiku-5-5":143996,"claude-opus-5-5":43939146},"costs":{"claude-haiku-5-5":null,"claude-opus-5-5":20.73}},{"date":"2026-11-19","models":{"claude-opus-5-5":120600799},"costs":{"claude-opus-5-5":60.25}},{"date":"2026-11-20","models":{"claude-opus-5-5":683753192},"costs":{"claude-opus-5-5":239.78}},{"date":"2026-11-21","models":{"claude-opus-5-5":9905264},"costs":{"claude-opus-5-5":4.79}},{"date":"2026-11-23","models":{"claude-opus-5-5":280440564,"claude-fable-5-2":80608230},"costs":{"claude-opus-5-5":115.35,"claude-fable-5-2":null}},{"date":"2026-11-24","models":{"claude-opus-5-5":26069633,"claude-haiku-5-5":711366,"claude-fable-5-2":97419509},"costs":{"claude-opus-5-5":29.58,"claude-haiku-5-5":null,"claude-fable-5-2":null}},{"date":"2026-11-25","models":{"claude-opus-5-5":41547183,"claude-fable-5-2":128635773,"claude-opus-4-8":7383940},"costs":{"claude-opus-5-5":27.24,"claude-fable-5-2":null,"claude-opus-4-8":11.34}},{"date":"2026-11-26","models":{"claude-fable-5-2":96133278},"costs":{"claude-fable-5-2":null}},{"date":"2026-11-27","models":{"claude-opus-5-5":217199937,"claude-haiku-5-5":300902,"claude-fable-5-2":117591405,"claude-opus-4-8":9659432},"costs":{"claude-opus-5-5":99.71000000000001,"claude-haiku-5-5":null,"claude-fable-5-2":null,"claude-opus-4-8":12.61}},{"date":"2026-11-28","models":{"claude-haiku-5-5":52976,"claude-opus-5-5":78182613},"costs":{"claude-haiku-5-5":null,"claude-opus-5-5":38.53}},{"date":"2026-11-29","models":{"claude-opus-5-5":11069982},"costs":{"claude-opus-5-5":5.92}},{"date":"2026-11-30","models":{"claude-opus-5-5":199865560,"claude-haiku-5-5":162899,"claude-fable-5-2":119745556},"costs":{"claude-opus-5-5":76.82,"claude-haiku-5-5":null,"claude-fable-5-2":null}},{"date":"2026-12-01","models":{"claude-opus-5-5":816264250,"claude-fable-5-2":53973951},"costs":{"claude-opus-5-5":298.75,"claude-fable-5-2":null}},{"date":"2026-12-02","models":{"claude-opus-5-5":1077958809,"claude-fable-5-2":713194294},"costs":{"claude-opus-5-5":361.56000000000006,"claude-fable-5-2":null}},{"date":"2026-12-03","models":{"claude-opus-5-5":1423012404,"gpt-6.1-sol":65056,"gpt-6-astra":332945,"gpt-6.2-sol":2725938,"claude-fable-5-2":104582324},"costs":{"claude-opus-5-5":526.5699999999999,"gpt-6.1-sol":0.04,"gpt-6-astra":0.84,"gpt-6.2-sol":null,"claude-fable-5-2":null}},{"date":"2026-12-04","models":{"claude-opus-5-5":1341201794,"claude-haiku-5-5":241986,"claude-fable-5-2":310861408},"costs":{"claude-opus-5-5":532.9200000000001,"claude-haiku-5-5":null,"claude-fable-5-2":null}},{"date":"2026-12-05","models":{"claude-haiku-5-5":180918,"claude-opus-5-5":666458979},"costs":{"claude-haiku-5-5":null,"claude-opus-5-5":276.61}},{"date":"2026-12-06","models":{"claude-opus-5-5":2686178925,"claude-haiku-5-5":126792},"costs":{"claude-opus-5-5":1017,"claude-haiku-5-5":null}},{"date":"2026-12-07","models":{"claude-opus-5-5":3138590041,"claude-fable-5-2":10523054},"costs":{"claude-opus-5-5":1218.7099999999998,"claude-fable-5-2":null}},{"date":"2026-12-08","models":{"claude-opus-5-5":940459498,"claude-sonnet-5-5":252292046,"claude-fable-5-2":83751780,"claude-opus-4-8":5091814},"costs":{"claude-opus-5-5":353.51,"claude-sonnet-5-5":73.03,"claude-fable-5-2":null,"claude-opus-4-8":9.4}},{"date":"2026-12-09","models":{"claude-opus-5-5":822901542,"claude-sonnet-5-5":19219774,"claude-fable-5-2":353518552,"claude-haiku-5-5":1803420},"costs":{"claude-opus-5-5":374.34,"claude-sonnet-5-5":8.49,"claude-fable-5-2":null,"claude-haiku-5-5":null}},{"date":"2026-12-10","models":{"claude-opus-5-5":1350703694,"claude-sonnet-5-5":31095639,"claude-fable-5-2":167159672,"claude-haiku-5-5":417236},"costs":{"claude-opus-5-5":510.64,"claude-sonnet-5-5":12.33,"claude-fable-5-2":null,"claude-haiku-5-5":null}},{"date":"2026-12-11","models":{"claude-opus-5-5":1149989196,"claude-sonnet-5-5":35564510,"claude-fable-5-2":296369635},"costs":{"claude-opus-5-5":523.3,"claude-sonnet-5-5":14.72,"claude-fable-5-2":null}},{"date":"2026-12-12","models":{"claude-sonnet-5-5":664945,"claude-haiku-5-5":2726366,"claude-opus-5-5":680460633},"costs":{"claude-sonnet-5-5":0.69,"claude-haiku-5-5":null,"claude-opus-5-5":291.99}},{"date":"2026-12-13","models":{"claude-opus-5-5":2423661166,"gpt-6.3-astra":46831},"costs":{"claude-opus-5-5":992.61,"gpt-6.3-astra":null}},{"date":"2026-12-14","models":{"claude-opus-5-5":1509109340,"claude-haiku-5-5":451332,"claude-sonnet-5-5":19647967},"costs":{"claude-opus-5-5":595.08,"claude-haiku-5-5":null,"claude-sonnet-5-5":10.46}},{"date":"2026-12-15","models":{"claude-opus-5-5":1805934091,"claude-haiku-5-5":565672,"claude-sonnet-5-5":501730,"gpt-6.3-astra":10728128,"gpt-6.2-sol":138781318,"codex-auto-review":10017306},"costs":{"claude-opus-5-5":696.8199999999999,"claude-haiku-5-5":null,"claude-sonnet-5-5":0.36,"gpt-6.3-astra":null,"gpt-6.2-sol":null,"codex-auto-review":null}},{"date":"2026-12-16","models":{"claude-opus-5-5":675071799,"claude-sonnet-5-5":29252922,"claude-fable-5-2":142179412},"costs":{"claude-opus-5-5":279.89,"claude-sonnet-5-5":25.64,"claude-fable-5-2":null}}];
+window.__CC_THEME="dark";
+window.__CC_SINCE="2025-12-14";
+window.__CC_UNTIL="2026-12-16";
+(function(){
+var D=window.__CC_CHART;
+if(!D||!D.length)return;
+var isDark=window.__CC_THEME==='dark';
+var C={
+  text:isDark?'#7d8590':'#57606a',
+  bold:isDark?'#c9d1d9':'#1f2328',
+  border:isDark?'#30363d':'#d0d7de',
+  bg:isDark?'#0d1117':'#ffffff',
+  grid:isDark?'#21262d':'#d0d7de',
+  tipBg:isDark?'#1c2128':'#ffffff',
+  tipBorder:isDark?'#30363d':'#d0d7de',
+  cellStroke:isDark?'rgba(255,255,255,0.05)':'rgba(27,31,36,0.06)'
+};
+var CELL=10,GAP=3,STRIDE=13;
+var BPAD=16,OPAD=8,LPAD=28;
+var gridLeft=OPAD+BPAD+LPAD;
+// Fixed colors for known models. Within a family, newer = darker/more saturated.
+var PAL={
+  'Fable 5':'#f9a8d4','Fable 5.1':'#f472b6',
+  'Opus 4.5':'#ffcb8b','Opus 4.6':'#ff9c47','Opus 4.7':'#f97316','Opus 4.8':'#c2410c','Opus 5':'#9a3412',
+  'Sonnet 4.5':'#93c5fd','Sonnet 4.6':'#3b82f6','Sonnet 5':'#2563eb',
+  'Haiku 4.5':'#86efac','Haiku 4.6':'#22c55e',
+  'Synthetic':'#4b5563'
+};
+// Per-family shade ramps (dark -> light). Models not in PAL take the first
+// unused shade of their family in newest-first order, so a new release keeps
+// the family hue instead of falling back to gray.
+var RAMP={
+  'Fable':['#be185d','#db2777','#f472b6','#f9a8d4','#fbcfe8'],
+  'Opus':['#7c2d12','#9a3412','#c2410c','#f97316','#ff9c47','#ffcb8b','#ffe4c4'],
+  'Sonnet':['#1e40af','#2563eb','#3b82f6','#93c5fd','#bfdbfe'],
+  'Haiku':['#15803d','#22c55e','#86efac','#bbf7d0'],
+  'GPT':['#4c1d95','#6d28d9','#7c3aed','#8b5cf6','#a78bfa','#c4b5fd','#ddd6fe','#ede9fe']
+};
+var EX=['#6b7280','#9ca3af','#fbbf24','#e5e7eb'];
+var ei=0;
+function gc(n){return PAL[n]||(PAL[n]=EX[ei++%EX.length]);}
+function assignColors(list){
+  var used={};
+  Object.keys(PAL).forEach(function(k){used[PAL[k]]=1;});
+  list.forEach(function(n){
+    if(PAL[n])return;
+    var ramp=RAMP[mfam(n)];
+    if(!ramp)return;
+    for(var i=0;i<ramp.length;i++){if(!used[ramp[i]]){PAL[n]=ramp[i];used[ramp[i]]=1;return;}}
+    PAL[n]=ramp[ramp.length-1];
+  });
+}
+function norm(r){
+  var s=r.replace(/\[.*\]$/,'');
+  if(s==='<synthetic>')return'Synthetic';
+  var m=s.match(/^claude-(\w+)-(.+)$/);
+  if(m)return m[1][0].toUpperCase()+m[1].slice(1)+' '+m[2].replace(/-\d{8}$/,'').replace(/-/g,'.');
+  var g=s.match(/^gpt-(\d+(?:\.\d+)?[a-z]?)(?:-(.+))?$/);
+  if(g)return'GPT '+g[1]+(g[2]?' '+g[2]:'');
+  return r;
+}
+function fmt(n){
+  if(n<1000)return String(Math.round(n));
+  if(n<1e6)return(n/1e3).toFixed(0)+'k';
+  if(n<1e9)return(n/1e6).toFixed(1).replace(/\.0$/,'')+'m';
+  return(n/1e9).toFixed(1).replace(/\.0$/,'')+'b';
+}
+var wm={},wcm={};
+D.forEach(function(d){
+  var dt=new Date(d.date+'T12:00:00');
+  var sun=new Date(dt);sun.setDate(dt.getDate()-dt.getDay());
+  var k=sun.toISOString().slice(0,10);
+  if(!wm[k])wm[k]={};
+  if(!wcm[k])wcm[k]={};
+  Object.keys(d.models).forEach(function(raw){
+    var n=norm(raw);wm[k][n]=(wm[k][n]||0)+d.models[raw];
+  });
+  if(d.costs){Object.keys(d.costs).forEach(function(raw){
+    var n=norm(raw),c=d.costs[raw];
+    if(c===null){wcm[k][n]=null;return;}
+    if(wcm[k][n]===null)return;
+    wcm[k][n]=(wcm[k][n]||0)+c;
+  });}
+});
+var allWeekKeys=[];
+if(window.__CC_SINCE&&window.__CC_UNTIL){
+  var sd=new Date(window.__CC_SINCE+'T12:00:00');
+  sd.setDate(sd.getDate()-sd.getDay());
+  var ed=new Date(window.__CC_UNTIL+'T12:00:00');
+  while(sd<=ed){allWeekKeys.push(sd.toISOString().slice(0,10));sd.setDate(sd.getDate()+7);}
+}else{
+  allWeekKeys=Object.keys(wm).sort();
+}
+var weeks=allWeekKeys.map(function(k){return{week:k,models:wm[k]||{},costs:wcm[k]||{}};});
+if(!weeks.length)return;
+var totals={};
+weeks.forEach(function(w){
+  Object.keys(w.models).forEach(function(m){totals[m]=(totals[m]||0)+w.models[m];});
+});
+var FAM_ORD={'Fable':0,'Opus':1,'Sonnet':2,'Haiku':3,'GPT':4};
+function mfam(n){return n.split(' ')[0]||'?';}
+function mver(n){return parseFloat(n.split(' ')[1])||0;}
+var models=Object.keys(totals).sort(function(a,b){
+  var fa=FAM_ORD[mfam(a)],fb=FAM_ORD[mfam(b)];
+  if(fa===undefined)fa=99;if(fb===undefined)fb=99;
+  if(fa!==fb)return fa-fb;
+  var dv=mver(b)-mver(a);
+  if(dv)return dv;
+  return a<b?-1:a>b?1:0;
+});
+assignColors(models);
+var gs=document.querySelector('#cc-grass-scroll svg');
+var svgW=gs?+gs.getAttribute('width'):762;
+var gridRight=gridLeft+weeks.length*STRIDE-GAP;
+var CHART_H=200;
+var barTop=BPAD;
+var barBot=barTop+CHART_H;
+var monthY=barBot+16;
+var svgH=monthY+10;
+var maxS=0;
+weeks.forEach(function(w){var s=0;Object.keys(w.models).forEach(function(m){s+=w.models[m];});if(s>maxS)maxS=s;});
+if(!maxS)return;
+var ns='http://www.w3.org/2000/svg';
+function el(tag,a){var e=document.createElementNS(ns,tag);Object.keys(a).forEach(function(k){e.setAttribute(k,String(a[k]));});return e;}
+var FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+var svg=el('svg',{width:svgW,height:svgH,viewBox:'0 0 '+svgW+' '+svgH,'font-family':FONT});
+svg.appendChild(el('rect',{width:svgW,height:svgH,fill:C.bg}));
+var ticks=4;
+for(var i=0;i<=ticks;i++){
+  var v=(maxS/ticks)*i;
+  var y=barTop+CHART_H-(v/maxS)*CHART_H;
+  svg.appendChild(el('line',{x1:gridLeft,x2:gridRight,y1:y,y2:y,stroke:C.grid,'stroke-dasharray':i===0?'none':'2,2'}));
+  if(i>0){var t=el('text',{x:gridLeft-6,y:y+4,fill:C.text,'font-size':'11','text-anchor':'end'});t.textContent=fmt(v);svg.appendChild(t);}
+}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var lastMon=-1;
+weeks.forEach(function(w,idx){
+  var x=gridLeft+idx*STRIDE;
+  var yPos=barBot;
+  var dt=new Date(w.week+'T12:00:00');
+  var mon=dt.getMonth();
+  if(mon!==lastMon){lastMon=mon;var ml=el('text',{x:x,y:monthY,fill:C.text,'font-size':'12'});ml.textContent=MON[mon];svg.appendChild(ml);}
+  models.forEach(function(model){
+    var tokens=w.models[model]||0;
+    if(!tokens)return;
+    var h=Math.max(0.5,(tokens/maxS)*CHART_H);
+    yPos-=h;
+    var rect=el('rect',{x:x,y:yPos,width:CELL,height:h,fill:gc(model),rx:'1','data-week':String(idx),'data-model':model});
+    svg.appendChild(rect);
+  });
+});
+var tip=document.createElement('div');
+tip.style.cssText='position:fixed;display:none;pointer-events:none;background:'+C.tipBg+';border:1px solid '+C.tipBorder+';border-radius:6px;padding:8px 12px;font-size:12px;color:'+C.bold+';z-index:9999;white-space:pre;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,0.3);';
+document.body.appendChild(tip);
+svg.addEventListener('mousemove',function(e){
+  var tgt=e.target;
+  if(tgt.tagName==='rect'&&tgt.hasAttribute('data-week')){
+    var wi=+tgt.getAttribute('data-week');
+    var hm=tgt.getAttribute('data-model');
+    var w=weeks[wi];if(!w)return;
+    var total=0;Object.keys(w.models).forEach(function(m){total+=w.models[m];});
+    var totalCost=0,unpriced=0;
+    Object.keys(w.costs).forEach(function(m){if(w.costs[m]===null)unpriced++;else totalCost+=w.costs[m];});
+    var costStr=totalCost>0?' \u2248 $'+totalCost.toFixed(2)+(unpriced?'+':''):'';
+    var lines=[w.week+' \u2014 '+fmt(total)+' tokens'+costStr];
+    models.forEach(function(m){
+      if(!w.models[m])return;
+      var pct=Math.round(w.models[m]/total*100);
+      var mc=w.costs[m];
+      var mcStr=mc===null?' (price n/a)':(mc>0?' $'+mc.toFixed(2):'');
+      var pre=m===hm?'\u25b8 ':'  ';
+      lines.push(pre+m+': '+fmt(w.models[m])+' ('+pct+'%)'+mcStr);
+    });
+    tip.textContent=lines.join('\n');
+    tip.style.display='block';
+    var tx=e.clientX+14;
+    var ty=e.clientY-10;
+    if(tx+tip.offsetWidth>window.innerWidth-8)tx=e.clientX-tip.offsetWidth-14;
+    if(ty+tip.offsetHeight>window.innerHeight-8)ty=e.clientY-tip.offsetHeight-10;
+    tip.style.left=tx+'px';tip.style.top=ty+'px';
+  }
+});
+svg.addEventListener('mouseleave',function(){tip.style.display='none';});
+var ctr=document.getElementById('cc-chart');
+var section=document.createElement('div');
+section.className='cc-section';
+var titleDiv=document.createElement('div');
+titleDiv.className='cc-section-title';
+titleDiv.textContent='Token usage by model';
+section.appendChild(titleDiv);
+var frame=document.createElement('div');
+frame.className='cc-frame';
+var scroll=document.createElement('div');
+scroll.className='cc-scroll';
+scroll.appendChild(svg);
+frame.appendChild(scroll);
+var leg=document.createElement('div');
+leg.className='cc-legend';
+var rows={};
+models.forEach(function(m){
+  var f=mfam(m);
+  var row=rows[f];
+  if(!row){row=rows[f]=document.createElement('div');row.className='cc-legend-row';leg.appendChild(row);}
+  var span=document.createElement('span');
+  var dot=document.createElement('i');
+  dot.style.background=gc(m);
+  span.appendChild(dot);
+  span.appendChild(document.createTextNode(m+' ('+fmt(totals[m])+')'));
+  row.appendChild(span);
+});
+frame.appendChild(leg);
+section.appendChild(frame);
+ctr.appendChild(section);
+if(window.innerWidth>800)frame.style.width=svgW+'px';
+scroll.scrollLeft=scroll.scrollWidth;
+})();
+</script>
+<script>
+(function(){
+  var svg=document.querySelector('#cc-grass-scroll svg');
+  if(!svg)return;
+  var t=svg.querySelector('text');
+  if(t)document.getElementById('cc-grass-title').textContent=t.textContent;
+  var gf=document.querySelector('#cc-grass-section .cc-frame');
+  if(gf&&window.innerWidth>800)gf.style.width=svg.getAttribute('width')+'px';
+  document.querySelectorAll('.cc-scroll').forEach(function(el){
+    el.scrollLeft=el.scrollWidth;
+  });
+})();
+</script>
+</body>
+</html>
