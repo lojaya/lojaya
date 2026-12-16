@@ -35,6 +35,11 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
   <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
+  <img alt="GitHub contributions in the last year: monthly totals, active days, longest streak and busiest weekday" src="./assets/activity.svg" width="100%">
+</picture>
+
 ### 📈 Market
 <a href="https://finance.yahoo.com/quote/%5EJKSE/">
   <picture>
@@ -45,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 17:44 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 17:55 SGT · refreshed every morning at 08:00 SGT</sub>

@@ -15,9 +15,9 @@ CHART_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range={}&inter
 SGT = timezone(timedelta(hours=8), 'SGT')
 THEMES = {
     'dark': dict(bg='#0d1117', border='#30363d', text='#c9d1d9', muted='#8b949e', grid='#21262d',
-                 line='#338ced', up='#3fb950', down='#f85149'),
+                 line='#338ced', up='#3fb950', down='#f85149', bar='#26a641'),
     'light': dict(bg='#ffffff', border='#d0d7de', text='#1f2328', muted='#656d76', grid='#eaeef2',
-                  line='#257de0', up='#1a7f37', down='#cf222e'),
+                  line='#257de0', up='#1a7f37', down='#cf222e', bar='#2da44e'),
 }
 TERMINAL = {
     'dark': dict(bg='#0d1117', bar='#161b22', border='#30363d', text='#c9d1d9', muted='#8b949e',
@@ -26,6 +26,8 @@ TERMINAL = {
                   code='#bc4c00', block='#0550ae', prompt='#1a7f37'),
 }
 WRAP = 84
+GRAPHQL_URL = 'https://api.github.com/graphql'
+CALENDAR_QUERY = 'query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }'
 SITE = {}
 
 
@@ -171,6 +173,72 @@ def market():
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
 
 
+def contribution_days():
+    """(date, count) for each day of the last year from the GitHub contribution calendar, private counts included when the profile shows them."""
+    body = json.dumps({'query': CALENDAR_QUERY, 'variables': {'login': os.environ.get('GITHUB_REPOSITORY_OWNER', 'lojaya')}}).encode()
+    request = urllib.request.Request(GRAPHQL_URL, data=body, headers={'Authorization': f'bearer {os.environ["GITHUB_TOKEN"]}', 'User-Agent': 'profile-readme'})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        weeks = json.load(response)['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+    return [(date.fromisoformat(day['date']), day['contributionCount']) for week in weeks for day in week['contributionDays']]
+
+
+def activity_stats(days):
+    """Totals for the card: monthly sums (oldest first), active days, longest streak and the busiest weekday."""
+    months = {}
+    for day, count in days:
+        months[day.replace(day=1)] = months.get(day.replace(day=1), 0) + count
+    longest = run = 0
+    for _, count in days:
+        run = run + 1 if count else 0
+        longest = max(longest, run)
+    weekdays = [0] * 7
+    for day, count in days:
+        weekdays[day.weekday()] += count
+    return {'total': sum(count for _, count in days), 'months': sorted(months.items())[-12:], 'active': sum(1 for _, count in days if count),
+            'longest': longest, 'weekday': ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][weekdays.index(max(weekdays))]}
+
+
+def activity_svg(stats, theme):
+    """The GitHub activity card: yearly total, contributions per month as bars, and the habits behind them."""
+    c = THEMES[theme]
+    x0, x1, base, top = 236, 500, 74, 22
+    peak = max(count for _, count in stats['months']) or 1
+    width = (x1 - x0 - 4 * (len(stats['months']) - 1)) / len(stats['months'])
+    bars = []
+    for n, (month, count) in enumerate(stats['months']):
+        x = x0 + n * (width + 4)
+        h = max(count / peak * (base - top), 1.5 if count else 0)
+        r = min(3, h / 2, width / 2)
+        bars.append(f'<path d="M{x:.1f},{base} v{-(h - r):.1f} q0,{-r:.1f} {r:.1f},{-r:.1f} h{width - 2 * r:.1f} q{r:.1f},0 {r:.1f},{r:.1f} v{h - r:.1f} z" fill="{c["bar"]}">'
+                    f'<title>{month:%b %Y}: {count:,} contributions</title></path>'
+                    f'<text x="{x + width / 2:.1f}" y="90" fill="{c["muted"]}" font-size="10" text-anchor="middle">{month.strftime("%b")[0]}</text>')
+    rows = [('Active days', f'{stats["active"]}'), ('Longest streak', f'{stats["longest"]} days'), ('Busiest on', stats['weekday'])]
+    side = ''.join(f'<text x="552" y="{28 + n * 21}" fill="{c["muted"]}" font-size="12">{label}</text>'
+                   f'<text x="742" y="{28 + n * 21}" fill="{c["text"]}" font-size="14" font-weight="600" text-anchor="end">{value}</text>'
+                   for n, (label, value) in enumerate(rows))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="100" viewBox="0 0 762 100" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
+<title>{stats["total"]:,} GitHub contributions in the last year; {stats["active"]} active days, longest streak {stats["longest"]} days, busiest on {stats["weekday"]}</title>
+<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>
+<text x="20" y="30" fill="{c["muted"]}" font-size="12">GitHub · last 12 months</text>
+<text x="20" y="60" fill="{c["text"]}" font-size="24" font-weight="600">{stats["total"]:,}</text>
+<text x="20" y="84" fill="{c["muted"]}" font-size="12">contributions, incl. private work</text>
+<line x1="{x0}" x2="{x1}" y1="{base + 0.5}" y2="{base + 0.5}" stroke="{c["grid"]}"/>
+{"".join(bars)}
+<line x1="528" x2="528" y1="14" y2="86" stroke="{c["border"]}"/>
+{side}
+</svg>
+'''
+
+
+def activity():
+    """Redraw the GitHub activity card; returns the yearly total for the log."""
+    stats = activity_stats(contribution_days())
+    for theme, name in (('dark', 'activity'), ('light', 'activity-light')):
+        with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
+            f.write(activity_svg(stats, theme))
+    return f'{stats["total"]:,} contributions'
+
+
 def words(line):
     """Split a line on spaces into words, each a list of (text, kind) pieces, kind being text or code for `inline code`."""
     out, current = [], []
@@ -269,6 +337,7 @@ def safely(section):
 if __name__ == '__main__':
     now = datetime.now(SGT)
     print('IHSG', safely(market))
+    print('GitHub', safely(activity))
     with open('README.template.md', encoding='utf-8') as f:
         out = (f.read()
                .replace('{message}', message_card(message_of_the_day(now.date())))

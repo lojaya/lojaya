@@ -18,6 +18,8 @@ jobs:
     - name: Checkout repo
       uses: actions/checkout@v4
     - name: Update
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
         git config --global user.name "$GITHUB_REPOSITORY_OWNER"
         git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'

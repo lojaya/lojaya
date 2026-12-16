@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="762" height="100" viewBox="0 0 762 100" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
-<title>IHSG 5,076.01 on Dec 16, 2026: -1.83% on the day, -21.14% over three months; SGD/IDR 14,115 (-0.37%); USD/IDR 18,390 (-0.09%); USD/SGD 1.3031 (+0.31%)</title>
+<title>IHSG 5,076.01 on Dec 16, 2026: -1.83% on the day, -21.14% over three months; SGD/IDR 14,116 (-0.36%); USD/IDR 18,390 (-0.09%); USD/SGD 1.3029 (+0.29%)</title>
 <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#257de0" stop-opacity="0.28"/><stop offset="1" stop-color="#257de0" stop-opacity="0"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20" y="30" fill="#656d76" font-size="12">IHSG · Jakarta Composite</text>
@@ -10,6 +10,6 @@
 <circle cx="500.0" cy="68.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="236" y="90" fill="#656d76" font-size="10">Sep 16</text>
 <text x="500" y="90" fill="#656d76" font-size="10" text-anchor="end">Dec 16</text>
-<line x1="528" x2="528" y1="14" y2="86" stroke="#d0d7de"/><text x="552" y="28" fill="#656d76" font-size="12">SGD/IDR</text><text x="672" y="28" fill="#1f2328" font-size="14" font-weight="600" text-anchor="end">14,115</text><text x="742" y="28" font-size="12" text-anchor="end"><tspan dx="0" fill="#656d76">▼ 0.37%</tspan></text><text x="552" y="49" fill="#656d76" font-size="12">USD/IDR</text><text x="672" y="49" fill="#1f2328" font-size="14" font-weight="600" text-anchor="end">18,390</text><text x="742" y="49" font-size="12" text-anchor="end"><tspan dx="0" fill="#656d76">▼ 0.09%</tspan></text><text x="552" y="70" fill="#656d76" font-size="12">USD/SGD</text><text x="672" y="70" fill="#1f2328" font-size="14" font-weight="600" text-anchor="end">1.3031</text><text x="742" y="70" font-size="12" text-anchor="end"><tspan dx="0" fill="#656d76">▲ 0.31%</tspan></text>
+<line x1="528" x2="528" y1="14" y2="86" stroke="#d0d7de"/><text x="552" y="28" fill="#656d76" font-size="12">SGD/IDR</text><text x="672" y="28" fill="#1f2328" font-size="14" font-weight="600" text-anchor="end">14,116</text><text x="742" y="28" font-size="12" text-anchor="end"><tspan dx="0" fill="#656d76">▼ 0.36%</tspan></text><text x="552" y="49" fill="#656d76" font-size="12">USD/IDR</text><text x="672" y="49" fill="#1f2328" font-size="14" font-weight="600" text-anchor="end">18,390</text><text x="742" y="49" font-size="12" text-anchor="end"><tspan dx="0" fill="#656d76">▼ 0.09%</tspan></text><text x="552" y="70" fill="#656d76" font-size="12">USD/SGD</text><text x="672" y="70" fill="#1f2328" font-size="14" font-weight="600" text-anchor="end">1.3029</text><text x="742" y="70" font-size="12" text-anchor="end"><tspan dx="0" fill="#656d76">▲ 0.29%</tspan></text>
 <text x="742" y="90" fill="#656d76" font-size="10" text-anchor="end">as of Dec 16</text>
 </svg>
