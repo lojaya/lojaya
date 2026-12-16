@@ -84,7 +84,7 @@ const commands = {
   market: () => {
     const m = data.market;
     if (!m) return 'market: no data yet';
-    const rows = m.fx.map((fx) => `  ${fx.pair}/IDR   ${fmt(fx.rate).padStart(8)}  ${pct(fx.change)}`).join('\n');
+    const rows = m.fx.map((fx) => `  ${fx.pair.includes('/') ? fx.pair : fx.pair + '/IDR'}   ${fmt(fx.rate, fx.digits || 0).padStart(8)}  ${pct(fx.change)}`).join('\n');
     return `  <b>IHSG</b> ${fmt(m.close, 2)}  ${pct(m.day)} today  ${pct(m.period)} 3M\n  <span class="spark">${spark(m.closes.slice(-48))}</span>  <span class="muted">3 months</span>\n${rows}\n  <span class="muted">as of ${m.asOf}</span>`;
   },
   grass: () => grass.header

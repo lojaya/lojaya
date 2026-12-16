@@ -1,4 +1,3 @@
-import glob
 import html
 import json
 import math
@@ -46,11 +45,11 @@ def message_of_the_day(today):
 
 
 def latest_posts(count=3):
-    """Markdown list of the newest English blog posts (Indonesian copies end in /id)."""
+    """One Markdown line linking the newest English blog posts (Indonesian copies end in /id)."""
     items = [i for i in ET.fromstring(fetch(FEED_URL)).iter('item') if not i.findtext('link').endswith('/id')]
     posts = sorted(((parsedate_to_datetime(i.findtext('pubDate')), i.findtext('title'), i.findtext('link')) for i in items), reverse=True)[:count]
     SITE['posts'] = [{'title': title, 'link': link, 'date': f'{when:%b %d, %Y}'} for when, title, link in posts]
-    return '\n'.join(f'- [{title}]({link}) · <sub>{when:%b %d, %Y}</sub>' for when, title, link in posts)
+    return ' · '.join(f'[{title}]({link})' for _, title, link in posts)
 
 
 def daily_closes(symbol, span):
@@ -64,8 +63,8 @@ def daily_closes(symbol, span):
     return sorted(by_day.items())
 
 
-def market_svg(points, fx, theme, art):
-    """One compact strip: IHSG close and changes, a 3-month sparkline and rupiah rates, over a faint layer of today's generative art."""
+def market_svg(points, fx, theme):
+    """One compact strip: IHSG close and changes, a 3-month sparkline, and exchange rates with their day change."""
     c = THEMES[theme]
     x0, x1, y0, y1 = 236, 500, 20, 74
     closes = [close for _, close in points]
@@ -76,19 +75,15 @@ def market_svg(points, fx, theme, art):
     period = (closes[-1] / closes[0] - 1) * 100
     delta = lambda pct, color=True, dx=0: (f'<tspan dx="{dx}" fill="{(c["up"] if pct >= 0 else c["down"]) if color else c["muted"]}">'
                                      f'{"▲" if pct >= 0 else "▼"} {abs(pct):.2f}%</tspan>')
-    rows = ''.join(f'<text x="552" y="{36 + n * 24}" fill="{c["muted"]}" font-size="12">{pair}/IDR</text>'
-                   f'<text x="672" y="{36 + n * 24}" fill="{c["text"]}" font-size="14" font-weight="600" text-anchor="end">{now:,.0f}</text>'
-                   f'<text x="742" y="{36 + n * 24}" font-size="12" text-anchor="end">{delta(change, False)}</text>'
-                   for n, (pair, now, change) in enumerate(fx))
-    side = f'<line x1="528" x2="528" y1="18" y2="82" stroke="{c["border"]}"/>{rows}' if fx else ''
+    rows = ''.join(f'<text x="552" y="{28 + n * 21}" fill="{c["muted"]}" font-size="12">{pair}</text>'
+                   f'<text x="672" y="{28 + n * 21}" fill="{c["text"]}" font-size="14" font-weight="600" text-anchor="end">{now:,.{digits}f}</text>'
+                   f'<text x="742" y="{28 + n * 21}" font-size="12" text-anchor="end">{delta(change, False)}</text>'
+                   for n, (pair, now, change, digits) in enumerate(fx))
+    side = f'<line x1="528" x2="528" y1="14" y2="86" stroke="{c["border"]}"/>{rows}' if fx else ''
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="100" viewBox="0 0 762 100" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
-<title>IHSG {closes[-1]:,.2f} on {points[-1][0]:%b %d, %Y}: {day:+.2f}% on the day, {period:+.2f}% over three months{"".join(f"; {pair}/IDR {now:,.0f} ({change:+.2f}%)" for pair, now, change in fx)}</title>
+<title>IHSG {closes[-1]:,.2f} on {points[-1][0]:%b %d, %Y}: {day:+.2f}% on the day, {period:+.2f}% over three months{"".join(f"; {pair} {now:,.{digits}f} ({change:+.2f}%)" for pair, now, change, digits in fx)}</title>
 <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c["line"]}" stop-opacity="0.28"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></linearGradient></defs>
-<style>polyline {{ fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s ease-out forwards; }} @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}</style>
-<clipPath id="card"><rect x="0.5" y="0.5" width="761" height="99" rx="6"/></clipPath>
-<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="{c["bg"]}"/>
-<g clip-path="url(#card)" opacity="{".32" if theme == "dark" else ".22"}">{art}</g>
-<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="none" stroke="{c["border"]}"/>
+<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>
 <text x="20" y="30" fill="{c["muted"]}" font-size="12">IHSG · Jakarta Composite</text>
 <text x="20" y="60" fill="{c["text"]}" font-size="24" font-weight="600">{closes[-1]:,.2f}</text>
 <text x="20" y="84" font-size="12">{delta(day)}<tspan fill="{c["muted"]}"> today</tspan>{delta(period, dx=12)}<tspan fill="{c["muted"]}"> 3M</tspan></text>
@@ -98,18 +93,18 @@ def market_svg(points, fx, theme, art):
 <text x="{x0}" y="90" fill="{c["muted"]}" font-size="10">{points[0][0]:%b %d}</text>
 <text x="{x1}" y="90" fill="{c["muted"]}" font-size="10" text-anchor="end">{points[-1][0]:%b %d}</text>
 {side}
-<text x="742" y="84" fill="{c["muted"]}" font-size="10" text-anchor="end">{"rupiah per unit · " if fx else ""}as of {points[-1][0]:%b %d}</text>
+<text x="742" y="90" fill="{c["muted"]}" font-size="10" text-anchor="end">as of {points[-1][0]:%b %d}</text>
 </svg>
 '''
 
 
 def fx_rates():
-    """(pair, rate, day change %) for SGD/IDR and USD/IDR; empty when Yahoo fails, so the strip still draws."""
+    """(pair, rate, day change %, decimals) for SGD/IDR, USD/IDR and SGD/USD; empty when Yahoo fails, so the strip still draws."""
     try:
         out = []
-        for pair in ('SGD', 'USD'):
-            (_, before), (_, now) = daily_closes(f'{pair}IDR=X', '5d')[-2:]
-            out.append((pair, now, (now / before - 1) * 100))
+        for base, quote, digits in (('SGD', 'IDR', 0), ('USD', 'IDR', 0), ('SGD', 'USD', 4)):
+            (_, before), (_, now) = daily_closes(f'{base}{quote}=X', '5d')[-2:]
+            out.append((f'{base}/{quote}', now, (now / before - 1) * 100, digits))
         return out
     except Exception as err:
         print(f'fx skipped: {err}')
@@ -130,12 +125,14 @@ def banner_svg(change):
             cells.append(f'<rect class="c" style="animation-delay:{(col + row) * 0.05:.2f}s" x="{642 + col * 18}" y="{37 + row * 18}" '
                          f'width="14" height="14" rx="3" fill="{palette[level]}"/>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200">
-<title>Iksandi Lojaya: buy low, ship often. IHSG {change:+.2f}% today.</title>
+<title>Iksandi Lojaya: buy low, ship often. IHSG {change:+.2f}% today. Click to open my terminal.</title>
 <style>
 .c {{ animation: pop .5s ease-out both; transform-box: fill-box; transform-origin: center; }}
 @keyframes pop {{ from {{ opacity: 0; transform: scale(.4); }} to {{ opacity: 1; transform: scale(1); }} }}
 .caret {{ animation: blink 1.1s steps(1) infinite; }}
 @keyframes blink {{ 50% {{ opacity: 0; }} }}
+.nudge {{ animation: nudge 1.6s ease-in-out infinite; }}
+@keyframes nudge {{ 50% {{ opacity: .35; }} }}
 .glow {{ animation: breathe 4s ease-in-out infinite; }}
 @keyframes breathe {{ 50% {{ opacity: .55; }} }}
 .mono {{ font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }}
@@ -153,57 +150,24 @@ def banner_svg(change):
 <text class="sans" x="40" y="114" fill="#e6edf3" font-size="44" font-weight="700">Iksandi Lojaya</text>
 <text class="mono" x="40" y="152" fill="#8b949e" font-size="16">buy low, ship often<tspan class="caret" fill="#ff9c47">▍</tspan></text>
 {"".join(cells)}
+<text class="mono" x="40" y="184" fill="#8b949e" font-size="11"><tspan class="nudge" fill="#ff9c47">↗</tspan> click to open my terminal · try <tspan fill="#e6edf3">market</tspan>, <tspan fill="#e6edf3">grass</tspan>, <tspan fill="#e6edf3">fortune</tspan></text>
 <text class="mono" x="836" y="184" fill="#8b949e" font-size="11" text-anchor="end">ihsg <tspan fill="{mood[4]}">{"▲" if up else "▼"} {abs(change):.2f}%</tspan> · {"bull" if up else "bear"} day</text>
 </svg>
 '''
 
 
-def latest_tokens():
-    """(date, tokens) of the most recent day in the grass ledgers, summed over machines."""
-    days = {}
-    for path in glob.glob('grass/*.json'):
-        with open(path, encoding='utf-8') as f:
-            for day, tokens in json.load(f).items():
-                days[day] = days.get(day, 0) + tokens
-    return max(days.items()) if days else ('', 0)
-
-
-def art_strokes(seed, up, width, height):
-    """A flow-field drawing unique to `seed`: polylines following a seeded field of sines, drawn on as the page loads."""
-    rng = random.Random(seed)
-    f = [rng.uniform(0.004, 0.02) for _ in range(3)]
-    phase = [rng.uniform(0, math.tau) for _ in range(3)]
-    swirl = rng.uniform(0.8, 2.2)
-    angle = lambda x, y: swirl * (math.sin(x * f[0] + phase[0]) + math.cos(y * f[1] * 3 + phase[1]) + math.sin((x + y) * f[2] + phase[2]))
-    palette = ['#ff9c47', '#d96a14', '#913a05', '#58a6ff'] + (['#39d353', '#26a641'] if up else ['#ff7b72', '#da3633'])
-    strokes = []
-    for n in range(90):
-        x, y = rng.uniform(-20, width), rng.uniform(0, height)
-        points = []
-        for _ in range(24):
-            points.append(f'{x:.1f},{y:.1f}')
-            a = angle(x, y)
-            x, y = x + math.cos(a) * 7, y + math.sin(a) * 7
-        strokes.append(f'<polyline points="{" ".join(points)}" pathLength="1" stroke="{rng.choice(palette)}" stroke-width="{rng.uniform(0.8, 3):.1f}" '
-                       f'stroke-opacity="{rng.uniform(0.4, 0.9):.2f}" style="animation-delay:{n * 0.012:.2f}s"/>')
-    return ''.join(strokes)
-
-
 def market():
-    """Redraw the market strip, the banner mood and today's art; returns the last IHSG close for the log."""
+    """Redraw the market strip and the banner mood; returns the last IHSG close for the log."""
     points = daily_closes('%5EJKSE', '3mo')
     fx = fx_rates()
     close, change = points[-1][1], (points[-1][1] / points[-2][1] - 1) * 100
-    rate = fx[0][1] if fx else 0
-    _, tokens = latest_tokens()
-    art = art_strokes(f'{points[-1][0]}|{close:.2f}|{rate:.2f}|{tokens}', change >= 0, 762, 100)
     for theme, name in (('dark', 'market'), ('light', 'market-light')):
         with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
-            f.write(market_svg(points, fx, theme, art))
+            f.write(market_svg(points, fx, theme))
     with open('assets/banner.svg', 'w', encoding='utf-8') as f:
         f.write(banner_svg(change))
     SITE['market'] = {'close': close, 'day': change, 'period': (close / points[0][1] - 1) * 100, 'asOf': f'{points[-1][0]:%b %d, %Y}',
-                      'closes': [round(c, 2) for _, c in points], 'fx': [{'pair': pair, 'rate': now, 'change': pct} for pair, now, pct in fx]}
+                      'closes': [round(c, 2) for _, c in points], 'fx': [{'pair': pair, 'rate': now, 'change': pct, 'digits': digits} for pair, now, pct, digits in fx]}
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
 
 
@@ -250,38 +214,34 @@ def terminal_lines(message):
 
 
 def message_svg(message, theme):
-    """The message drawn as a terminal window running `fortune`, typed out line by line on load."""
+    """The message as a slim terminal card that types itself out line by line on load, ending in a blinking caret."""
     c = TERMINAL[theme]
     lines = terminal_lines(message)
     esc = lambda text: html.escape(text, quote=False)
-    row = lambda n: 78 + n * 20
+    row = lambda n: 30 + n * 20
     body = []
     for n, line in enumerate(lines):
-        spans = []
+        spans = [f'<tspan fill="{c["prompt"]}">❯ </tspan>'] if n == 0 else ['  ']
         for k, word in enumerate(line):
             if k:
                 spans.append(' ')
             spans += [f'<tspan fill="{c[kind]}">{esc(text)}</tspan>' for text, kind in word]
-        body.append(f'<text x="24" y="{row(n + 2)}">{"".join(spans)}</text>')
-    height = row(len(lines) + 3) + 18
-    typed = [(row(0), 9)] + [(row(n + 2), len(' '.join(''.join(text for text, _ in word) for word in line))) for n, line in enumerate(lines)]
-    typed.append((row(len(lines) + 3), 3))
-    covers, keyframes, clock = [], [], 0.4
+        if n == len(lines) - 1:
+            spans.append(f'<tspan class="caret" fill="{c["code"]}">▍</tspan>')
+        body.append(f'<text x="16" y="{row(n)}">{"".join(spans)}</text>')
+    height = row(len(lines) - 1) + 18
+    typed = [(row(n), 3 + len(' '.join(''.join(text for text, _ in word) for word in line))) for n, line in enumerate(lines)]
+    covers, keyframes, clock = [], [], 0.3
     for n, (y, chars) in enumerate(typed):
-        duration = max(chars, 1) * 0.02
+        duration = chars * 0.018
         keyframes.append(f'@keyframes t{n} {{ to {{ transform: translateX({chars * 7.9:.0f}px); }} }}')
-        covers.append(f'<rect x="20" y="{y - 14}" width="740" height="19" fill="{c["bg"]}" '
-                      f'style="animation: t{n} {duration:.2f}s steps({max(chars, 1)}) {clock:.2f}s both, gone 0s {clock + duration:.2f}s forwards"/>')
-        clock += duration + 0.12
+        covers.append(f'<rect x="12" y="{y - 14}" width="745" height="19" fill="{c["bg"]}" '
+                      f'style="animation: t{n} {duration:.2f}s steps({chars}) {clock:.2f}s both, gone 0s {clock + duration:.2f}s forwards"/>')
+        clock += duration + 0.1
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="{height}" viewBox="0 0 762 {height}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="{c["text"]}" xml:space="preserve">
 <style>text {{ white-space: pre; }} .caret {{ animation: blink 1.1s steps(1) infinite; }} @keyframes blink {{ 50% {{ opacity: 0; }} }} @keyframes gone {{ to {{ opacity: 0; }} }} {" ".join(keyframes)}</style>
 <rect x="0.5" y="0.5" width="761" height="{height - 1}" rx="8" fill="{c["bg"]}" stroke="{c["border"]}"/>
-<path d="M0.5 32.5V8.5a8 8 0 0 1 8-8h745a8 8 0 0 1 8 8v24z" fill="{c["bar"]}" stroke="{c["border"]}"/>
-<circle cx="20" cy="16.5" r="6" fill="#ff5f57"/><circle cx="40" cy="16.5" r="6" fill="#febc2e"/><circle cx="60" cy="16.5" r="6" fill="#28c840"/>
-<text x="381" y="21" fill="{c["muted"]}" font-size="12" text-anchor="middle">message of the day — fortune</text>
-<text x="24" y="{row(0)}"><tspan fill="{c["prompt"]}">❯</tspan> fortune</text>
 {chr(10).join(body)}
-<text x="24" y="{row(len(lines) + 3)}"><tspan fill="{c["prompt"]}">❯</tspan> <tspan class="caret" fill="{c["code"]}">▍</tspan></text>
 {chr(10).join(covers)}
 </svg>
 '''
