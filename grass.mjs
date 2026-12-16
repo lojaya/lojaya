@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { defaultSinceFor, parseClaudeProjects, renderSvg } from "cc-grass";
+import { defaultSinceFor, estimateCost, formatMetricValue, getPricing, parseClaudeProjects, renderHtml, renderSvg } from "cc-grass";
 
 const machine = process.argv[2] ?? "";
 if (!/^[a-z0-9-]+$/.test(machine)) {
@@ -8,51 +8,123 @@ if (!/^[a-z0-9-]+$/.test(machine)) {
 }
 
 const dir = new URL("./grass/", import.meta.url);
+const modelsDir = new URL("./models/", dir);
 const until = new Date();
 const since = defaultSinceFor(until);
 const sinceDay = since.toLocaleDateString("en-CA");
+const untilDay = until.toLocaleDateString("en-CA");
 
-/** Writes this machine's per-day token counts to grass/<machine>.json, never lowering a day already recorded (transcripts get deleted). */
-async function writeOwnCounts() {
-  const file = new URL(`${machine}.json`, dir);
-  const days = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-  const { buckets } = await parseClaudeProjects({ since, until });
-  for (const bucket of buckets.values()) {
-    if (bucket.tokens > (days[bucket.date] ?? 0)) days[bucket.date] = bucket.tokens;
-  }
+/** Reads a JSON ledger, or {} when it does not exist yet. */
+function readLedger(file) {
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+}
+
+/** Writes a ledger sorted by date, dropping days before the graph window. */
+function writeLedger(file, days) {
   const kept = Object.entries(days)
     .filter(([date]) => date >= sinceDay)
     .sort(([a], [b]) => a.localeCompare(b));
-  mkdirSync(dir, { recursive: true });
   writeFileSync(file, JSON.stringify(Object.fromEntries(kept), null, 1) + "\n");
 }
 
-/** Sums every grass/*.json into one per-day bucket map for renderSvg. */
+/** Lists the *.json files of a ledger folder. */
+function ledgerFiles(folder) {
+  return existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith(".json")) : [];
+}
+
+/**
+ * Records this machine's day totals in grass/<machine>.json and per-model [tokens, usd] in grass/models/<machine>.json.
+ * A day or model already recorded is never lowered, because old transcripts get deleted.
+ */
+async function writeOwnCounts() {
+  const totalsFile = new URL(`${machine}.json`, dir);
+  const modelsFile = new URL(`${machine}.json`, modelsDir);
+  const totals = readLedger(totalsFile);
+  const models = readLedger(modelsFile);
+  const { buckets } = await parseClaudeProjects({ since, until });
+  for (const bucket of buckets.values()) {
+    if (bucket.tokens > (totals[bucket.date] ?? 0)) totals[bucket.date] = bucket.tokens;
+    const day = (models[bucket.date] ??= {});
+    for (const [model, breakdown] of bucket.modelBreakdown) {
+      const tokens = bucket.modelTokens.get(model) ?? 0;
+      if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][1] !== null)) continue;
+      const usd = getPricing(model, bucket.date) ? Math.round(estimateCost(model, breakdown, bucket.date) * 100) / 100 : null;
+      day[model] = [tokens, usd];
+    }
+    if (!Object.keys(day).length) delete models[bucket.date];
+  }
+  mkdirSync(modelsDir, { recursive: true });
+  writeLedger(totalsFile, totals);
+  writeLedger(modelsFile, models);
+}
+
+/** Sums every machine's ledgers into per-day buckets for renderSvg, plus per-day model tokens and costs for the HTML chart. */
 function sumAllMachines() {
   const buckets = new Map();
-  for (const file of readdirSync(dir).filter((name) => name.endsWith(".json"))) {
-    for (const [date, tokens] of Object.entries(JSON.parse(readFileSync(new URL(file, dir), "utf8")))) {
+  const bucketFor = (date) => {
+    if (!buckets.has(date)) {
+      buckets.set(date, { date, tokens: 0, prompts: 0, sessionIds: new Set(), modelTokens: new Map(), modelBreakdown: new Map(), costs: {} });
+    }
+    return buckets.get(date);
+  };
+  for (const file of ledgerFiles(dir)) {
+    for (const [date, tokens] of Object.entries(readLedger(new URL(file, dir)))) {
+      if (date >= sinceDay) bucketFor(date).tokens += tokens;
+    }
+  }
+  for (const file of ledgerFiles(modelsDir)) {
+    for (const [date, day] of Object.entries(readLedger(new URL(file, modelsDir)))) {
       if (date < sinceDay) continue;
-      const bucket = buckets.get(date) ?? {
-        date,
-        tokens: 0,
-        prompts: 0,
-        sessionIds: new Set(),
-        modelTokens: new Map(),
-        modelBreakdown: new Map(),
-      };
-      bucket.tokens += tokens;
-      buckets.set(date, bucket);
+      const bucket = bucketFor(date);
+      for (const [model, [tokens, usd]] of Object.entries(day)) {
+        bucket.modelTokens.set(model, (bucket.modelTokens.get(model) ?? 0) + tokens);
+        bucket.costs[model] = usd === null || bucket.costs[model] === null ? null : (bucket.costs[model] ?? 0) + usd;
+      }
     }
   }
   return buckets;
 }
 
+/** Totals, API-price estimate, active days, longest streak and peak day over the graph window. */
+function stats(buckets) {
+  const days = [...buckets.values()].filter((bucket) => bucket.tokens > 0).sort((a, b) => a.date.localeCompare(b.date));
+  let longest = 0;
+  let run = 0;
+  let previous = null;
+  for (const { date } of days) {
+    const gap = previous ? Math.round((Date.parse(date) - Date.parse(previous)) / 86_400_000) : 0;
+    run = gap === 1 ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    previous = date;
+  }
+  const costs = days.flatMap((bucket) => Object.values(bucket.costs));
+  const cost = costs.reduce((sum, usd) => sum + (usd ?? 0), 0);
+  const peak = days.reduce((best, bucket) => (bucket.tokens > (best?.tokens ?? 0) ? bucket : best), null);
+  return { tokens: days.reduce((sum, bucket) => sum + bucket.tokens, 0), cost, unpriced: costs.includes(null), active: days.length, longest, peak };
+}
+
 await writeOwnCounts();
 const buckets = sumAllMachines();
-const tokens = [...buckets.values()].reduce((sum, bucket) => sum + bucket.tokens, 0);
+const s = stats(buckets);
+const usd = (s.cost >= 1000 ? `$${(s.cost / 1000).toFixed(1)}k` : `$${Math.round(s.cost)}`) + (s.unpriced ? "+" : "");
+const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ${s.active} active days · ${s.longest}-day best streak`;
+const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
+const svg = (theme) => renderSvg({ buckets, metric: "tokens", since, until, theme, header, total });
+
+writeFileSync(new URL("./grass.svg", import.meta.url), svg("dark"));
+writeFileSync(new URL("./grass-light.svg", import.meta.url), svg("light"));
+mkdirSync(new URL("./docs/", import.meta.url), { recursive: true });
 writeFileSync(
-  new URL("./grass.svg", import.meta.url),
-  renderSvg({ buckets, metric: "tokens", since, until, total: { tokens, prompts: 0, sessions: 0 } }),
+  new URL("./docs/index.html", import.meta.url),
+  renderHtml(svg("dark"), {
+    theme: "dark",
+    title: "Iksandi's Claude Code grass",
+    chartData: [...buckets.values()]
+      .filter((bucket) => bucket.modelTokens.size > 0)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((bucket) => ({ date: bucket.date, models: Object.fromEntries(bucket.modelTokens), costs: bucket.costs })),
+    chartSince: sinceDay,
+    chartUntil: untilDay,
+  }),
 );
-console.log(`grass.svg: ${tokens.toLocaleString("en-US")} tokens from ${readdirSync(dir).length} machine(s)`);
+console.log(`${header} | peak ${s.peak?.date} | ${ledgerFiles(dir).length} machine(s)`);
