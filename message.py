@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 
 MESSAGES_FILE = 'messages.json'
 FEED_URL = 'https://iksandi.com/rss.xml'
-IHSG_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EJKSE?range=3mo&interval=1d'
+CHART_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range={}&interval=1d'
 SGT = timezone(timedelta(hours=8), 'SGT')
 THEMES = {
     'dark': dict(bg='#0d1117', border='#30363d', text='#c9d1d9', muted='#8b949e', grid='#21262d',
@@ -18,6 +18,13 @@ THEMES = {
     'light': dict(bg='#ffffff', border='#d0d7de', text='#1f2328', muted='#656d76', grid='#eaeef2',
                   line='#257de0', up='#1a7f37', down='#cf222e'),
 }
+TERMINAL = {
+    'dark': dict(bg='#0d1117', bar='#161b22', border='#30363d', text='#c9d1d9', muted='#8b949e',
+                 code='#ff9c47', block='#79c0ff', prompt='#3fb950'),
+    'light': dict(bg='#ffffff', bar='#f6f8fa', border='#d0d7de', text='#1f2328', muted='#656d76',
+                  code='#bc4c00', block='#0550ae', prompt='#1a7f37'),
+}
+WRAP = 84
 
 
 def fetch(url):
@@ -100,19 +107,114 @@ def ihsg_svg(points, theme):
 '''
 
 
-def ihsg():
-    """Redraw assets/ihsg*.svg from three months of daily IHSG closes; returns the last close for the log."""
-    result = json.loads(fetch(IHSG_URL))['chart']['result'][0]
+def daily_closes(symbol, span):
+    """Sorted (date, close) pairs from Yahoo, with the live price standing in for today's close."""
+    result = json.loads(fetch(CHART_URL.format(symbol, span)))['chart']['result'][0]
     meta = result['meta']
-    wib = timezone(timedelta(seconds=meta['gmtoffset']))
-    day = lambda t: datetime.fromtimestamp(t, wib).date()
+    local = timezone(timedelta(seconds=meta['gmtoffset']))
+    day = lambda t: datetime.fromtimestamp(t, local).date()
     by_day = {day(t): c for t, c in zip(result['timestamp'], result['indicators']['quote'][0]['close']) if c is not None}
     by_day[day(meta['regularMarketTime'])] = meta['regularMarketPrice']
-    points = sorted(by_day.items())
+    return sorted(by_day.items())
+
+
+def ihsg():
+    """Redraw assets/ihsg*.svg from three months of daily IHSG closes; returns the last close for the log."""
+    points = daily_closes('%5EJKSE', '3mo')
     for theme, name in (('dark', 'ihsg'), ('light', 'ihsg-light')):
         with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
             f.write(ihsg_svg(points, theme))
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
+
+
+def rates():
+    """One line with SGD/IDR and USD/IDR and their day change."""
+    parts = []
+    for pair in ('SGD', 'USD'):
+        (_, before), (_, now) = daily_closes(f'{pair}IDR=X', '5d')[-2:]
+        change = (now / before - 1) * 100
+        parts.append(f'**{pair}/IDR** `{now:,.0f}` {"▲" if change >= 0 else "▼"} {abs(change):.2f}%')
+    return ' · '.join(parts) + ' · day change'
+
+
+def words(line):
+    """Split a line on spaces into words, each a list of (text, kind) pieces, kind being text or code for `inline code`."""
+    out, current = [], []
+    for i, part in enumerate(re.split(r'`([^`]*)`', line)):
+        for j, piece in enumerate(part.split(' ')):
+            if j:
+                out.append(current)
+                current = []
+            if piece:
+                current.append((piece, 'code' if i % 2 else 'text'))
+    out.append(current)
+    return [word for word in out if word]
+
+
+def terminal_lines(message):
+    """Lay a Markdown message out as terminal lines: prose wrapped at WRAP columns, fenced code kept as is."""
+    lines = []
+    for i, chunk in enumerate(re.split(r'```[a-z]*\n(.*?)\n```', message, flags=re.S)):
+        if i % 2:
+            if lines and lines[-1]:
+                lines.append([])
+            lines += [[[(row[k:k + WRAP] or ' ', 'block')]] for row in chunk.split('\n') for k in range(0, max(len(row), 1), WRAP)]
+            lines.append([])
+            continue
+        prose = re.sub(r'\[([^\]]+)\]\(<?[^)>]+>?\)', r'\1', chunk).replace('**', '')
+        if not prose.strip():
+            continue
+        for paragraph in prose.strip('\n').split('\n'):
+            line, width = [], 0
+            for word in words(paragraph):
+                size = sum(len(text) for text, _ in word)
+                if line and width + 1 + size > WRAP:
+                    lines.append(line)
+                    line, width = [], 0
+                width += size + (1 if line else 0)
+                line.append(word)
+            lines.append(line)
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+def message_svg(message, theme):
+    """The message drawn as a terminal window running `fortune`."""
+    c = TERMINAL[theme]
+    lines = terminal_lines(message)
+    esc = lambda text: html.escape(text, quote=False)
+    row = lambda n: 78 + n * 20
+    body = []
+    for n, line in enumerate(lines):
+        spans = []
+        for k, word in enumerate(line):
+            if k:
+                spans.append(' ')
+            spans += [f'<tspan fill="{c[kind]}">{esc(text)}</tspan>' for text, kind in word]
+        body.append(f'<text x="24" y="{row(n + 2)}">{"".join(spans)}</text>')
+    height = row(len(lines) + 3) + 18
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="{height}" viewBox="0 0 762 {height}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="{c["text"]}" xml:space="preserve">
+<style>text {{ white-space: pre; }} .caret {{ animation: blink 1.1s steps(1) infinite; }} @keyframes blink {{ 50% {{ opacity: 0; }} }}</style>
+<rect x="0.5" y="0.5" width="761" height="{height - 1}" rx="8" fill="{c["bg"]}" stroke="{c["border"]}"/>
+<path d="M0.5 32.5V8.5a8 8 0 0 1 8-8h745a8 8 0 0 1 8 8v24z" fill="{c["bar"]}" stroke="{c["border"]}"/>
+<circle cx="20" cy="16.5" r="6" fill="#ff5f57"/><circle cx="40" cy="16.5" r="6" fill="#febc2e"/><circle cx="60" cy="16.5" r="6" fill="#28c840"/>
+<text x="381" y="21" fill="{c["muted"]}" font-size="12" text-anchor="middle">message of the day — fortune</text>
+<text x="24" y="{row(0)}"><tspan fill="{c["prompt"]}">❯</tspan> fortune</text>
+{chr(10).join(body)}
+<text x="24" y="{row(len(lines) + 3)}"><tspan fill="{c["prompt"]}">❯</tspan> <tspan class="caret" fill="{c["code"]}">▍</tspan></text>
+</svg>
+'''
+
+
+def message_card(message):
+    """Write assets/message*.svg for today's message and return the README block that shows it."""
+    for theme, name in (('dark', 'message'), ('light', 'message-light')):
+        with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
+            f.write(message_svg(message, theme))
+    alt = ' '.join(re.sub(r'```[a-z]*|`|\*\*|\[([^\]]+)\]\(<?[^)>]+>?\)', lambda m: m.group(1) or '', message).split())
+    return (f'<picture>\n  <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">\n'
+            f'  <img alt="{html.escape(alt)}" src="./assets/message.svg">\n</picture>')
 
 
 def safely(section):
@@ -129,7 +231,8 @@ if __name__ == '__main__':
     print('IHSG', safely(ihsg))
     with open('README.template.md', encoding='utf-8') as f:
         out = (f.read()
-               .replace('{message}', message_of_the_day(now.date()))
+               .replace('{message}', message_card(message_of_the_day(now.date())))
+               .replace('{rates}', safely(rates))
                .replace('{posts}', safely(latest_posts))
                .replace('{updated}', f'{now:%A, %d %B %Y · %H:%M} SGT'))
     with open('README.md', 'w', encoding='utf-8') as f:

@@ -2,6 +2,11 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-iksandi-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/iksandi/) [![X](https://img.shields.io/badge/X-iksndi-000000?logo=x&logoColor=white)](https://twitter.com/iksndi) [![Instagram](https://img.shields.io/badge/Instagram-iksndi-E4405F?logo=instagram&logoColor=white)](https://instagram.com/iksndi) [![Blog](https://img.shields.io/badge/Blog-iksandi.com-ff9c47?logo=rss&logoColor=white)](https://iksandi.com) [![Email](https://img.shields.io/badge/Email-iksandi%40lojaya.com-d96a14?logo=minutemailer&logoColor=white)](mailto:iksandi@lojaya.com)
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Cnodejs%2Cvue%2Ccs%2Cgo&theme=light">
+  <img alt="JavaScript, TypeScript, Node.js, Vue, C#, Go" src="https://skillicons.dev/icons?i=js,ts,nodejs,vue,cs,go&theme=dark">
+</picture>
+
 ### ✍🏻 Personal Blog
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)**. Latest:
 
@@ -14,6 +19,8 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
     <img alt="IHSG over the last three months" src="./assets/ihsg.svg">
   </picture>
 </a>
+
+{rates}
 
 ### 📮 Message of the Day
 {message}

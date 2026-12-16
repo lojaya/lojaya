@@ -97,10 +97,11 @@ function stats(buckets) {
     longest = Math.max(longest, run);
     previous = date;
   }
+  const current = previous && Date.parse(untilDay) - Date.parse(previous) <= 86_400_000 ? run : 0;
   const costs = days.flatMap((bucket) => Object.values(bucket.costs));
   const cost = costs.reduce((sum, usd) => sum + (usd ?? 0), 0);
   const peak = days.reduce((best, bucket) => (bucket.tokens > (best?.tokens ?? 0) ? bucket : best), null);
-  return { tokens: days.reduce((sum, bucket) => sum + bucket.tokens, 0), cost, unpriced: costs.includes(null), active: days.length, longest, peak };
+  return { tokens: days.reduce((sum, bucket) => sum + bucket.tokens, 0), cost, unpriced: costs.includes(null), active: days.length, longest, current, peak };
 }
 
 /** Turns a model id such as claude-opus-5-5 or claude-haiku-4-5-20251001 into "Opus 5.5"; other ids stay as they are. */
@@ -160,9 +161,13 @@ await writeOwnCounts();
 const buckets = sumAllMachines();
 const s = stats(buckets);
 const usd = (s.cost >= 1000 ? `$${(s.cost / 1000).toFixed(1)}k` : `$${Math.round(s.cost)}`) + (s.unpriced ? "+" : "");
-const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ${s.active} active days · ${s.longest}-day best streak`;
+const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ${s.active} active days · 🔥 ${s.current}-day streak${s.current >= s.longest ? ", best yet" : ` (best ${s.longest})`}`;
 const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
-const svg = (theme) => renderSvg({ buckets, metric: "tokens", since, until, theme, header, total });
+const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
+const svg = (theme) =>
+  renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
+    .replace(/(<svg[^>]*>)/, `$1\n${pop}`)
+    .replace(/<rect x="(\d+)"(?=[^>]*data-date)/g, (rect, x) => `${rect} style="animation-delay:${((x - 52) * 0.0012).toFixed(3)}s"`);
 
 mkdirSync(new URL("./assets/", import.meta.url), { recursive: true });
 writeFileSync(new URL("./assets/grass.svg", import.meta.url), svg("dark"));
