@@ -53,4 +53,4 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:06 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:30 SGT · refreshed every morning at 08:00 SGT</sub>
