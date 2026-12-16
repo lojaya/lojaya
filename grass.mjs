@@ -170,46 +170,31 @@ ${label}
 `;
 }
 
-/** Tall segmented bar of each model's share of tokens, models under 2% folded into Other. */
-function modelMixSvg(buckets, theme) {
+/** Thin segmented model-mix bar plus a one-line legend, as SVG elements to drop under the grass (models under 2% fold into Other). */
+function modelStrip(buckets, theme, y) {
   const c = theme === "dark"
-    ? { bg: "#0d1117", border: "#30363d", text: "#c9d1d9", muted: "#8b949e", slots: ["#338ced", "#e76624", "#00a888", "#d28e05"], other: "#6e7681" }
-    : { bg: "#ffffff", border: "#d0d7de", text: "#1f2328", muted: "#57606a", slots: ["#257de0", "#f47230", "#00b894", "#f2a600"], other: "#8c959f" };
+    ? { text: "#c9d1d9", muted: "#7d8590", slots: ["#338ced", "#e76624", "#00a888", "#d28e05"], other: "#6e7681" }
+    : { text: "#1f2328", muted: "#57606a", slots: ["#257de0", "#f47230", "#00b894", "#f2a600"], other: "#8c959f" };
   const { sum, sorted } = modelTotals(buckets);
+  if (!sum) return "";
   const named = sorted.filter(([, tokens], i) => i < c.slots.length && tokens / sum >= 0.02);
   const rest = sum - named.reduce((a, [, tokens]) => a + tokens, 0);
   const parts = [...named.map(([name, tokens], i) => ({ name, tokens, fill: c.slots[i] })), ...(rest > 0 ? [{ name: "Other", tokens: rest, fill: c.other }] : [])];
-  const ink = (hex) => {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2 ? "#191919" : "#ffffff";
-  };
   const pct = (tokens) => `${((tokens / sum) * 100).toFixed(tokens / sum < 0.1 ? 1 : 0)}%`;
   const [x0, x1, gap] = [24, 738, 2];
   const usable = x1 - x0 - gap * (parts.length - 1);
   let x = x0;
-  let legendX = x0;
-  let blocks = "";
-  let legend = "";
+  let legendX = x0 + 50;
+  let out = `<text x="${x0}" y="${y + 30}" fill="${c.muted}" font-size="12">Models</text>`;
   for (const part of parts) {
     const w = (part.tokens / sum) * usable;
-    const label = pct(part.tokens);
-    const fits = w >= label.length * 7.5 + 12;
-    blocks += `<rect x="${x.toFixed(1)}" y="54" width="${w.toFixed(1)}" height="28" rx="4" fill="${part.fill}"><title>${part.name}: ${formatMetricValue(part.tokens, "tokens")} tokens, ${label}</title></rect>`;
-    if (fits) blocks += `<text x="${(x + 8).toFixed(1)}" y="72.5" fill="${ink(part.fill)}" font-size="12" font-weight="600">${label}</text>`;
-    const text = fits ? part.name : `${part.name} ${label}`;
-    legend += `<rect x="${legendX}" y="96" width="10" height="10" rx="2" fill="${part.fill}"/><text x="${legendX + 16}" y="105" fill="${c.text}" font-size="12">${text}</text>`;
-    legendX += 16 + text.length * 7 + 20;
+    const text = `${part.name} ${pct(part.tokens)}`;
+    out += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="8" rx="4" fill="${part.fill}"><title>${part.name}: ${formatMetricValue(part.tokens, "tokens")} tokens, ${pct(part.tokens)}</title></rect>`;
+    out += `<rect x="${legendX}" y="${y + 21}" width="10" height="10" rx="2" fill="${part.fill}"/><text x="${legendX + 15}" y="${y + 30}" fill="${c.text}" font-size="12">${text}</text>`;
+    legendX += 15 + text.length * 6.6 + 18;
     x += w + gap;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="762" height="128" viewBox="0 0 762 128" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
-<title>Model mix: ${parts.map((part) => `${part.name} ${pct(part.tokens)}`).join(", ")}</title>
-<rect width="762" height="128" fill="${c.bg}"/>
-<text x="8" y="26" fill="${c.text}" font-size="14">Model mix · share of ${formatMetricValue(sum, "tokens")} tokens with model data</text>
-<rect x="8" y="40" width="746" height="80" rx="6" ry="6" fill="${c.bg}" stroke="${c.border}"/>
-${blocks}
-${legend}
-</svg>
-`;
+  return out;
 }
 
 await writeOwnCounts();
@@ -221,16 +206,16 @@ const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
 const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
 const svg = (theme) =>
   renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
+    .replace('height="220" viewBox="0 0 762 220"', 'height="262" viewBox="0 0 762 262"')
+    .replace('<rect width="762" height="220"', '<rect width="762" height="262"')
+    .replace('<rect x="8" y="40" width="746" height="172"', '<rect x="8" y="40" width="746" height="214"')
+    .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n</svg>\n`)
     .replace(/(<svg[^>]*>)/, `$1\n${pop}`)
     .replace(/<rect x="(\d+)"(?=[^>]*data-date)/g, (rect, x) => `${rect} style="animation-delay:${((x - 52) * 0.0012).toFixed(3)}s"`);
 
 mkdirSync(new URL("./assets/", import.meta.url), { recursive: true });
 writeFileSync(new URL("./assets/grass.svg", import.meta.url), svg("dark"));
 writeFileSync(new URL("./assets/grass-light.svg", import.meta.url), svg("light"));
-writeFileSync(new URL("./assets/models.svg", import.meta.url), modelMixSvg(buckets, "dark"));
-writeFileSync(new URL("./assets/models-light.svg", import.meta.url), modelMixSvg(buckets, "light"));
-writeFileSync(new URL("./assets/skyline.svg", import.meta.url), skylineSvg(buckets, "dark"));
-writeFileSync(new URL("./assets/skyline-light.svg", import.meta.url), skylineSvg(buckets, "light"));
 mkdirSync(new URL("./docs/grass/", import.meta.url), { recursive: true });
 const models = modelTotals(buckets);
 writeFileSync(
@@ -249,7 +234,7 @@ writeFileSync(
 );
 writeFileSync(
   new URL("./docs/grass/index.html", import.meta.url),
-  renderHtml(svg("dark"), {
+  renderHtml(`${svg("dark")}\n<div style="margin-top:16px">${skylineSvg(buckets, "dark")}</div>`, {
     theme: "dark",
     title: "Iksandi's Claude Code grass",
     chartData: [...buckets.values()]

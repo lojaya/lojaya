@@ -16,14 +16,6 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 - [Blogging Again #4: Spring Cleaning](https://iksandi.com/posts/500a700) · <sub>Dec 13, 2026</sub>
 - [Blogging Again #3: The Manga Shelf](https://iksandi.com/posts/234d19e) · <sub>Dec 13, 2026</sub>
 
-### 📈 Market
-<a href="https://finance.yahoo.com/quote/%5EJKSE/">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./assets/market-light.svg">
-    <img alt="IHSG over the last three months, with SGD/IDR and USD/IDR" src="./assets/market.svg">
-  </picture>
-</a>
-
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
@@ -40,29 +32,24 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
   </picture>
 </a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/models-light.svg">
-  <img alt="Share of tokens per Claude model" src="./assets/models.svg">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/skyline-light.svg">
-  <img alt="Claude Code usage as an isometric skyline, one tower per day" src="./assets/skyline.svg">
-</picture>
-
-<sub>Hover the days and see per-model usage on the <a href="https://lojaya.github.io/lojaya/grass/">interactive version</a>.</sub>
+<sub>Hover the days, see per-model usage and the year as a 3D skyline on the <a href="https://lojaya.github.io/lojaya/grass/">interactive version</a>.</sub>
 
 ### 🐍 GitHub Contributions
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/lojaya/lojaya/raw/output/snake-light.svg">
-  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg">
+  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg" width="620">
 </picture>
 
-### 🎨 Today's Art
-<img alt="Generative art seeded by today's IHSG close, SGD/IDR rate and Claude Code tokens" src="./assets/art.svg">
+### 📈 Market
+<a href="https://finance.yahoo.com/quote/%5EJKSE/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/market-light.svg">
+    <img alt="IHSG over the last three months, with SGD/IDR and USD/IDR" src="./assets/market.svg">
+  </picture>
+</a>
 
-<sub>Drawn fresh every morning from a flow field seeded by the market and my token count. No two days look alike.</sub>
+<sub>The faint lines behind it are today's generative art, drawn fresh each morning from these numbers and my token count.</sub>
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:47 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:51 SGT · refreshed every morning at 08:00 SGT</sub>

@@ -64,8 +64,8 @@ def daily_closes(symbol, span):
     return sorted(by_day.items())
 
 
-def market_svg(points, fx, theme):
-    """One compact strip: IHSG close and changes, a 3-month sparkline, and rupiah rates with their day change."""
+def market_svg(points, fx, theme, art):
+    """One compact strip: IHSG close and changes, a 3-month sparkline and rupiah rates, over a faint layer of today's generative art."""
     c = THEMES[theme]
     x0, x1, y0, y1 = 236, 500, 20, 74
     closes = [close for _, close in points]
@@ -84,7 +84,11 @@ def market_svg(points, fx, theme):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="100" viewBox="0 0 762 100" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
 <title>IHSG {closes[-1]:,.2f} on {points[-1][0]:%b %d, %Y}: {day:+.2f}% on the day, {period:+.2f}% over three months{"".join(f"; {pair}/IDR {now:,.0f} ({change:+.2f}%)" for pair, now, change in fx)}</title>
 <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c["line"]}" stop-opacity="0.28"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>
+<style>polyline {{ fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s ease-out forwards; }} @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}</style>
+<clipPath id="card"><rect x="0.5" y="0.5" width="761" height="99" rx="6"/></clipPath>
+<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="{c["bg"]}"/>
+<g clip-path="url(#card)" opacity="{".32" if theme == "dark" else ".22"}">{art}</g>
+<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="none" stroke="{c["border"]}"/>
 <text x="20" y="30" fill="{c["muted"]}" font-size="12">IHSG · Jakarta Composite</text>
 <text x="20" y="60" fill="{c["text"]}" font-size="24" font-weight="600">{closes[-1]:,.2f}</text>
 <text x="20" y="84" font-size="12">{delta(day)}<tspan fill="{c["muted"]}"> today</tspan>{delta(period, dx=12)}<tspan fill="{c["muted"]}"> 3M</tspan></text>
@@ -164,54 +168,40 @@ def latest_tokens():
     return max(days.items()) if days else ('', 0)
 
 
-def art_svg(seed, up, caption):
-    """A flow-field drawing unique to `seed`: strokes follow a seeded field of sines and draw themselves on load."""
+def art_strokes(seed, up, width, height):
+    """A flow-field drawing unique to `seed`: polylines following a seeded field of sines, drawn on as the page loads."""
     rng = random.Random(seed)
-    width, height = 762, 150
     f = [rng.uniform(0.004, 0.02) for _ in range(3)]
     phase = [rng.uniform(0, math.tau) for _ in range(3)]
     swirl = rng.uniform(0.8, 2.2)
     angle = lambda x, y: swirl * (math.sin(x * f[0] + phase[0]) + math.cos(y * f[1] * 3 + phase[1]) + math.sin((x + y) * f[2] + phase[2]))
     palette = ['#ff9c47', '#d96a14', '#913a05', '#58a6ff'] + (['#39d353', '#26a641'] if up else ['#ff7b72', '#da3633'])
     strokes = []
-    for n in range(110):
+    for n in range(90):
         x, y = rng.uniform(-20, width), rng.uniform(0, height)
         points = []
-        for _ in range(26):
+        for _ in range(24):
             points.append(f'{x:.1f},{y:.1f}')
             a = angle(x, y)
             x, y = x + math.cos(a) * 7, y + math.sin(a) * 7
-        strokes.append(f'<polyline points="{" ".join(points)}" pathLength="1" stroke="{rng.choice(palette)}" stroke-width="{rng.uniform(0.8, 3.2):.1f}" '
-                       f'stroke-opacity="{rng.uniform(0.35, 0.9):.2f}" style="animation-delay:{n * 0.012:.2f}s"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-<title>Today's generative art. {html.escape(caption)}</title>
-<style>polyline {{ fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s ease-out forwards; }} @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}</style>
-<defs><clipPath id="card"><rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8"/></clipPath>
-<linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="url(#bg)"/>
-<g clip-path="url(#card)">{"".join(strokes)}</g>
-<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="none" stroke="#30363d"/>
-<rect x="{width - 24 - len(caption) * 6.1:.0f}" y="{height - 24}" width="{len(caption) * 6.1 + 18:.0f}" height="18" rx="4" fill="#0d1117" fill-opacity=".85"/>
-<text x="{width - 12}" y="{height - 11}" fill="#8b949e" font-size="10" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{html.escape(caption)}</text>
-</svg>
-'''
+        strokes.append(f'<polyline points="{" ".join(points)}" pathLength="1" stroke="{rng.choice(palette)}" stroke-width="{rng.uniform(0.8, 3):.1f}" '
+                       f'stroke-opacity="{rng.uniform(0.4, 0.9):.2f}" style="animation-delay:{n * 0.012:.2f}s"/>')
+    return ''.join(strokes)
 
 
 def market():
     """Redraw the market strip, the banner mood and today's art; returns the last IHSG close for the log."""
     points = daily_closes('%5EJKSE', '3mo')
     fx = fx_rates()
-    for theme, name in (('dark', 'market'), ('light', 'market-light')):
-        with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
-            f.write(market_svg(points, fx, theme))
-    with open('assets/banner.svg', 'w', encoding='utf-8') as f:
-        f.write(banner_svg((points[-1][1] / points[-2][1] - 1) * 100))
-    day, tokens = latest_tokens()
     close, change = points[-1][1], (points[-1][1] / points[-2][1] - 1) * 100
     rate = fx[0][1] if fx else 0
-    caption = f'seeded by IHSG {close:,.0f} · SGD/IDR {rate:,.0f} · {tokens / 1e9:.1f}b tokens on {day[5:]}'
-    with open('assets/art.svg', 'w', encoding='utf-8') as f:
-        f.write(art_svg(f'{points[-1][0]}|{close:.2f}|{rate:.2f}|{tokens}', change >= 0, caption))
+    _, tokens = latest_tokens()
+    art = art_strokes(f'{points[-1][0]}|{close:.2f}|{rate:.2f}|{tokens}', change >= 0, 762, 100)
+    for theme, name in (('dark', 'market'), ('light', 'market-light')):
+        with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
+            f.write(market_svg(points, fx, theme, art))
+    with open('assets/banner.svg', 'w', encoding='utf-8') as f:
+        f.write(banner_svg(change))
     SITE['market'] = {'close': close, 'day': change, 'period': (close / points[0][1] - 1) * 100, 'asOf': f'{points[-1][0]:%b %d, %Y}',
                       'closes': [round(c, 2) for _, c in points], 'fx': [{'pair': pair, 'rate': now, 'change': pct} for pair, now, pct in fx]}
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
