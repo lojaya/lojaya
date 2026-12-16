@@ -10,20 +10,17 @@
 ### ✍🏻 Personal Blog
 I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iksandi.com)**. Latest:
 
-<table>
-<tr><td width="33%" valign="top"><a href="https://iksandi.com/posts/ac6a379"><img src="https://iksandi.com/api/files/pbc_1125843985/dlapcwuejy9byh9/p5_cover_g0mpmevcjp.jpg" alt="" width="260"></a></td><td width="33%" valign="top"><a href="https://iksandi.com/posts/500a700"><img src="https://iksandi.com/api/files/pbc_1125843985/6bowm9b5if5y6dn/p4_cover_jslg9mx1hx.jpg" alt="" width="260"></a></td><td width="33%" valign="top"><a href="https://iksandi.com/posts/234d19e"><img src="https://iksandi.com/api/files/pbc_1125843985/6dc6gl7fz6atwbq/p3_cover_8t9mzhmdqc.jpg" alt="" width="260"></a></td></tr>
-<tr><td valign="top"><a href="https://iksandi.com/posts/ac6a379"><b>Blogging Again #5: The Ninth Theme</b></a><br><sub>Dec 13, 2026</sub></td><td valign="top"><a href="https://iksandi.com/posts/500a700"><b>Blogging Again #4: Spring Cleaning</b></a><br><sub>Dec 13, 2026</sub></td><td valign="top"><a href="https://iksandi.com/posts/234d19e"><b>Blogging Again #3: The Manga Shelf</b></a><br><sub>Dec 13, 2026</sub></td></tr>
-</table>
+- [Blogging Again #5: The Ninth Theme](https://iksandi.com/posts/ac6a379) · <sub>Dec 13, 2026</sub>
+- [Blogging Again #4: Spring Cleaning](https://iksandi.com/posts/500a700) · <sub>Dec 13, 2026</sub>
+- [Blogging Again #3: The Manga Shelf](https://iksandi.com/posts/234d19e) · <sub>Dec 13, 2026</sub>
 
 ### 📈 Market
 <a href="https://finance.yahoo.com/quote/%5EJKSE/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./assets/ihsg-light.svg">
-    <img alt="IHSG over the last three months" src="./assets/ihsg.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/market-light.svg">
+    <img alt="IHSG over the last three months, with SGD/IDR and USD/IDR" src="./assets/market.svg">
   </picture>
 </a>
-
-**SGD/IDR** `14,086` ▼ 0.57% · **USD/IDR** `18,328` ▼ 0.43% · day change
 
 ### 📮 Message of the Day
 <picture>
@@ -56,4 +53,4 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:03 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:06 SGT · refreshed every morning at 08:00 SGT</sub>

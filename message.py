@@ -6,7 +6,6 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import urljoin
 
 MESSAGES_FILE = 'messages.json'
 FEED_URL = 'https://iksandi.com/rss.xml'
@@ -42,69 +41,11 @@ def message_of_the_day(today):
     return messages[(today - date(2026, 1, 1)).days % len(messages)]
 
 
-def cover(link, description):
-    """The post's og:image, else the first image in its RSS body, else none."""
-    page = fetch(link).decode('utf-8', 'replace')
-    found = re.search(r'<meta property="og:image" content="([^"]+)"', page) or re.search(r'<img src="([^"]+)"', description)
-    return urljoin(link, html.unescape(found.group(1))) if found else ''
-
-
 def latest_posts(count=3):
-    """HTML table of cards for the newest English blog posts (Indonesian copies end in /id)."""
+    """Markdown list of the newest English blog posts (Indonesian copies end in /id)."""
     items = [i for i in ET.fromstring(fetch(FEED_URL)).iter('item') if not i.findtext('link').endswith('/id')]
-    posts = sorted(
-        ((parsedate_to_datetime(i.findtext('pubDate')), i.findtext('title'), i.findtext('link'), i.findtext('description') or '')
-         for i in items),
-        reverse=True,
-    )[:count]
-    images, titles = [], []
-    for when, title, link, description in posts:
-        img = cover(link, description)
-        images.append(f'<td width="33%" valign="top"><a href="{link}"><img src="{img}" alt="" width="260"></a></td>' if img
-                      else '<td width="33%"></td>')
-        titles.append(f'<td valign="top"><a href="{link}"><b>{html.escape(title)}</b></a><br><sub>{when:%b %d, %Y}</sub></td>')
-    return f'<table>\n<tr>{"".join(images)}</tr>\n<tr>{"".join(titles)}</tr>\n</table>'
-
-
-def ihsg_svg(points, theme):
-    """Line chart of IHSG closes: last close, day and period change, high/low guides and month ticks."""
-    c = THEMES[theme]
-    width, height = 762, 220
-    x0, x1, y0, y1 = 24, 680, 100, 182
-    closes = [close for _, close in points]
-    low, high = min(closes), max(closes)
-    span = (high - low) or 1
-    y_of = lambda value: y1 - (value - low) / span * (y1 - y0)
-    xy = [(x0 + i * (x1 - x0) / (len(points) - 1), y_of(close)) for i, close in enumerate(closes)]
-    line = ' '.join(f'{x:.1f},{y:.1f}' for x, y in xy)
-    day = (closes[-1] / closes[-2] - 1) * 100
-    period = (closes[-1] / closes[0] - 1) * 100
-    delta = lambda pct, label: (f'<tspan fill="{c["up"] if pct >= 0 else c["down"]}">{"▲" if pct >= 0 else "▼"} {abs(pct):.2f}%</tspan>'
-                                f'<tspan fill="{c["muted"]}"> {label}</tspan>')
-    guide = lambda value: (f'<line x1="{x0}" x2="{x1}" y1="{y_of(value):.1f}" y2="{y_of(value):.1f}" stroke="{c["grid"]}" stroke-dasharray="3 3"/>'
-                           f'<text x="{x1 + 10}" y="{y_of(value) + 4:.1f}" fill="{c["muted"]}" font-size="11">{value:,.0f}</text>')
-    ticks = ''.join(f'<line x1="{xy[i][0]:.1f}" x2="{xy[i][0]:.1f}" y1="{y1}" y2="{y1 + 4}" stroke="{c["border"]}"/>'
-                    f'<text x="{xy[i][0]:.1f}" y="200" fill="{c["muted"]}" font-size="11" text-anchor="middle">{d:%b}</text>'
-                    for i, (d, _) in enumerate(points) if i and d.month != points[i - 1][0].month)
-    last_x, last_y = xy[-1]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
-<title>IHSG closed at {closes[-1]:,.2f} on {points[-1][0]:%b %d, %Y}: {day:+.2f}% on the day, {period:+.2f}% over three months</title>
-<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c["line"]}" stop-opacity="0.28"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></linearGradient></defs>
-<rect width="{width}" height="{height}" fill="{c["bg"]}"/>
-<text x="8" y="26" fill="{c["text"]}" font-size="14">IHSG · Jakarta Composite Index · last 3 months</text>
-<rect x="8" y="40" width="746" height="172" rx="6" ry="6" fill="{c["bg"]}" stroke="{c["border"]}"/>
-<text x="24" y="80" fill="{c["text"]}" font-size="28" font-weight="600">{closes[-1]:,.2f}</text>
-<text x="190" y="66" font-size="13">{delta(day, "today")}</text>
-<text x="190" y="84" font-size="13">{delta(period, "3 months")}</text>
-<text x="738" y="66" fill="{c["muted"]}" font-size="12" text-anchor="end">as of {points[-1][0]:%b %d, %Y}</text>
-{guide(high)}{guide(low)}
-<polygon points="{x0},{y1} {line} {x1},{y1}" fill="url(#fill)"/>
-<polyline points="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="{c["line"]}" stroke="{c["bg"]}" stroke-width="2"/>
-<line x1="{x0}" x2="{x1}" y1="{y1}" y2="{y1}" stroke="{c["border"]}"/>
-{ticks}
-</svg>
-'''
+    posts = sorted(((parsedate_to_datetime(i.findtext('pubDate')), i.findtext('title'), i.findtext('link')) for i in items), reverse=True)[:count]
+    return '\n'.join(f'- [{title}]({link}) · <sub>{when:%b %d, %Y}</sub>' for when, title, link in posts)
 
 
 def daily_closes(symbol, span):
@@ -118,23 +59,62 @@ def daily_closes(symbol, span):
     return sorted(by_day.items())
 
 
-def ihsg():
-    """Redraw assets/ihsg*.svg from three months of daily IHSG closes; returns the last close for the log."""
+def market_svg(points, fx, theme):
+    """One compact strip: IHSG close and changes, a 3-month sparkline, and rupiah rates with their day change."""
+    c = THEMES[theme]
+    x0, x1, y0, y1 = 236, 500, 20, 74
+    closes = [close for _, close in points]
+    low, high = min(closes), max(closes)
+    xy = [(x0 + i * (x1 - x0) / (len(closes) - 1), y1 - (close - low) / ((high - low) or 1) * (y1 - y0)) for i, close in enumerate(closes)]
+    line = ' '.join(f'{x:.1f},{y:.1f}' for x, y in xy)
+    day = (closes[-1] / closes[-2] - 1) * 100
+    period = (closes[-1] / closes[0] - 1) * 100
+    delta = lambda pct, color=True, dx=0: (f'<tspan dx="{dx}" fill="{(c["up"] if pct >= 0 else c["down"]) if color else c["muted"]}">'
+                                     f'{"▲" if pct >= 0 else "▼"} {abs(pct):.2f}%</tspan>')
+    rows = ''.join(f'<text x="552" y="{36 + n * 24}" fill="{c["muted"]}" font-size="12">{pair}/IDR</text>'
+                   f'<text x="672" y="{36 + n * 24}" fill="{c["text"]}" font-size="14" font-weight="600" text-anchor="end">{now:,.0f}</text>'
+                   f'<text x="742" y="{36 + n * 24}" font-size="12" text-anchor="end">{delta(change, False)}</text>'
+                   for n, (pair, now, change) in enumerate(fx))
+    side = f'<line x1="528" x2="528" y1="18" y2="82" stroke="{c["border"]}"/>{rows}' if fx else ''
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="100" viewBox="0 0 762 100" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
+<title>IHSG {closes[-1]:,.2f} on {points[-1][0]:%b %d, %Y}: {day:+.2f}% on the day, {period:+.2f}% over three months{"".join(f"; {pair}/IDR {now:,.0f} ({change:+.2f}%)" for pair, now, change in fx)}</title>
+<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c["line"]}" stop-opacity="0.28"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="761" height="99" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>
+<text x="20" y="30" fill="{c["muted"]}" font-size="12">IHSG · Jakarta Composite</text>
+<text x="20" y="60" fill="{c["text"]}" font-size="24" font-weight="600">{closes[-1]:,.2f}</text>
+<text x="20" y="84" font-size="12">{delta(day)}<tspan fill="{c["muted"]}"> today</tspan>{delta(period, dx=12)}<tspan fill="{c["muted"]}"> 3M</tspan></text>
+<polygon points="{x0},{y1} {line} {x1},{y1}" fill="url(#fill)"/>
+<polyline points="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="{xy[-1][0]:.1f}" cy="{xy[-1][1]:.1f}" r="3.5" fill="{c["line"]}" stroke="{c["bg"]}" stroke-width="2"/>
+<text x="{x0}" y="90" fill="{c["muted"]}" font-size="10">{points[0][0]:%b %d}</text>
+<text x="{x1}" y="90" fill="{c["muted"]}" font-size="10" text-anchor="end">{points[-1][0]:%b %d}</text>
+{side}
+<text x="742" y="84" fill="{c["muted"]}" font-size="10" text-anchor="end">{"rupiah per unit · " if fx else ""}as of {points[-1][0]:%b %d}</text>
+</svg>
+'''
+
+
+def fx_rates():
+    """(pair, rate, day change %) for SGD/IDR and USD/IDR; empty when Yahoo fails, so the strip still draws."""
+    try:
+        out = []
+        for pair in ('SGD', 'USD'):
+            (_, before), (_, now) = daily_closes(f'{pair}IDR=X', '5d')[-2:]
+            out.append((pair, now, (now / before - 1) * 100))
+        return out
+    except Exception as err:
+        print(f'fx skipped: {err}')
+        return []
+
+
+def market():
+    """Redraw assets/market*.svg; returns the last IHSG close for the log."""
     points = daily_closes('%5EJKSE', '3mo')
-    for theme, name in (('dark', 'ihsg'), ('light', 'ihsg-light')):
+    fx = fx_rates()
+    for theme, name in (('dark', 'market'), ('light', 'market-light')):
         with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
-            f.write(ihsg_svg(points, theme))
+            f.write(market_svg(points, fx, theme))
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
-
-
-def rates():
-    """One line with SGD/IDR and USD/IDR and their day change."""
-    parts = []
-    for pair in ('SGD', 'USD'):
-        (_, before), (_, now) = daily_closes(f'{pair}IDR=X', '5d')[-2:]
-        change = (now / before - 1) * 100
-        parts.append(f'**{pair}/IDR** `{now:,.0f}` {"▲" if change >= 0 else "▼"} {abs(change):.2f}%')
-    return ' · '.join(parts) + ' · day change'
 
 
 def words(line):
@@ -228,11 +208,10 @@ def safely(section):
 
 if __name__ == '__main__':
     now = datetime.now(SGT)
-    print('IHSG', safely(ihsg))
+    print('IHSG', safely(market))
     with open('README.template.md', encoding='utf-8') as f:
         out = (f.read()
                .replace('{message}', message_card(message_of_the_day(now.date())))
-               .replace('{rates}', safely(rates))
                .replace('{posts}', safely(latest_posts))
                .replace('{updated}', f'{now:%A, %d %B %Y · %H:%M} SGT'))
     with open('README.md', 'w', encoding='utf-8') as f:

@@ -15,12 +15,10 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 ### 📈 Market
 <a href="https://finance.yahoo.com/quote/%5EJKSE/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./assets/ihsg-light.svg">
-    <img alt="IHSG over the last three months" src="./assets/ihsg.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/market-light.svg">
+    <img alt="IHSG over the last three months, with SGD/IDR and USD/IDR" src="./assets/market.svg">
   </picture>
 </a>
-
-{rates}
 
 ### 📮 Message of the Day
 {message}
