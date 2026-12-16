@@ -22,6 +22,11 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
   </picture>
 </a>
 
+### 🎯 Call the Market
+Will IHSG close higher next session? Pick one, hit create, an Action records it: **[📈 Up](https://github.com/lojaya/lojaya/issues/new?title=ihsg%7Cup&body=Just+hit+%22Create%22.+An+Action+records+your+guess+and+closes+this+issue.)** · **[📉 Down](https://github.com/lojaya/lojaya/issues/new?title=ihsg%7Cdown&body=Just+hit+%22Create%22.+An+Action+records+your+guess+and+closes+this+issue.)** <sub>(0 open guesses · each session locks at its 09:00 WIB open)</sub>
+
+<sub>No players yet. Be the first on the leaderboard.</sub>
+
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
@@ -53,4 +58,4 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:30 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 12:33 SGT · refreshed every morning at 08:00 SGT</sub>

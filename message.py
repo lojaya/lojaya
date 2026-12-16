@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+import game
+
 MESSAGES_FILE = 'messages.json'
 FEED_URL = 'https://iksandi.com/rss.xml'
 CHART_URL = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range={}&interval=1d'
@@ -107,13 +109,60 @@ def fx_rates():
         return []
 
 
+def banner_svg(change):
+    """The profile banner; its glow, grid and mood line follow the IHSG day change (green when up, red when down)."""
+    up = change >= 0
+    mood = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] if up else ['#161b22', '#4c1414', '#8e1b1b', '#da3633', '#ff7b72']
+    orange = ['#161b22', '#4a1d05', '#913a05', '#d96a14', '#ff9c47']
+    rng = random.Random(7)
+    cells = []
+    for col in range(11):
+        for row in range(7):
+            palette = orange if rng.random() > col / 10 else mood
+            level = rng.choices(range(5), weights=[3, 2, 2, 2, 1])[0]
+            cells.append(f'<rect class="c" style="animation-delay:{(col + row) * 0.05:.2f}s" x="{642 + col * 18}" y="{37 + row * 18}" '
+                         f'width="14" height="14" rx="3" fill="{palette[level]}"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200">
+<title>Iksandi Lojaya: buy low, ship often. IHSG {change:+.2f}% today.</title>
+<style>
+.c {{ animation: pop .5s ease-out both; transform-box: fill-box; transform-origin: center; }}
+@keyframes pop {{ from {{ opacity: 0; transform: scale(.4); }} to {{ opacity: 1; transform: scale(1); }} }}
+.caret {{ animation: blink 1.1s steps(1) infinite; }}
+@keyframes blink {{ 50% {{ opacity: 0; }} }}
+.glow {{ animation: breathe 4s ease-in-out infinite; }}
+@keyframes breathe {{ 50% {{ opacity: .55; }} }}
+.mono {{ font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }}
+.sans {{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="{mood[3]}" stop-opacity=".35"/><stop offset="1" stop-color="{mood[3]}" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect x="1" y="1" width="878" height="198" rx="12"/></clipPath>
+</defs>
+<rect x="1" y="1" width="878" height="198" rx="12" fill="url(#bg)"/>
+<ellipse class="glow" cx="740" cy="100" rx="230" ry="150" fill="url(#glow)" clip-path="url(#card)"/>
+<rect x="1" y="1" width="878" height="198" rx="12" fill="none" stroke="#30363d"/>
+<text class="mono" x="40" y="62" fill="#7d8590" font-size="14"><tspan fill="#ff9c47">~/lojaya</tspan> <tspan fill="#39d353">❯</tspan> whoami</text>
+<text class="sans" x="40" y="114" fill="#e6edf3" font-size="44" font-weight="700">Iksandi Lojaya</text>
+<text class="mono" x="40" y="152" fill="#8b949e" font-size="16">buy low, ship often<tspan class="caret" fill="#ff9c47">▍</tspan></text>
+{"".join(cells)}
+<text class="mono" x="836" y="184" fill="#8b949e" font-size="11" text-anchor="end">ihsg <tspan fill="{mood[4]}">{"▲" if up else "▼"} {abs(change):.2f}%</tspan> · {"bull" if up else "bear"} day</text>
+</svg>
+'''
+
+
 def market():
-    """Redraw assets/market*.svg; returns the last IHSG close for the log."""
+    """Redraw assets/market*.svg and the banner mood, and score finished game rounds; returns the last IHSG close for the log."""
     points = daily_closes('%5EJKSE', '3mo')
     fx = fx_rates()
     for theme, name in (('dark', 'market'), ('light', 'market-light')):
         with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
             f.write(market_svg(points, fx, theme))
+    with open('assets/banner.svg', 'w', encoding='utf-8') as f:
+        f.write(banner_svg((points[-1][1] / points[-2][1] - 1) * 100))
+    state = game.load()
+    game.score(state, points, datetime.now(game.WIB).date())
+    game.save(state)
     return f'{points[-1][1]:,.2f} on {points[-1][0]}'
 
 
@@ -160,7 +209,7 @@ def terminal_lines(message):
 
 
 def message_svg(message, theme):
-    """The message drawn as a terminal window running `fortune`."""
+    """The message drawn as a terminal window running `fortune`, typed out line by line on load."""
     c = TERMINAL[theme]
     lines = terminal_lines(message)
     esc = lambda text: html.escape(text, quote=False)
@@ -174,8 +223,17 @@ def message_svg(message, theme):
             spans += [f'<tspan fill="{c[kind]}">{esc(text)}</tspan>' for text, kind in word]
         body.append(f'<text x="24" y="{row(n + 2)}">{"".join(spans)}</text>')
     height = row(len(lines) + 3) + 18
+    typed = [(row(0), 9)] + [(row(n + 2), len(' '.join(''.join(text for text, _ in word) for word in line))) for n, line in enumerate(lines)]
+    typed.append((row(len(lines) + 3), 3))
+    covers, keyframes, clock = [], [], 0.4
+    for n, (y, chars) in enumerate(typed):
+        duration = max(chars, 1) * 0.02
+        keyframes.append(f'@keyframes t{n} {{ to {{ transform: translateX({chars * 7.9:.0f}px); }} }}')
+        covers.append(f'<rect x="20" y="{y - 14}" width="740" height="19" fill="{c["bg"]}" '
+                      f'style="animation: t{n} {duration:.2f}s steps({max(chars, 1)}) {clock:.2f}s both, gone 0s {clock + duration:.2f}s forwards"/>')
+        clock += duration + 0.12
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="{height}" viewBox="0 0 762 {height}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="{c["text"]}" xml:space="preserve">
-<style>text {{ white-space: pre; }} .caret {{ animation: blink 1.1s steps(1) infinite; }} @keyframes blink {{ 50% {{ opacity: 0; }} }}</style>
+<style>text {{ white-space: pre; }} .caret {{ animation: blink 1.1s steps(1) infinite; }} @keyframes blink {{ 50% {{ opacity: 0; }} }} @keyframes gone {{ to {{ opacity: 0; }} }} {" ".join(keyframes)}</style>
 <rect x="0.5" y="0.5" width="761" height="{height - 1}" rx="8" fill="{c["bg"]}" stroke="{c["border"]}"/>
 <path d="M0.5 32.5V8.5a8 8 0 0 1 8-8h745a8 8 0 0 1 8 8v24z" fill="{c["bar"]}" stroke="{c["border"]}"/>
 <circle cx="20" cy="16.5" r="6" fill="#ff5f57"/><circle cx="40" cy="16.5" r="6" fill="#febc2e"/><circle cx="60" cy="16.5" r="6" fill="#28c840"/>
@@ -183,6 +241,7 @@ def message_svg(message, theme):
 <text x="24" y="{row(0)}"><tspan fill="{c["prompt"]}">❯</tspan> fortune</text>
 {chr(10).join(body)}
 <text x="24" y="{row(len(lines) + 3)}"><tspan fill="{c["prompt"]}">❯</tspan> <tspan class="caret" fill="{c["code"]}">▍</tspan></text>
+{chr(10).join(covers)}
 </svg>
 '''
 
@@ -213,6 +272,7 @@ if __name__ == '__main__':
         out = (f.read()
                .replace('{message}', message_card(message_of_the_day(now.date())))
                .replace('{posts}', safely(latest_posts))
+               .replace('{game}', game.render(game.load()))
                .replace('{updated}', f'{now:%A, %d %B %Y · %H:%M} SGT'))
     with open('README.md', 'w', encoding='utf-8') as f:
         f.write(out)

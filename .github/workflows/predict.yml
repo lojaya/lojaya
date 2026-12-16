@@ -1,0 +1,39 @@
+name: predict
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: startsWith(github.event.issue.title, 'ihsg')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record the guess
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          PLAYER: ${{ github.event.issue.user.login }}
+          CREATED_AT: ${{ github.event.issue.created_at }}
+          ISSUE: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "$GITHUB_REPOSITORY_OWNER"
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python game.py record > reply.md
+          python message.py
+          git add README.md game assets
+          git commit -m "game: record guess from issue #$ISSUE" || true
+          git pull --rebase
+          git push
+          gh issue comment "$ISSUE" --body-file reply.md
+          gh issue close "$ISSUE"

@@ -6,6 +6,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
 jobs:
   update:
     name: update README
@@ -20,4 +24,5 @@ jobs:
         python message.py
         git add -A
         git commit -m 'Update README.md with a random message' || exit 0
+        git pull --rebase
         git push
