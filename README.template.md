@@ -2,8 +2,6 @@
 
 <p>
 <a href="https://www.linkedin.com/in/iksandi/"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linkedin&theme=light"><img alt="LinkedIn" src="https://skillicons.dev/icons?i=linkedin&theme=dark" height="24"></picture></a>
-<a href="https://twitter.com/iksndi"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=twitter&theme=light"><img alt="X" src="https://skillicons.dev/icons?i=twitter&theme=dark" height="24"></picture></a>
-<a href="https://instagram.com/iksndi"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=instagram&theme=light"><img alt="Instagram" src="https://skillicons.dev/icons?i=instagram&theme=dark" height="24"></picture></a>
 <a href="https://iksandi.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/icon-blog-light.svg"><img alt="Blog" src="./assets/icon-blog.svg" height="24"></picture></a>
 <a href="mailto:iksandi@lojaya.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=gmail&theme=light"><img alt="Email" src="https://skillicons.dev/icons?i=gmail&theme=dark" height="24"></picture></a>
 &nbsp;&nbsp;
