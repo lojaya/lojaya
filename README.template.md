@@ -22,7 +22,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 <a href="https://lojaya.github.io/lojaya/grass/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/grass-light.svg">
-    <img alt="Claude Code token usage" src="./assets/grass.svg">
+    <img alt="Claude Code token usage" src="./assets/grass.svg" width="100%">
   </picture>
 </a>
 
@@ -31,14 +31,14 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 🐍 GitHub Contributions
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/lojaya/lojaya/raw/output/snake-light.svg">
-  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg">
+  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg" width="100%">
 </picture>
 
 ### 📈 Market
 <a href="https://finance.yahoo.com/quote/%5EJKSE/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/market-light.svg">
-    <img alt="IHSG over the last three months, with SGD/IDR, USD/IDR and SGD/USD" src="./assets/market.svg">
+    <img alt="IHSG over the last three months, with SGD/IDR, USD/IDR and USD/SGD" src="./assets/market.svg" width="100%">
   </picture>
 </a>
 

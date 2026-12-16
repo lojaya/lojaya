@@ -99,10 +99,10 @@ def market_svg(points, fx, theme):
 
 
 def fx_rates():
-    """(pair, rate, day change %, decimals) for SGD/IDR, USD/IDR and SGD/USD; empty when Yahoo fails, so the strip still draws."""
+    """(pair, rate, day change %, decimals) for SGD/IDR, USD/IDR and USD/SGD; empty when Yahoo fails, so the strip still draws."""
     try:
         out = []
-        for base, quote, digits in (('SGD', 'IDR', 0), ('USD', 'IDR', 0), ('SGD', 'USD', 4)):
+        for base, quote, digits in (('SGD', 'IDR', 0), ('USD', 'IDR', 0), ('USD', 'SGD', 4)):
             (_, before), (_, now) = daily_closes(f'{base}{quote}=X', '5d')[-2:]
             out.append((f'{base}/{quote}', now, (now / before - 1) * 100, digits))
         return out
@@ -141,11 +141,11 @@ def banner_svg(change):
 <defs>
 <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="{mood[3]}" stop-opacity=".35"/><stop offset="1" stop-color="{mood[3]}" stop-opacity="0"/></radialGradient>
-<clipPath id="card"><rect x="1" y="1" width="878" height="198" rx="12"/></clipPath>
+<clipPath id="card"><rect x="0.5" y="0.5" width="879" height="199" rx="7"/></clipPath>
 </defs>
-<rect x="1" y="1" width="878" height="198" rx="12" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="879" height="199" rx="7" fill="url(#bg)"/>
 <ellipse class="glow" cx="740" cy="100" rx="230" ry="150" fill="url(#glow)" clip-path="url(#card)"/>
-<rect x="1" y="1" width="878" height="198" rx="12" fill="none" stroke="#30363d"/>
+<rect x="0.5" y="0.5" width="879" height="199" rx="7" fill="none" stroke="#30363d"/>
 <text class="mono" x="40" y="62" fill="#7d8590" font-size="14"><tspan fill="#ff9c47">~/lojaya</tspan> <tspan fill="#39d353">❯</tspan> whoami</text>
 <text class="sans" x="40" y="114" fill="#e6edf3" font-size="44" font-weight="700">Iksandi Lojaya</text>
 <text class="mono" x="40" y="152" fill="#8b949e" font-size="16">buy low, ship often<tspan class="caret" fill="#ff9c47">▍</tspan></text>
@@ -240,7 +240,7 @@ def message_svg(message, theme):
         clock += duration + 0.1
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="762" height="{height}" viewBox="0 0 762 {height}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="{c["text"]}" xml:space="preserve">
 <style>text {{ white-space: pre; }} .caret {{ animation: blink 1.1s steps(1) infinite; }} @keyframes blink {{ 50% {{ opacity: 0; }} }} @keyframes gone {{ to {{ opacity: 0; }} }} {" ".join(keyframes)}</style>
-<rect x="0.5" y="0.5" width="761" height="{height - 1}" rx="8" fill="{c["bg"]}" stroke="{c["border"]}"/>
+<rect x="0.5" y="0.5" width="761" height="{height - 1}" rx="6" fill="{c["bg"]}" stroke="{c["border"]}"/>
 {chr(10).join(body)}
 {chr(10).join(covers)}
 </svg>
@@ -254,7 +254,7 @@ def message_card(message):
             f.write(message_svg(message, theme))
     alt = ' '.join(re.sub(r'```[a-z]*|`|\*\*|\[([^\]]+)\]\(<?[^)>]+>?\)', lambda m: m.group(1) or '', message).split())
     return (f'<picture>\n  <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">\n'
-            f'  <img alt="{html.escape(alt)}" src="./assets/message.svg">\n</picture>')
+            f'  <img alt="{html.escape(alt)}" src="./assets/message.svg" width="100%">\n</picture>')
 
 
 def safely(section):

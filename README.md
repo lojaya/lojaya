@@ -16,7 +16,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Ask for a review of ten lines and you get ten comments. Ask for five hundred and you get &quot;looks good to me&quot;." src="./assets/message.svg">
+  <img alt="Ask for a review of ten lines and you get ten comments. Ask for five hundred and you get &quot;looks good to me&quot;." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -25,7 +25,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 <a href="https://lojaya.github.io/lojaya/grass/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/grass-light.svg">
-    <img alt="Claude Code token usage" src="./assets/grass.svg">
+    <img alt="Claude Code token usage" src="./assets/grass.svg" width="100%">
   </picture>
 </a>
 
@@ -34,17 +34,17 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 🐍 GitHub Contributions
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/lojaya/lojaya/raw/output/snake-light.svg">
-  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg">
+  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg" width="100%">
 </picture>
 
 ### 📈 Market
 <a href="https://finance.yahoo.com/quote/%5EJKSE/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/market-light.svg">
-    <img alt="IHSG over the last three months, with SGD/IDR, USD/IDR and SGD/USD" src="./assets/market.svg">
+    <img alt="IHSG over the last three months, with SGD/IDR, USD/IDR and USD/SGD" src="./assets/market.svg" width="100%">
   </picture>
 </a>
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 13:04 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 16 December 2026 · 13:08 SGT · refreshed every morning at 08:00 SGT</sub>

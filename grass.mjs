@@ -206,7 +206,7 @@ const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
 const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
 const svg = (theme) =>
   renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
-    .replace('height="220" viewBox="0 0 762 220"', 'height="262" viewBox="0 0 762 262"')
+    .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="254.5" viewBox="7.5 0 747 254.5"')
     .replace('<rect width="762" height="220"', '<rect width="762" height="262"')
     .replace('<rect x="8" y="40" width="746" height="172"', '<rect x="8" y="40" width="746" height="214"')
     .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n</svg>\n`)
