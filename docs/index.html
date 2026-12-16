@@ -55,7 +55,7 @@ const load = Promise.all([
 
 const links = {
   blog: 'https://iksandi.com', github: 'https://github.com/lojaya', linkedin: 'https://www.linkedin.com/in/iksandi/',
-  x: 'https://twitter.com/iksndi', instagram: 'https://instagram.com/iksndi', grass: 'grass/', email: 'mailto:iksandi@lojaya.com',
+  grass: 'grass/', email: 'mailto:iksandi@lojaya.com',
 };
 const files = {
   'about.txt': 'Software engineer in Singapore. I build things for a living, write about investing and code on iksandi.com, and let Claude Code run hot most nights. Motto: buy low, ship often.',
@@ -67,7 +67,7 @@ const commands = {
   help: () => [
     ['whoami', 'who is this'], ['ls · cat <file>', 'look around'], ['blog', 'latest posts'], ['market', 'IHSG and rupiah'],
     ['grass', 'Claude Code usage'], ['models', 'which Claude models'], ['fortune', 'a random message, 150 of them'],
-    ['socials', 'where to find me'], ['open <name>', 'open blog, github, linkedin, x, instagram, grass, email'],
+    ['socials', 'where to find me'], ['open <name>', 'open blog, github, linkedin, grass, email'],
     ['history · clear · date', 'the usual'],
   ].map(([cmd, what]) => `  <span class="o">${cmd.padEnd(24)}</span><span class="muted">${what}</span>`).join('\n'),
   whoami: () => `<b>Iksandi Lojaya</b>\n<span class="muted">buy low, ship often.</span> Software engineer in Singapore, writing at ${link('https://iksandi.com', 'iksandi.com')}.`,
