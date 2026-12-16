@@ -28,8 +28,8 @@ I write stuff about `investment` and `coding` on my blog **[Iksandi](https://iks
 
 ### 🐍 GitHub Contributions
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/lojaya/lojaya/output/snake-light.svg">
-  <img alt="Snake eating my GitHub contributions" src="https://raw.githubusercontent.com/lojaya/lojaya/output/snake.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/lojaya/lojaya/raw/output/snake-light.svg">
+  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg">
 </picture>
 
 ---
