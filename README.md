@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Ask for a review of ten lines and you get ten comments. Ask for five hundred and you get &quot;looks good to me&quot;." src="./assets/message.svg" width="100%">
+  <img alt="Kubernetes exists so you never have to think about an individual server again. You now maintain a fleet of servers whose only job is running the thing that manages your servers." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 16 December 2026 · 19:16 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Thursday, 17 December 2026 · 12:58 SGT · refreshed every morning at 08:00 SGT</sub>
