@@ -230,12 +230,93 @@ def activity_svg(stats, theme):
 '''
 
 
+def breakout_run(bricks, width=880, floor=136, speed=4.0):
+    """Simulate the ball until every brick is broken; the paddle aims each return at the nearest brick left, and a ball stuck without a hit is steered at one. Returns (path of (x, y, step), {brick: step}, steps)."""
+    x, y, vx, vy, r = width / 2, floor - 8, 0.0, -speed, 3
+    left, hits, path, step, last = dict(bricks), {}, [], 0, 0
+    while left and step < 40000:
+        if step - last > 400:
+            tx, ty = min(left.values(), key=lambda b: math.hypot(b[0] + 6 - x, b[1] + 6 - y))
+            dx, dy = tx + 6 - x, ty + 6 - y
+            vx, vy, last = speed * dx / math.hypot(dx, dy), speed * dy / math.hypot(dx, dy), step
+        x, y = x + vx, y + vy
+        if x < 10 + r or x > width - 10 - r:
+            vx = -vx
+            x = min(max(x, 10 + r), width - 10 - r)
+        if y < 8 + r:
+            vy = abs(vy)
+        if y > floor - r and vy > 0:
+            tx, ty = min(left.values(), key=lambda b: abs(b[0] + 6 - x) + abs(b[1] + 6 - y) * 0.3)[:2]
+            dx, dy = tx + 6 - x, (ty + 6) - y
+            vx, vy = speed * dx / math.hypot(dx, dy), -speed * abs(dy) / math.hypot(dx, dy)
+            if abs(vy) < speed * 0.35:
+                vy = -speed * 0.35
+                vx = math.copysign(math.sqrt(speed ** 2 - vy ** 2), vx)
+        for key, (bx, by) in list(left.items()):
+            if bx - r <= x <= bx + 12 + r and by - r <= y <= by + 12 + r:
+                hits[key], last = step, step
+                del left[key]
+                if bx <= x <= bx + 12:
+                    vy = -vy
+                else:
+                    vx = -vx
+                break
+        if step % 3 == 0:
+            path.append((x, y, step))
+        step += 1
+    return path, hits, step
+
+
+def breakout_svg(days, theme):
+    """The contribution calendar as a brick wall: a ball breaks every active day while the paddle keeps it in play, then the year rebuilds and it plays again."""
+    dark = theme == 'dark'
+    colors = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] if dark else ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39']
+    bg, border, ball, paddle = ('#0d1117', '#30363d', '#ff9c47', '#58a6ff') if dark else ('#ffffff', '#d0d7de', '#d96a14', '#0969da')
+    busy = sorted(count for _, count in days if count)
+    cuts = [busy[int(len(busy) * f)] for f in (.25, .5, .75)] if busy else [0, 0, 0]
+    first = days[0][0]
+    cells = []
+    for day, count in days:
+        i = (day - first).days + (first.weekday() + 1) % 7
+        cells.append((24 + i // 7 * 15.6, 12 + i % 7 * 15.6, day, count, 0 if not count else 1 + sum(count > cut for cut in cuts)))
+    path, hits, steps = breakout_run({n: (x, y) for n, (x, y, _, count, _) in enumerate(cells) if count})
+    T = round(steps / 160 + 2.5, 1)
+    end = steps / 160 / T
+    at = lambda step: f'{step / steps * end:.4f}'
+    keys = ';'.join([at(step) for *_, step in path] + [f'{end:.4f}', '1'])
+    moves = lambda pts: (f'<animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" '
+                         f'values="{";".join(pts)}" keyTimes="0;{keys[keys.index(";") + 1:]}"/>')
+    ball_pts = [f'{x:.1f} {y:.1f}' for x, y, _ in path] + [f'{path[-1][0]:.1f} {path[-1][1]:.1f}'] * 2
+    paddle_pts = [f'{min(max(x, 30), 850):.1f} 0' for x, _, _ in path] + [f'{min(max(path[-1][0], 30), 850):.1f} 0'] * 2
+    bricks = []
+    for n, (x, y, day, count, lv) in enumerate(cells):
+        gone = ''
+        if n in hits:
+            t = float(at(hits[n]))
+            gone = (f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" values="1;1;0;0;1" '
+                    f'keyTimes="0;{t:.4f};{min(t + .004, .97):.4f};.97;1"/>')
+        bricks.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="12" height="12" rx="2.5" fill="{colors[lv]}"><title>{day:%b %d, %Y}: {count} contributions</title>{gone}</rect>')
+        if n in hits:
+            bricks[-1] = f'<rect x="{x:.1f}" y="{y:.1f}" width="12" height="12" rx="2.5" fill="{colors[0]}"/>' + bricks[-1]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150">
+<title>My GitHub contributions as a brick wall: a ball breaks all {len(hits)} active days of the last year</title>
+<rect x="0.5" y="0.5" width="879" height="149" rx="7" fill="{bg}" stroke="{border}"/>
+{"".join(bricks)}
+<rect x="-20" y="137" width="40" height="4" rx="2" fill="{paddle}">{moves(paddle_pts)}</rect>
+<circle r="3.5" fill="{ball}">{moves(ball_pts)}</circle>
+</svg>
+'''
+
+
 def activity():
-    """Redraw the GitHub activity card; returns the yearly total for the log."""
-    stats = activity_stats(contribution_days())
-    for theme, name in (('dark', 'activity'), ('light', 'activity-light')):
-        with open(f'assets/{name}.svg', 'w', encoding='utf-8') as f:
+    """Redraw the GitHub activity card and the brick-wall game; returns the yearly total for the log."""
+    days = contribution_days()
+    stats = activity_stats(days)
+    for theme, suffix in (('dark', ''), ('light', '-light')):
+        with open(f'assets/activity{suffix}.svg', 'w', encoding='utf-8') as f:
             f.write(activity_svg(stats, theme))
+        with open(f'assets/breakout{suffix}.svg', 'w', encoding='utf-8') as f:
+            f.write(breakout_svg(days, theme))
     return f'{stats["total"]:,} contributions'
 
 

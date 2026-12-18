@@ -26,10 +26,10 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 <sub>Hover the days, see per-model usage and the year as a 3D skyline on the <a href="https://lojaya.github.io/lojaya/grass/">interactive version</a>.</sub>
 
-### 🐍 GitHub Contributions
+### 🧱 GitHub Contributions
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/lojaya/lojaya/raw/output/snake-light.svg">
-  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/breakout-light.svg">
+  <img alt="My GitHub contributions as a brick wall, with a ball breaking every active day" src="./assets/breakout.svg" width="100%">
 </picture>
 
 <picture>

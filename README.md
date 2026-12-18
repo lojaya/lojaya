@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Kubernetes exists so you never have to think about an individual server again. You now maintain a fleet of servers whose only job is running the thing that manages your servers." src="./assets/message.svg" width="100%">
+  <img alt="The bug is never in the code you&#x27;re staring at. It&#x27;s in the code you were sure was fine and didn&#x27;t open." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -29,10 +29,10 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 <sub>Hover the days, see per-model usage and the year as a 3D skyline on the <a href="https://lojaya.github.io/lojaya/grass/">interactive version</a>.</sub>
 
-### 🐍 GitHub Contributions
+### 🧱 GitHub Contributions
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/lojaya/lojaya/raw/output/snake-light.svg">
-  <img alt="Snake eating my GitHub contributions" src="https://github.com/lojaya/lojaya/raw/output/snake.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/breakout-light.svg">
+  <img alt="My GitHub contributions as a brick wall, with a ball breaking every active day" src="./assets/breakout.svg" width="100%">
 </picture>
 
 <picture>
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Thursday, 17 December 2026 · 12:58 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Friday, 18 December 2026 · 10:50 SGT · refreshed every morning at 08:00 SGT</sub>
