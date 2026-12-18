@@ -9,7 +9,7 @@
 </p>
 
 ### ✍🏻 Personal Blog
-I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [How I Code with Claude Now](https://iksandi.com/posts/fdf1f2c) · [Hitting a Google Drive Limit with My Own Script](https://iksandi.com/posts/9a661fa) · [Vikunja, a Jira-Style Board on a Free Server](https://iksandi.com/posts/c4f2ac4)
+I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [Setting Up My GitHub Profile Page](https://iksandi.com/posts/52d30e3) · [How I Code with Claude Now](https://iksandi.com/posts/fdf1f2c) · [Hitting a Google Drive Limit with My Own Script](https://iksandi.com/posts/9a661fa)
 
 ### 📮 Message of the Day
 <picture>
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Friday, 18 December 2026 · 11:00 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Friday, 18 December 2026 · 12:23 SGT · refreshed every morning at 08:00 SGT</sub>
