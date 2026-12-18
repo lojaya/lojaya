@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Friday, 18 December 2026 · 10:50 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Friday, 18 December 2026 · 11:00 SGT · refreshed every morning at 08:00 SGT</sub>
