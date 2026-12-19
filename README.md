@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="The bug is never in the code you&#x27;re staring at. It&#x27;s in the code you were sure was fine and didn&#x27;t open." src="./assets/message.svg" width="100%">
+  <img alt="Bluetooth is named after Harald Bluetooth, a tenth-century king who united Denmark. The logo is his initials in runes." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Friday, 18 December 2026 · 12:23 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Saturday, 19 December 2026 · 12:17 SGT · refreshed every morning at 08:00 SGT</sub>
