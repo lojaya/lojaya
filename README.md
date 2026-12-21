@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="/usr once held user home directories. When the first disk filled up, system binaries spilled into /usr/bin, and the split never went away." src="./assets/message.svg" width="100%">
+  <img alt="A frozen SSH session doesn&#x27;t need a new terminal. Press Enter, then type ~. and the client disconnects." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Sunday, 20 December 2026 · 11:59 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Monday, 21 December 2026 · 12:30 SGT · refreshed every morning at 08:00 SGT</sub>
