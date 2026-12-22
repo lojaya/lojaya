@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="A frozen SSH session doesn&#x27;t need a new terminal. Press Enter, then type ~. and the client disconnects." src="./assets/message.svg" width="100%">
+  <img alt="Ariane 5 blew up in 1996 because code reused from Ariane 4 converted a 64-bit float to a 16-bit integer. The faster rocket produced a number that didn&#x27;t fit." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Monday, 21 December 2026 · 12:30 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Tuesday, 22 December 2026 · 13:52 SGT · refreshed every morning at 08:00 SGT</sub>
