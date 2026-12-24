@@ -1,6 +1,6 @@
 {
- "header": "53.6b tokens in the last year · ≈$26.4k+ at API prices · 142 active days · 🔥 32-day streak, best yet",
- "tokens": 53644333055,
+ "header": "53.3b tokens in the last year · ≈$26.4k+ at API prices · 142 active days · 🔥 32-day streak, best yet",
+ "tokens": 53300105136,
  "usd": "$26.4k+",
  "active": 142,
  "current": 32,
@@ -9,15 +9,15 @@
   "date": "2026-12-07",
   "tokens": 3149113095
  },
- "machines": 4,
+ "machines": 3,
  "models": [
   {
    "name": "Opus 5.5",
-   "share": 66.2
+   "share": 66.3
   },
   {
    "name": "Opus 5",
-   "share": 22.1
+   "share": 22.2
   },
   {
    "name": "Fable 5.2",
