@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Isaac Newton reportedly lost a fortune in the South Sea Bubble of 1720. Being a genius at physics doesn&#x27;t make you one at timing markets." src="./assets/message.svg" width="100%">
+  <img alt="Ken Thompson&#x27;s Turing Award lecture showed a compiler can plant a backdoor in the login program and in every future copy of itself, with no trace in any source code. Trust stops at the binaries you didn&#x27;t build." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 23 December 2026 · 13:08 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Thursday, 24 December 2026 · 13:15 SGT · refreshed every morning at 08:00 SGT</sub>
