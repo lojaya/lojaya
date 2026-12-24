@@ -13,6 +13,7 @@ const until = new Date();
 const since = defaultSinceFor(until);
 const prices = {
   "claude-fable-5-2": [{ from: "2026-11-01", input: 8, output: 40, cacheWrite: 10, cacheWrite1h: 16, cacheRead: 0.2 }],
+  "claude-opus-5-6": [{ from: "2026-12-21", input: 4, output: 20, cacheWrite: 5, cacheWrite1h: 8, cacheRead: 0.2 }],
   "claude-haiku-5-5": [{ from: "2026-10-01", input: 0.1, output: 0.5, cacheWrite: 0.125, cacheWrite1h: 0.2, cacheRead: 0.01 }],
 };
 const sinceDay = since.toLocaleDateString("en-CA");
