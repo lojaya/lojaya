@@ -11,11 +11,6 @@ const dir = new URL("./grass/", import.meta.url);
 const modelsDir = new URL("./models/", dir);
 const until = new Date();
 const since = defaultSinceFor(until);
-const prices = {
-  "claude-fable-5-2": [{ from: "2026-11-01", input: 8, output: 40, cacheWrite: 10, cacheWrite1h: 16, cacheRead: 0.2 }],
-  "claude-opus-5-6": [{ from: "2026-12-21", input: 4, output: 20, cacheWrite: 5, cacheWrite1h: 8, cacheRead: 0.2 }],
-  "claude-haiku-5-5": [{ from: "2026-10-01", input: 0.1, output: 0.5, cacheWrite: 0.125, cacheWrite1h: 0.2, cacheRead: 0.01 }],
-};
 const sinceDay = since.toLocaleDateString("en-CA");
 const untilDay = until.toLocaleDateString("en-CA");
 
@@ -53,7 +48,7 @@ async function writeOwnCounts() {
     for (const [model, breakdown] of bucket.modelBreakdown) {
       const tokens = bucket.modelTokens.get(model) ?? 0;
       if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][1] !== null)) continue;
-      const usd = getPricing(model, bucket.date, prices) ? Math.round(estimateCost(model, breakdown, bucket.date, prices) * 100) / 100 : null;
+      const usd = getPricing(model, bucket.date) ? Math.round(estimateCost(model, breakdown, bucket.date) * 100) / 100 : null;
       day[model] = [tokens, usd];
     }
     if (!Object.keys(day).length) delete models[bucket.date];

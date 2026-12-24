@@ -5,6 +5,6 @@
     "grass": "node grass.mjs"
   },
   "dependencies": {
-    "cc-grass": "0.4.0"
+    "cc-grass": "0.4.1"
   }
 }

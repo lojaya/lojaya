@@ -1,6 +1,6 @@
 {
- "header": "52.3b tokens in the last year · ≈$25.9k+ at API prices · 142 active days · 🔥 32-day streak, best yet",
- "tokens": 52340392858,
+ "header": "52.4b tokens in the last year · ≈$25.9k+ at API prices · 142 active days · 🔥 32-day streak, best yet",
+ "tokens": 52355441481,
  "usd": "$25.9k+",
  "active": 142,
  "current": 32,
@@ -21,7 +21,7 @@
   },
   {
    "name": "Fable 5.2",
-   "share": 7.7
+   "share": 7.8
   },
   {
    "name": "gpt-5.6-sol",
