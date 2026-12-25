@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Ken Thompson&#x27;s Turing Award lecture showed a compiler can plant a backdoor in the login program and in every future copy of itself, with no trace in any source code. Trust stops at the binaries you didn&#x27;t build." src="./assets/message.svg" width="100%">
+  <img alt="Number.MAX_SAFE_INTEGER is 9007199254740991, or 2^53 − 1. Go past it and JavaScript starts quietly agreeing that x + 1 === x." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Thursday, 24 December 2026 · 13:15 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Friday, 25 December 2026 · 12:58 SGT · refreshed every morning at 08:00 SGT</sub>
