@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="762" height="68" viewBox="0 0 762 68" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#1f2328" xml:space="preserve">
-<style>text { white-space: pre; } .caret { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } } @keyframes gone { to { opacity: 0; } } @keyframes t0 { to { transform: translateX(679px); } } @keyframes t1 { to { transform: translateX(348px); } }</style>
-<rect x="0.5" y="0.5" width="761" height="67" rx="6" fill="#ffffff" stroke="#d0d7de"/>
-<text x="16" y="30"><tspan fill="#1a7f37">❯ </tspan><tspan fill="#bc4c00">Number.MAX_SAFE_INTEGER</tspan> <tspan fill="#1f2328">is</tspan> <tspan fill="#bc4c00">9007199254740991</tspan><tspan fill="#1f2328">,</tspan> <tspan fill="#1f2328">or</tspan> <tspan fill="#1f2328">2^53</tspan> <tspan fill="#1f2328">−</tspan> <tspan fill="#1f2328">1.</tspan> <tspan fill="#1f2328">Go</tspan> <tspan fill="#1f2328">past</tspan> <tspan fill="#1f2328">it</tspan> <tspan fill="#1f2328">and</tspan> <tspan fill="#1f2328">JavaScript</tspan></text>
-<text x="16" y="50">  <tspan fill="#1f2328">starts</tspan> <tspan fill="#1f2328">quietly</tspan> <tspan fill="#1f2328">agreeing</tspan> <tspan fill="#1f2328">that</tspan> <tspan fill="#bc4c00">x</tspan> <tspan fill="#bc4c00">+</tspan> <tspan fill="#bc4c00">1</tspan> <tspan fill="#bc4c00">===</tspan> <tspan fill="#bc4c00">x</tspan><tspan fill="#1f2328">.</tspan><tspan class="caret" fill="#bc4c00">▍</tspan></text>
-<rect x="12" y="16" width="745" height="19" fill="#ffffff" style="animation: t0 1.55s steps(86) 0.30s both, gone 0s 1.85s forwards"/>
-<rect x="12" y="36" width="745" height="19" fill="#ffffff" style="animation: t1 0.79s steps(44) 1.95s both, gone 0s 2.74s forwards"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="128" viewBox="0 0 762 128" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#1f2328" xml:space="preserve">
+<style>text { white-space: pre; } .caret { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } } @keyframes gone { to { opacity: 0; } } @keyframes t0 { to { transform: translateX(245px); } } @keyframes t1 { to { transform: translateX(205px); } } @keyframes t2 { to { transform: translateX(24px); } } @keyframes t3 { to { transform: translateX(687px); } } @keyframes t4 { to { transform: translateX(190px); } }</style>
+<rect x="0.5" y="0.5" width="761" height="127" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<text x="16" y="30"><tspan fill="#1a7f37">❯ </tspan><tspan fill="#0550ae">git bisect start HEAD v1.2.0</tspan></text>
+<text x="16" y="50">  <tspan fill="#0550ae">git bisect run npm test</tspan></text>
+<text x="16" y="70">  </text>
+<text x="16" y="90">  <tspan fill="#1f2328">Git</tspan> <tspan fill="#1f2328">binary-searches</tspan> <tspan fill="#1f2328">your</tspan> <tspan fill="#1f2328">history</tspan> <tspan fill="#1f2328">and</tspan> <tspan fill="#1f2328">runs</tspan> <tspan fill="#1f2328">the</tspan> <tspan fill="#1f2328">tests</tspan> <tspan fill="#1f2328">at</tspan> <tspan fill="#1f2328">each</tspan> <tspan fill="#1f2328">step.</tspan> <tspan fill="#1f2328">A</tspan> <tspan fill="#1f2328">thousand</tspan> <tspan fill="#1f2328">commits</tspan></text>
+<text x="16" y="110">  <tspan fill="#1f2328">takes</tspan> <tspan fill="#1f2328">about</tspan> <tspan fill="#1f2328">ten</tspan> <tspan fill="#1f2328">runs.</tspan><tspan class="caret" fill="#bc4c00">▍</tspan></text>
+<rect x="12" y="16" width="745" height="19" fill="#ffffff" style="animation: t0 0.56s steps(31) 0.30s both, gone 0s 0.86s forwards"/>
+<rect x="12" y="36" width="745" height="19" fill="#ffffff" style="animation: t1 0.47s steps(26) 0.96s both, gone 0s 1.43s forwards"/>
+<rect x="12" y="56" width="745" height="19" fill="#ffffff" style="animation: t2 0.05s steps(3) 1.53s both, gone 0s 1.58s forwards"/>
+<rect x="12" y="76" width="745" height="19" fill="#ffffff" style="animation: t3 1.57s steps(87) 1.68s both, gone 0s 3.25s forwards"/>
+<rect x="12" y="96" width="745" height="19" fill="#ffffff" style="animation: t4 0.43s steps(24) 3.35s both, gone 0s 3.78s forwards"/>
 </svg>

@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Number.MAX_SAFE_INTEGER is 9007199254740991, or 2^53 − 1. Go past it and JavaScript starts quietly agreeing that x + 1 === x." src="./assets/message.svg" width="100%">
+  <img alt="git bisect start HEAD v1.2.0 git bisect run npm test Git binary-searches your history and runs the tests at each step. A thousand commits takes about ten runs." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Friday, 25 December 2026 · 12:58 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Saturday, 26 December 2026 · 12:57 SGT · refreshed every morning at 08:00 SGT</sub>
