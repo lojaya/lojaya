@@ -242,23 +242,17 @@ const s = stats(buckets);
 const dollars = (value, partial) => (value >= 1000 ? `$${(value / 1000).toFixed(1)}k` : `$${Math.round(value)}`) + (partial ? "+" : "");
 const usd = dollars(s.cost, s.unpriced);
 const saved = dollars(s.saved, s.savedPartial);
-const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ≈${saved} saved by cache · ${s.active} active days · 🔥 ${s.current}-day streak${s.current >= s.longest ? ", best yet" : ` (best ${s.longest})`}`;
+const header = `${formatMetricValue(s.tokens, "tokens")} tokens · ≈${usd} at API prices · ≈${saved} saved by cache · ${s.active} active days · 🔥 ${s.current}-day streak${s.current >= s.longest ? "" : ` (best ${s.longest})`}`;
 const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
 const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
-/** The grass with model strip and fade-in, header untouched: the interactive page hides that header by position and shows it as its title. */
-const pageSvg = (theme) =>
+/** The grass with model strip and fade-in. Keep the header one <text>: the interactive page hides it by position and shows it as its title. */
+const svg = (theme) =>
   renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
     .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="254.5" viewBox="7.5 0 747 254.5"')
     .replace('<rect width="762" height="220"', '<rect width="762" height="262"')
     .replace('<rect x="8" y="40" width="746" height="172"', '<rect x="8" y="40" width="746" height="214"')
     .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n${pop}\n</svg>\n`)
     .replace(/<rect x="(\d+)"(?=[^>]*data-date)/g, (rect, x) => `${rect} style="animation-delay:${((x - 52) * 0.0012).toFixed(3)}s"`);
-/** The same for the README, with the header split over two lines in 20px of extra height. */
-const svg = (theme) =>
-  pageSvg(theme)
-    .replace('height="254.5" viewBox="7.5 0 747 254.5"', 'height="274.5" viewBox="7.5 -20 747 274.5"')
-    .replace(/<text x="8" y="26"([^>]*)>(.*? saved by cache) · /, '<text x="8" y="6"$1>$2</text>\n<text x="8" y="26"$1>')
-    .replace('<rect width="762" height="262"', '<rect y="-20" width="762" height="282"');
 
 mkdirSync(new URL("./assets/", import.meta.url), { recursive: true });
 writeFileSync(new URL("./assets/grass.svg", import.meta.url), svg("dark"));
@@ -282,7 +276,7 @@ writeFileSync(
 );
 writeFileSync(
   new URL("./docs/grass/index.html", import.meta.url),
-  renderHtml(`${pageSvg("dark")}\n<style>#cc-grass-section{max-width:min(100%,749px)}.skyline{margin-top:16px}.skyline svg{display:block;width:747px;height:auto}</style>\n<div class="skyline">${skylineSvg(buckets, "dark")}</div>`, {
+  renderHtml(`${svg("dark")}\n<style>#cc-grass-section{max-width:min(100%,749px)}.skyline{margin-top:16px}.skyline svg{display:block;width:747px;height:auto}</style>\n<div class="skyline">${skylineSvg(buckets, "dark")}</div>`, {
     theme: "dark",
     title: "Iksandi's Claude Code grass",
     chartData: [...buckets.values()]

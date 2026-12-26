@@ -1,8 +1,8 @@
 {
- "header": "63.4b tokens in the last year · ≈$33.3k+ at API prices · ≈$249.4k+ saved by cache · 144 active days · 🔥 34-day streak, best yet",
- "tokens": 63351005570,
+ "header": "63.4b tokens · ≈$33.3k+ at API prices · ≈$249.6k+ saved by cache · 144 active days · 🔥 34-day streak",
+ "tokens": 63414010705,
  "usd": "$33.3k+",
- "saved": "$249.4k+",
+ "saved": "$249.6k+",
  "active": 144,
  "current": 34,
  "longest": 34,
@@ -22,7 +22,7 @@
   },
   {
    "name": "Opus 5.6",
-   "share": 11.4
+   "share": 11.5
   },
   {
    "name": "Fable 5.2",
