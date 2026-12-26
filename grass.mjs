@@ -199,10 +199,10 @@ function skylineSvg(buckets, theme) {
   const height = Math.ceil(at(0, 7)[1] + 16);
   const label = peak ? `<text x="${peak.x.toFixed(1)}" y="${peak.y.toFixed(1)}" fill="${c.text}" font-size="11" text-anchor="middle">peak ${formatMetricValue(peak.tokens, "tokens")} · ${peak.date.slice(5)}</text>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="762" height="${height}" viewBox="0 0 762 ${height}" font-family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'>
-<title>Claude Code skyline: one tower per day over the last year, height by tokens</title>
+<title>Token skyline: one tower per day over the last year, height by tokens</title>
 <style>.t{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:50% 100%}@keyframes rise{from{transform:scaleY(0)}}</style>
 <rect width="762" height="${height}" fill="${c.bg}"/>
-<text x="8" y="26" fill="${c.text}" font-size="14">Claude Code skyline · one tower per day, height by tokens</text>
+<text x="8" y="26" fill="${c.text}" font-size="14">Token skyline · one tower per day, height by tokens burned</text>
 ${towers}
 ${label}
 </svg>
@@ -278,7 +278,7 @@ writeFileSync(
   new URL("./docs/grass/index.html", import.meta.url),
   renderHtml(`${svg("dark")}\n<style>#cc-grass-section{max-width:min(100%,749px)}.skyline{margin-top:16px}.skyline svg{display:block;width:747px;height:auto}</style>\n<div class="skyline">${skylineSvg(buckets, "dark")}</div>`, {
     theme: "dark",
-    title: "Iksandi's Claude Code grass",
+    title: "Iksandi's tokens burned",
     chartData: [...buckets.values()]
       .filter((bucket) => bucket.modelTokens.size > 0)
       .sort((a, b) => a.date.localeCompare(b.date))

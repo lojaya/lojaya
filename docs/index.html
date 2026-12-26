@@ -66,7 +66,7 @@ const files = {
 const commands = {
   help: () => [
     ['whoami', 'who is this'], ['ls · cat <file>', 'look around'], ['blog', 'latest posts'], ['market', 'IHSG and rupiah'],
-    ['grass', 'Claude Code usage'], ['models', 'which Claude models'], ['fortune', 'a random message, 150 of them'],
+    ['grass', 'tokens burned'], ['models', 'which AI models'], ['fortune', 'a random message, 150 of them'],
     ['socials', 'where to find me'], ['open <name>', 'open blog, github, linkedin, grass, email'],
     ['history · clear · date', 'the usual'],
   ].map(([cmd, what]) => `  <span class="o">${cmd.padEnd(24)}</span><span class="muted">${what}</span>`).join('\n'),

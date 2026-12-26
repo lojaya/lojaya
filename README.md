@@ -19,11 +19,11 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-### 🤖 Claude Code Usage
+### 🤖 Tokens Burned
 <a href="https://lojaya.github.io/lojaya/grass/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/grass-light.svg">
-    <img alt="Claude Code token usage" src="./assets/grass.svg" width="100%">
+    <img alt="Tokens burned by my AI agents, per day over the last year" src="./assets/grass.svg" width="100%">
   </picture>
 </a>
 
