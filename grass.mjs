@@ -222,9 +222,9 @@ const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
 const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
 const svg = (theme) =>
   renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
-    .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="254.5" viewBox="7.5 0 747 254.5"')
-    .replace('font-size="14" font-weight="400"', 'font-size="13" font-weight="400"')
-    .replace('<rect width="762" height="220"', '<rect width="762" height="262"')
+    .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="274.5" viewBox="7.5 -20 747 274.5"')
+    .replace(/<text x="8" y="26"([^>]*)>(.*? saved by cache) · /, '<text x="8" y="6"$1>$2</text>\n<text x="8" y="26"$1>')
+    .replace('<rect width="762" height="220"', '<rect y="-20" width="762" height="282"')
     .replace('<rect x="8" y="40" width="746" height="172"', '<rect x="8" y="40" width="746" height="214"')
     .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n</svg>\n`)
     .replace(/(<svg[^>]*>)/, `$1\n${pop}`)
