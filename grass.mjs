@@ -55,7 +55,7 @@ async function addGemini(buckets) {
 
 /**
  * Records this machine's day totals in grass/<machine>.json and per-model [tokens, usd, usd saved by cache] in grass/models/<machine>.json.
- * A day or model already recorded is never lowered, because old transcripts get deleted. Entries from before the saved figure have only two values.
+ * A day or model already recorded is never lowered, because old transcripts get deleted. Entries from before the saved figure have only two values; a priced one keeps its usd and gets the saved figure of what is left in the transcripts, scaled to that usd.
  */
 async function writeOwnCounts() {
   const cents = (value) => Math.round(value * 100) / 100;
@@ -70,9 +70,22 @@ async function writeOwnCounts() {
     const day = (models[bucket.date] ??= {});
     for (const [model, breakdown] of bucket.modelBreakdown) {
       const tokens = bucket.modelTokens.get(model) ?? 0;
+<<<<<<< Updated upstream
       if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][2] != null)) continue;
       if (getPricing(model, bucket.date, geminiPricing)) {
         const usd = estimateCost(model, breakdown, bucket.date, geminiPricing);
+=======
+      const old = day[model];
+      if (old && (tokens < old[0] || (tokens === old[0] && (old[1] != null || old[2] != null)))) {
+        if (old[2] === undefined && old[1] != null && getPricing(model, bucket.date)) {
+          const usd = estimateCost(model, breakdown, bucket.date);
+          if (usd > 0) old[2] = cents(((uncachedCost(model, breakdown, bucket.date) - usd) * old[1]) / usd);
+        }
+        continue;
+      }
+      if (getPricing(model, bucket.date)) {
+        const usd = estimateCost(model, breakdown, bucket.date);
+>>>>>>> Stashed changes
         day[model] = [tokens, cents(usd), cents(uncachedCost(model, breakdown, bucket.date) - usd)];
       } else {
         day[model] = [tokens, null, null];

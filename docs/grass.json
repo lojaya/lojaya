@@ -1,24 +1,43 @@
 {
+<<<<<<< Updated upstream
  "header": "62.7b tokens in the last year · ≈$33.0k+ at API prices · ≈$127.2k+ saved by cache · 144 active days · 🔥 34-day streak, best yet",
  "tokens": 62703105742,
  "usd": "$33.0k+",
  "saved": "$127.2k+",
+=======
+ "header": "61.9b tokens in the last year · ≈$32.4k+ at API prices · ≈$244.3k+ saved by cache · 144 active days · 🔥 34-day streak, best yet",
+ "tokens": 61892323898,
+ "usd": "$32.4k+",
+ "saved": "$244.3k+",
+>>>>>>> Stashed changes
  "active": 144,
  "current": 34,
  "longest": 34,
  "peak": {
   "date": "2026-12-25",
+<<<<<<< Updated upstream
   "tokens": 6680856842
+=======
+  "tokens": 7062607501
+>>>>>>> Stashed changes
  },
  "machines": 3,
  "models": [
   {
    "name": "Opus 5.5",
+<<<<<<< Updated upstream
    "share": 56.1
   },
   {
    "name": "Opus 5",
    "share": 18.8
+=======
+   "share": 56.7
+  },
+  {
+   "name": "Opus 5",
+   "share": 19
+>>>>>>> Stashed changes
   },
   {
    "name": "Opus 5.6",
@@ -29,8 +48,12 @@
    "share": 10
   },
   {
-   "name": "gpt-5.6-sol",
-   "share": 0.8
+   "name": "Fable 5.2",
+   "share": 10
+  },
+  {
+   "name": "Sonnet 5.6",
+   "share": 1.6
   }
  ]
 }
