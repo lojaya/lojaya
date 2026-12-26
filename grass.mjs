@@ -32,11 +32,17 @@ function ledgerFiles(folder) {
   return existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith(".json")) : [];
 }
 
+/** What the same tokens would cost with no caching: every cached token at the full input price. */
+function uncachedCost(model, { input, output, cacheWrite, cacheRead }, date) {
+  return estimateCost(model, { input: input + cacheWrite + cacheRead, output, cacheWrite: 0, cacheWrite1h: 0, cacheRead: 0 }, date);
+}
+
 /**
- * Records this machine's day totals in grass/<machine>.json and per-model [tokens, usd] in grass/models/<machine>.json.
- * A day or model already recorded is never lowered, because old transcripts get deleted.
+ * Records this machine's day totals in grass/<machine>.json and per-model [tokens, usd, usd saved by cache] in grass/models/<machine>.json.
+ * A day or model already recorded is never lowered, because old transcripts get deleted. Entries from before the saved figure have only two values.
  */
 async function writeOwnCounts() {
+  const cents = (value) => Math.round(value * 100) / 100;
   const totalsFile = new URL(`${machine}.json`, dir);
   const modelsFile = new URL(`${machine}.json`, modelsDir);
   const totals = readLedger(totalsFile);
@@ -47,9 +53,13 @@ async function writeOwnCounts() {
     const day = (models[bucket.date] ??= {});
     for (const [model, breakdown] of bucket.modelBreakdown) {
       const tokens = bucket.modelTokens.get(model) ?? 0;
-      if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][1] !== null)) continue;
-      const usd = getPricing(model, bucket.date) ? Math.round(estimateCost(model, breakdown, bucket.date) * 100) / 100 : null;
-      day[model] = [tokens, usd];
+      if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][2] != null)) continue;
+      if (getPricing(model, bucket.date)) {
+        const usd = estimateCost(model, breakdown, bucket.date);
+        day[model] = [tokens, cents(usd), cents(uncachedCost(model, breakdown, bucket.date) - usd)];
+      } else {
+        day[model] = [tokens, null, null];
+      }
     }
     if (!Object.keys(day).length) delete models[bucket.date];
   }
@@ -63,7 +73,7 @@ function sumAllMachines() {
   const buckets = new Map();
   const bucketFor = (date) => {
     if (!buckets.has(date)) {
-      buckets.set(date, { date, tokens: 0, prompts: 0, sessionIds: new Set(), modelTokens: new Map(), modelBreakdown: new Map(), costs: {} });
+      buckets.set(date, { date, tokens: 0, prompts: 0, sessionIds: new Set(), modelTokens: new Map(), modelBreakdown: new Map(), costs: {}, saved: 0, savedPartial: false });
     }
     return buckets.get(date);
   };
@@ -76,7 +86,9 @@ function sumAllMachines() {
     for (const [date, day] of Object.entries(readLedger(new URL(file, modelsDir)))) {
       if (date < sinceDay) continue;
       const bucket = bucketFor(date);
-      for (const [model, [tokens, usd]] of Object.entries(day)) {
+      for (const [model, [tokens, usd, saved]] of Object.entries(day)) {
+        bucket.saved += saved ?? 0;
+        if (saved == null) bucket.savedPartial = true;
         bucket.modelTokens.set(model, (bucket.modelTokens.get(model) ?? 0) + tokens);
         bucket.costs[model] = usd === null || bucket.costs[model] === null ? null : (bucket.costs[model] ?? 0) + usd;
       }
@@ -101,7 +113,9 @@ function stats(buckets) {
   const costs = days.flatMap((bucket) => Object.values(bucket.costs));
   const cost = costs.reduce((sum, usd) => sum + (usd ?? 0), 0);
   const peak = days.reduce((best, bucket) => (bucket.tokens > (best?.tokens ?? 0) ? bucket : best), null);
-  return { tokens: days.reduce((sum, bucket) => sum + bucket.tokens, 0), cost, unpriced: costs.includes(null), active: days.length, longest, current, peak };
+  const saved = days.reduce((sum, bucket) => sum + bucket.saved, 0);
+  const savedPartial = days.some((bucket) => bucket.savedPartial);
+  return { tokens: days.reduce((sum, bucket) => sum + bucket.tokens, 0), cost, unpriced: costs.includes(null), saved, savedPartial, active: days.length, longest, current, peak };
 }
 
 /** Turns a model id such as claude-opus-5-5 or claude-haiku-4-5-20251001 into "Opus 5.5"; other ids stay as they are. */
@@ -200,13 +214,16 @@ function modelStrip(buckets, theme, y) {
 await writeOwnCounts();
 const buckets = sumAllMachines();
 const s = stats(buckets);
-const usd = (s.cost >= 1000 ? `$${(s.cost / 1000).toFixed(1)}k` : `$${Math.round(s.cost)}`) + (s.unpriced ? "+" : "");
-const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ${s.active} active days · 🔥 ${s.current}-day streak${s.current >= s.longest ? ", best yet" : ` (best ${s.longest})`}`;
+const dollars = (value, partial) => (value >= 1000 ? `$${(value / 1000).toFixed(1)}k` : `$${Math.round(value)}`) + (partial ? "+" : "");
+const usd = dollars(s.cost, s.unpriced);
+const saved = dollars(s.saved, s.savedPartial);
+const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ≈${saved} saved by cache · ${s.active} active days · 🔥 ${s.current}-day streak${s.current >= s.longest ? ", best yet" : ` (best ${s.longest})`}`;
 const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
 const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
 const svg = (theme) =>
   renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
     .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="254.5" viewBox="7.5 0 747 254.5"')
+    .replace('font-size="14" font-weight="400"', 'font-size="13" font-weight="400"')
     .replace('<rect width="762" height="220"', '<rect width="762" height="262"')
     .replace('<rect x="8" y="40" width="746" height="172"', '<rect x="8" y="40" width="746" height="214"')
     .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n</svg>\n`)
@@ -224,6 +241,7 @@ writeFileSync(
     header,
     tokens: s.tokens,
     usd,
+    saved,
     active: s.active,
     current: s.current,
     longest: s.longest,
