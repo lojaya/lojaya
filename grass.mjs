@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { defaultSinceFor, estimateCost, formatMetricValue, getPricing, parseClaudeProjects, renderHtml, renderSvg } from "cc-grass";
+import { geminiPricing, geminiResponses } from "./gemini.mjs";
 
 const machine = process.argv[2] ?? "";
 if (!/^[a-z0-9-]+$/.test(machine)) {
@@ -34,7 +35,22 @@ function ledgerFiles(folder) {
 
 /** What the same tokens would cost with no caching: every cached token at the full input price. */
 function uncachedCost(model, { input, output, cacheWrite, cacheRead }, date) {
-  return estimateCost(model, { input: input + cacheWrite + cacheRead, output, cacheWrite: 0, cacheWrite1h: 0, cacheRead: 0 }, date);
+  return estimateCost(model, { input: input + cacheWrite + cacheRead, output, cacheWrite: 0, cacheWrite1h: 0, cacheRead: 0 }, date, geminiPricing);
+}
+
+/** Adds this machine's Gemini responses to the day buckets cc-grass parsed from Claude Code and Codex. */
+async function addGemini(buckets) {
+  for (const { date, model, breakdown } of await geminiResponses()) {
+    if (date < sinceDay || date > untilDay) continue;
+    if (!buckets.has(date)) buckets.set(date, { date, tokens: 0, prompts: 0, sessionIds: new Set(), modelTokens: new Map(), modelBreakdown: new Map() });
+    const bucket = buckets.get(date);
+    const tokens = breakdown.input + breakdown.output + breakdown.cacheRead;
+    const sum = bucket.modelBreakdown.get(model) ?? { input: 0, output: 0, cacheWrite: 0, cacheWrite1h: 0, cacheRead: 0 };
+    for (const key in sum) sum[key] += breakdown[key];
+    bucket.modelBreakdown.set(model, sum);
+    bucket.modelTokens.set(model, (bucket.modelTokens.get(model) ?? 0) + tokens);
+    bucket.tokens += tokens;
+  }
 }
 
 /**
@@ -48,14 +64,15 @@ async function writeOwnCounts() {
   const totals = readLedger(totalsFile);
   const models = readLedger(modelsFile);
   const { buckets } = await parseClaudeProjects({ since, until });
+  await addGemini(buckets);
   for (const bucket of buckets.values()) {
     if (bucket.tokens > (totals[bucket.date] ?? 0)) totals[bucket.date] = bucket.tokens;
     const day = (models[bucket.date] ??= {});
     for (const [model, breakdown] of bucket.modelBreakdown) {
       const tokens = bucket.modelTokens.get(model) ?? 0;
       if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][2] != null)) continue;
-      if (getPricing(model, bucket.date)) {
-        const usd = estimateCost(model, breakdown, bucket.date);
+      if (getPricing(model, bucket.date, geminiPricing)) {
+        const usd = estimateCost(model, breakdown, bucket.date, geminiPricing);
         day[model] = [tokens, cents(usd), cents(uncachedCost(model, breakdown, bucket.date) - usd)];
       } else {
         day[model] = [tokens, null, null];
@@ -118,8 +135,9 @@ function stats(buckets) {
   return { tokens: days.reduce((sum, bucket) => sum + bucket.tokens, 0), cost, unpriced: costs.includes(null), saved, savedPartial, active: days.length, longest, current, peak };
 }
 
-/** Turns a model id such as claude-opus-5-5 or claude-haiku-4-5-20251001 into "Opus 5.5"; other ids stay as they are. */
+/** Turns a model id such as claude-opus-5-5 or claude-haiku-4-5-20251001 into "Opus 5.5", and gemini-4-neon into "Gemini 4 Neon"; other ids stay as they are. */
 function modelName(id) {
+  if (id.startsWith("gemini-")) return id.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
   const m = id.match(/^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-\d{8})?$/);
   return m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}${m[3] ? `.${m[3]}` : ""}` : id;
 }
@@ -220,15 +238,20 @@ const saved = dollars(s.saved, s.savedPartial);
 const header = `${formatMetricValue(s.tokens, "tokens")} tokens in the last year · ≈${usd} at API prices · ≈${saved} saved by cache · ${s.active} active days · 🔥 ${s.current}-day streak${s.current >= s.longest ? ", best yet" : ` (best ${s.longest})`}`;
 const total = { tokens: s.tokens, prompts: 0, sessions: 0 };
 const pop = `<style>[data-date]{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.3)}}</style>`;
-const svg = (theme) =>
+/** The grass with model strip and fade-in, header untouched: the interactive page hides that header by position and shows it as its title. */
+const pageSvg = (theme) =>
   renderSvg({ buckets, metric: "tokens", since, until, theme, header, total })
-    .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="274.5" viewBox="7.5 -20 747 274.5"')
-    .replace(/<text x="8" y="26"([^>]*)>(.*? saved by cache) · /, '<text x="8" y="6"$1>$2</text>\n<text x="8" y="26"$1>')
-    .replace('<rect width="762" height="220"', '<rect y="-20" width="762" height="282"')
+    .replace('width="762" height="220" viewBox="0 0 762 220"', 'width="747" height="254.5" viewBox="7.5 0 747 254.5"')
+    .replace('<rect width="762" height="220"', '<rect width="762" height="262"')
     .replace('<rect x="8" y="40" width="746" height="172"', '<rect x="8" y="40" width="746" height="214"')
-    .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n</svg>\n`)
-    .replace(/(<svg[^>]*>)/, `$1\n${pop}`)
+    .replace(/<\/svg>\s*$/, `${modelStrip(buckets, theme, 204)}\n${pop}\n</svg>\n`)
     .replace(/<rect x="(\d+)"(?=[^>]*data-date)/g, (rect, x) => `${rect} style="animation-delay:${((x - 52) * 0.0012).toFixed(3)}s"`);
+/** The same for the README, with the header split over two lines in 20px of extra height. */
+const svg = (theme) =>
+  pageSvg(theme)
+    .replace('height="254.5" viewBox="7.5 0 747 254.5"', 'height="274.5" viewBox="7.5 -20 747 274.5"')
+    .replace(/<text x="8" y="26"([^>]*)>(.*? saved by cache) · /, '<text x="8" y="6"$1>$2</text>\n<text x="8" y="26"$1>')
+    .replace('<rect width="762" height="262"', '<rect y="-20" width="762" height="282"');
 
 mkdirSync(new URL("./assets/", import.meta.url), { recursive: true });
 writeFileSync(new URL("./assets/grass.svg", import.meta.url), svg("dark"));
@@ -252,7 +275,7 @@ writeFileSync(
 );
 writeFileSync(
   new URL("./docs/grass/index.html", import.meta.url),
-  renderHtml(`${svg("dark")}\n<div style="margin-top:16px">${skylineSvg(buckets, "dark")}</div>`, {
+  renderHtml(`${pageSvg("dark")}\n<style>#cc-grass-section{max-width:min(100%,749px)}.skyline{margin-top:16px}.skyline svg{display:block;width:747px;height:auto}</style>\n<div class="skyline">${skylineSvg(buckets, "dark")}</div>`, {
     theme: "dark",
     title: "Iksandi's Claude Code grass",
     chartData: [...buckets.values()]
