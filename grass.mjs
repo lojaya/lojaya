@@ -70,22 +70,16 @@ async function writeOwnCounts() {
     const day = (models[bucket.date] ??= {});
     for (const [model, breakdown] of bucket.modelBreakdown) {
       const tokens = bucket.modelTokens.get(model) ?? 0;
-<<<<<<< Updated upstream
-      if (tokens < (day[model]?.[0] ?? 0) || (tokens === day[model]?.[0] && day[model][2] != null)) continue;
-      if (getPricing(model, bucket.date, geminiPricing)) {
-        const usd = estimateCost(model, breakdown, bucket.date, geminiPricing);
-=======
       const old = day[model];
       if (old && (tokens < old[0] || (tokens === old[0] && (old[1] != null || old[2] != null)))) {
-        if (old[2] === undefined && old[1] != null && getPricing(model, bucket.date)) {
-          const usd = estimateCost(model, breakdown, bucket.date);
+        if (old[2] === undefined && old[1] != null && getPricing(model, bucket.date, geminiPricing)) {
+          const usd = estimateCost(model, breakdown, bucket.date, geminiPricing);
           if (usd > 0) old[2] = cents(((uncachedCost(model, breakdown, bucket.date) - usd) * old[1]) / usd);
         }
         continue;
       }
-      if (getPricing(model, bucket.date)) {
-        const usd = estimateCost(model, breakdown, bucket.date);
->>>>>>> Stashed changes
+      if (getPricing(model, bucket.date, geminiPricing)) {
+        const usd = estimateCost(model, breakdown, bucket.date, geminiPricing);
         day[model] = [tokens, cents(usd), cents(uncachedCost(model, breakdown, bucket.date) - usd)];
       } else {
         day[model] = [tokens, null, null];
