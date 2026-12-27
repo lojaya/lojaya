@@ -9,12 +9,12 @@
 </p>
 
 ### ✍🏻 Personal Blog
-I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [Setting Up My GitHub Profile Page](https://iksandi.com/posts/52d30e3) · [How I Code with Claude Now](https://iksandi.com/posts/fdf1f2c) · [Hitting a Google Drive Limit with My Own Script](https://iksandi.com/posts/9a661fa)
+I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [My T3 Code Setup](https://iksandi.com/posts/eafcaf9) · [Setting Up My GitHub Profile Page](https://iksandi.com/posts/52d30e3) · [How I Code with Claude Now](https://iksandi.com/posts/fdf1f2c)
 
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="git bisect start HEAD v1.2.0 git bisect run npm test Git binary-searches your history and runs the tests at each step. A thousand commits takes about ten runs." src="./assets/message.svg" width="100%">
+  <img alt="Put a long enough interpreter path in a shebang and the script just breaks, with no useful error. The kernel reads that first line into a fixed-size buffer (128 bytes for most of Linux&#x27;s history) and silently truncates it. A script explaining how to run itself, cut off mid-word." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Saturday, 26 December 2026 · 12:57 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Sunday, 27 December 2026 · 12:45 SGT · refreshed every morning at 08:00 SGT</sub>
