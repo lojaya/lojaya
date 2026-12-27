@@ -1,8 +1,8 @@
 {
- "header": "67.6b tokens · ≈$35.8k+ at API prices · ≈$264.4k+ saved by cache · 145 active days · 🔥 35-day streak",
- "tokens": 67563442059,
+ "header": "67.6b tokens · ≈$35.8k+ at API prices · ≈$264.6k+ saved by cache · 145 active days · 🔥 35-day streak",
+ "tokens": 67628435641,
  "usd": "$35.8k+",
- "saved": "$264.4k+",
+ "saved": "$264.6k+",
  "active": 145,
  "current": 35,
  "longest": 35,
@@ -14,7 +14,7 @@
  "models": [
   {
    "name": "Opus 5.5",
-   "share": 51.8
+   "share": 51.7
   },
   {
    "name": "Opus 5",
