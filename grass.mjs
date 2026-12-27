@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { defaultSinceFor, estimateCost, formatMetricValue, getPricing, parseClaudeProjects, renderHtml, renderSvg } from "cc-grass";
+import { claudeResponses, countOnceSince } from "./claude.mjs";
 import { geminiPricing, geminiResponses } from "./gemini.mjs";
 
 const machine = process.argv[2] ?? "";
@@ -38,13 +39,25 @@ function uncachedCost(model, { input, output, cacheWrite, cacheRead }, date) {
   return estimateCost(model, { input: input + cacheWrite + cacheRead, output, cacheWrite: 0, cacheWrite1h: 0, cacheRead: 0 }, date, geminiPricing);
 }
 
-/** Adds this machine's Gemini responses to the day buckets cc-grass parsed from Claude Code and Codex. */
-async function addGemini(buckets) {
-  for (const { date, model, breakdown } of await geminiResponses()) {
+/** Takes cc-grass's Claude counts out of the days from countOnceSince on; claudeResponses replaces them. */
+function dropRepeatedClaude(buckets) {
+  for (const bucket of buckets.values()) {
+    if (bucket.date < countOnceSince) continue;
+    for (const model of [...bucket.modelTokens.keys()].filter((id) => id.startsWith("claude-"))) {
+      bucket.modelTokens.delete(model);
+      bucket.modelBreakdown.delete(model);
+    }
+    bucket.tokens = [...bucket.modelTokens.values()].reduce((a, b) => a + b, 0);
+  }
+}
+
+/** Adds responses to the day buckets cc-grass parsed. */
+function addResponses(buckets, responses) {
+  for (const { date, model, breakdown } of responses) {
     if (date < sinceDay || date > untilDay) continue;
     if (!buckets.has(date)) buckets.set(date, { date, tokens: 0, prompts: 0, sessionIds: new Set(), modelTokens: new Map(), modelBreakdown: new Map() });
     const bucket = buckets.get(date);
-    const tokens = breakdown.input + breakdown.output + breakdown.cacheRead;
+    const tokens = breakdown.input + breakdown.output + breakdown.cacheWrite + breakdown.cacheRead;
     const sum = bucket.modelBreakdown.get(model) ?? { input: 0, output: 0, cacheWrite: 0, cacheWrite1h: 0, cacheRead: 0 };
     for (const key in sum) sum[key] += breakdown[key];
     bucket.modelBreakdown.set(model, sum);
@@ -64,7 +77,9 @@ async function writeOwnCounts() {
   const totals = readLedger(totalsFile);
   const models = readLedger(modelsFile);
   const { buckets } = await parseClaudeProjects({ since, until });
-  await addGemini(buckets);
+  dropRepeatedClaude(buckets);
+  addResponses(buckets, (await claudeResponses(until)).filter(({ model }) => model.startsWith("claude-")));
+  addResponses(buckets, await geminiResponses());
   for (const bucket of buckets.values()) {
     if (bucket.tokens > (totals[bucket.date] ?? 0)) totals[bucket.date] = bucket.tokens;
     const day = (models[bucket.date] ??= {});
