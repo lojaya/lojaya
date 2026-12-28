@@ -1,8 +1,8 @@
 {
- "header": "70.8b tokens · ≈$37.4k+ at API prices · ≈$275.2k+ saved by cache · 146 active days · 🔥 36-day streak",
- "tokens": 70758829074,
- "usd": "$37.4k+",
- "saved": "$275.2k+",
+ "header": "72.1b tokens · ≈$38.1k+ at API prices · ≈$280.4k+ saved by cache · 146 active days · 🔥 36-day streak",
+ "tokens": 72115279517,
+ "usd": "$38.1k+",
+ "saved": "$280.4k+",
  "active": 146,
  "current": 36,
  "longest": 36,
@@ -14,19 +14,19 @@
  "models": [
   {
    "name": "Opus 5.5",
-   "share": 49.4
+   "share": 48.4
   },
   {
    "name": "Opus 5.6",
-   "share": 20
+   "share": 21.3
   },
   {
    "name": "Opus 5",
-   "share": 16.5
+   "share": 16.2
   },
   {
    "name": "Fable 5.2",
-   "share": 8.8
+   "share": 8.6
   },
   {
    "name": "Sonnet 5.6",
