@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Put a long enough interpreter path in a shebang and the script just breaks, with no useful error. The kernel reads that first line into a fixed-size buffer (128 bytes for most of Linux&#x27;s history) and silently truncates it. A script explaining how to run itself, cut off mid-word." src="./assets/message.svg" width="100%">
+  <img alt="Goodhart&#x27;s law: when a measure becomes a target, it stops being a good measure. Code coverage, story points, lines of code. Pick your favourite." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Sunday, 27 December 2026 · 12:45 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Monday, 28 December 2026 · 13:11 SGT · refreshed every morning at 08:00 SGT</sub>
