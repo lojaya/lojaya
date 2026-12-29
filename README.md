@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Goodhart&#x27;s law: when a measure becomes a target, it stops being a good measure. Code coverage, story points, lines of code. Pick your favourite." src="./assets/message.svg" width="100%">
+  <img alt="column -t lines up whitespace-separated output into a neat table. Pipe anything ugly through it." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Monday, 28 December 2026 · 13:11 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Tuesday, 29 December 2026 · 14:17 SGT · refreshed every morning at 08:00 SGT</sub>
