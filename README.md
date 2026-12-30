@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="column -t lines up whitespace-separated output into a neat table. Pipe anything ugly through it." src="./assets/message.svg" width="100%">
+  <img alt="Kernighan: debugging is twice as hard as writing the code. So if you write it as cleverly as you can, you are by definition not smart enough to debug it." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Tuesday, 29 December 2026 · 14:17 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Wednesday, 30 December 2026 · 13:24 SGT · refreshed every morning at 08:00 SGT</sub>
