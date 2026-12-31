@@ -9,12 +9,12 @@
 </p>
 
 ### ✍🏻 Personal Blog
-I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [My T3 Code Setup](https://iksandi.com/posts/eafcaf9) · [Setting Up My GitHub Profile Page](https://iksandi.com/posts/52d30e3) · [How I Code with Claude Now](https://iksandi.com/posts/fdf1f2c)
+I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [2026 in Review, December Only](https://iksandi.com/posts/3df8566) · [My T3 Code Setup](https://iksandi.com/posts/eafcaf9) · [Setting Up My GitHub Profile Page](https://iksandi.com/posts/52d30e3)
 
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Kernighan: debugging is twice as hard as writing the code. So if you write it as cleverly as you can, you are by definition not smart enough to debug it." src="./assets/message.svg" width="100%">
+  <img alt="--force is how people lose a week of someone else&#x27;s work. --force-with-lease checks that the remote hasn&#x27;t moved since you last looked, and costs eighteen extra characters to type. Guess which one is in everybody&#x27;s shell history." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Wednesday, 30 December 2026 · 13:24 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Thursday, 31 December 2026 · 13:26 SGT · refreshed every morning at 08:00 SGT</sub>
