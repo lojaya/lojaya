@@ -9,12 +9,12 @@
 </p>
 
 ### ✍🏻 Personal Blog
-I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [2026 in Review, December Only](https://iksandi.com/posts/3df8566) · [My T3 Code Setup](https://iksandi.com/posts/eafcaf9) · [Setting Up My GitHub Profile Page](https://iksandi.com/posts/52d30e3)
+I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)**. Latest: [How I Code from My Phone](https://iksandi.com/posts/d843202) · [2026 in Review, December Only](https://iksandi.com/posts/3df8566) · [My T3 Code Setup](https://iksandi.com/posts/eafcaf9)
 
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="--force is how people lose a week of someone else&#x27;s work. --force-with-lease checks that the remote hasn&#x27;t moved since you last looked, and costs eighteen extra characters to type. Guess which one is in everybody&#x27;s shell history." src="./assets/message.svg" width="100%">
+  <img alt="Conway&#x27;s law: a system ends up shaped like the communication structure of the team that built it. Want four microservices? You already have four teams." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Thursday, 31 December 2026 · 13:26 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Friday, 01 January 2027 · 13:47 SGT · refreshed every morning at 08:00 SGT</sub>
