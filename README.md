@@ -14,7 +14,7 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 ### 📮 Message of the Day
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/message-light.svg">
-  <img alt="Conway&#x27;s law: a system ends up shaped like the communication structure of the team that built it. Want four microservices? You already have four teams." src="./assets/message.svg" width="100%">
+  <img alt="Benjamin Graham&#x27;s Mr. Market shows up every day offering to buy or sell at a different price depending on his mood. You never have to take the deal." src="./assets/message.svg" width="100%">
 </picture>
 
 ---
@@ -50,4 +50,4 @@ I write about `investment` and `coding` on **[iksandi.com](https://iksandi.com)*
 
 ---
 
-<sub>🗓️ Last update: Friday, 01 January 2027 · 13:47 SGT · refreshed every morning at 08:00 SGT</sub>
+<sub>🗓️ Last update: Saturday, 02 January 2027 · 13:14 SGT · refreshed every morning at 08:00 SGT</sub>
